@@ -10,7 +10,7 @@ privacy: public_portfolio_safe
 
 ## What is Ankit's current positioning?
 
-Ankit is positioning himself as a Product Manager with strong 0-to-1 and early-stage experience while remaining a strong fit for Product Engineer roles after 8+ years as a full-stack engineer.
+Ankit is positioning himself as a Product Manager with strong 0-to-1 and early-stage experience while remaining a strong fit for Product Engineer roles after 9+ years as a full-stack engineer.
 
 He brings direct experience in discovery, user research, requirements, prioritization, product analytics, and cross-functional execution. His engineering background gives him unusual depth in technical feasibility and delivery. Do not imply that he has already held a formal Product Manager title.
 
@@ -28,7 +28,7 @@ Strong fits:
 
 ## What is his experience level?
 
-Ankit has 8+ years of software engineering experience across Zoho, Pulley, and Mochi Health.
+Ankit has 9+ years of software engineering experience across Zoho, Pulley, and Mochi Health.
 
 His strongest experience is owning workflow-heavy products in healthcare and fintech, with a full-stack background, strong product judgment, and repeated 0-to-1 execution.
 

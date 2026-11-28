@@ -52,5 +52,5 @@ The portfolio should feel:
 - `Product manager with an engineering edge.`
 - `Product manager. 0-to-1 products. Applied AI.`
 - `I turn messy workflows into products teams can ship and measure.`
-- `Product management, applied AI, and 8+ years of technical execution.`
+- `Product management, applied AI, and 9+ years of technical execution.`
 - `From discovery to launch, with the technical depth to make tradeoffs real.`

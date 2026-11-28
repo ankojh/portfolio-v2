@@ -114,4 +114,4 @@ Question:
 
 Good answer:
 
-> Ankit is not positioning himself as a deep ML researcher. He is moving into product management with 8+ years of full-stack product experience and a focus on applied AI. His technical background helps him evaluate feasibility and work closely with engineering on AI-enabled workflows.
+> Ankit is not positioning himself as a deep ML researcher. He is moving into product management with 9+ years of full-stack product experience and a focus on applied AI. His technical background helps him evaluate feasibility and work closely with engineering on AI-enabled workflows.

@@ -18,11 +18,11 @@ Product Management | Applied AI | Full-Stack Engineer
 
 Alternative headline:
 
-Product manager with engineering depth and 8+ years of full-stack startup experience.
+Product manager with engineering depth and 9+ years of full-stack startup experience.
 
 ## Summary
 
-Product-focused Full-Stack Engineer with 8+ years of experience building and launching products across healthcare, fintech, and enterprise software. Experienced in product discovery, user research, requirements definition, prioritization, product analytics, and cross-functional execution, backed by a strong software engineering background and hands-on experience with AI-enabled products and workflows.
+Product-focused Full-Stack Engineer with 9+ years of experience building and launching products across healthcare, fintech, and enterprise software. Experienced in product discovery, user research, requirements definition, prioritization, product analytics, and cross-functional execution, backed by a strong software engineering background and hands-on experience with AI-enabled products and workflows.
 
 ## Experience
 

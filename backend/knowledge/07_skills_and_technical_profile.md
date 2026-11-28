@@ -10,7 +10,7 @@ privacy: public_portfolio_safe
 
 ## Core identity
 
-Ankit is a product-focused builder moving into product management after 8+ years in full-stack engineering. His differentiator is the ability to connect user needs, business priorities, and technical feasibility.
+Ankit is a product-focused builder moving into product management after 9+ years in full-stack engineering. His differentiator is the ability to connect user needs, business priorities, and technical feasibility.
 
 ## Product management
 

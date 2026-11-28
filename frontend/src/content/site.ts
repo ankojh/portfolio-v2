@@ -42,7 +42,7 @@ export const hero = {
   headline: "I find the problem worth solving, and stay with it until the",
   headlineEmphasis: "outcome moves.",
   lede:
-    "I’m Ankit Ojha. For eight years I’ve worked on products where the hard part is the workflow — valuations at Pulley, clinical operations at Mochi Health — taking them from a vague request to a shipped product and a result you can point to. My title was engineer. I’m now moving into product management.",
+    "I’m Ankit Ojha. For nine years I’ve worked on products where the hard part is the workflow — valuations at Pulley, clinical operations at Mochi Health — taking them from a vague request to a shipped product and a result you can point to. My title was engineer. I’m now moving into product management.",
 };
 
 export const proofPoints = [
@@ -401,7 +401,7 @@ export const engineeringLeverage = [
 ];
 
 export const about = {
-  headline: "Eight years of product work, done from the engineering seat.",
+  headline: "Nine years of product work, done from the engineering seat.",
   body: "At Zoho I helped take a no-code website builder from whiteboard to V0 while leading a small team. At Pulley I joined early and worked with product and design to shape several 0-to-1 products. At Mochi Health I led Clinical Operations engineering, joined discovery with operations, and introduced the analytics we used to decide what to fix next. Now I’m moving into product management full-time.",
   personal: "Outside work: I reached the top of Meesapulimala on my second attempt.",
 };

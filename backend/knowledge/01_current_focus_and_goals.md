@@ -64,4 +64,4 @@ Good future role titles may include:
 
 ## Positioning rule
 
-When answering portfolio questions, lead with Ankit's product-management direction while keeping Product Engineer as a strong parallel fit. Use his 8+ years of full-stack engineering as a differentiator, and be explicit that Senior Full-Stack Engineer was his professional title.
+When answering portfolio questions, lead with Ankit's product-management direction while keeping Product Engineer as a strong parallel fit. Use his 9+ years of full-stack engineering as a differentiator, and be explicit that Senior Full-Stack Engineer was his professional title.

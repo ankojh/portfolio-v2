@@ -18,7 +18,7 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
         <div className="intro-main">
           <p className="section-kicker"><span className="status-dot" /> A builder’s path into product</p>
           <h1 id="intro-heading">Hi, I’m Ankit.<br />I care about<br /><WorthBuilding /></h1>
-          <p className="intro-description">Eight years building at <strong>Pulley, Mochi Health and Zoho.</strong> I’m bringing that engineering depth into product management — starting with the people, the workflow, and the problem worth solving.</p>
+          <p className="intro-description">Nine years building at <strong>Pulley, Mochi Health and Zoho.</strong> I’m bringing that engineering depth into product management — starting with the people, the workflow, and the problem worth solving.</p>
           <div className="intro-links">
             <a href="#work" className="text-link">A few decisions I’ve helped ship <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
