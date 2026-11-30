@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 import type { EvidenceKind } from "@/content/site";
 
 /*
+ * Logo motion lives in index.css (.ao-spark): a slow light, paused for reduced motion.
+ *
  * AO, to infinity: one heavy band draws a triangular loop (the A) and a round loop (the O)
  * and crosses itself once. The A half takes currentColor, the O half persimmon. The strand
  * from the O's lower edge into the A's right leg passes over; the gap under it is a mask, so
@@ -13,20 +15,49 @@ const AO_BAND = "M45 32 L23 6 L4 57 L31 57 L45 32";
 const AO_LOOP = "M45 32 C50.9 21.5 57 10 69 10 C81.15 10 91 19.85 91 32 C91 44.15 81.15 54 69 54 C57 54 52.75 41.2 45 32";
 const AO_OVER = "M53.34 43.72 C50.64 39.94 48.1 35.68 45 32 L37.9 23.6";
 
+/*
+ * A light travels the band forever: the whole infinity as one path, starting at the
+ * crossing and running the A first. Under the crossing it rides in the masked group, so it
+ * dips under like the band does; on the strand that passes over, a second copy rides the
+ * AO_OVER path in step. Lengths are measured from the geometry above (in viewBox units):
+ * the full loop is 281.5, the over strand 25.4, and the crossing sits 14.4 into it.
+ */
+const AO_PATH = `${AO_BAND} ${AO_LOOP.replace(/^M45 32 /, "")}`;
+const AO_LENGTH = 281.5;
+const AO_OVER_LENGTH = 25.4;
+const AO_OVER_LEAD = 14.4;
+const AO_SPARK = 26;
+
 export function AoLogo({ size = 36, className }: { size?: number; className?: string }) {
   const crossingId = useId();
+  const overId = useId();
+  const dash = `${AO_SPARK} ${AO_LENGTH - AO_SPARK}`;
   return (
-    <svg viewBox="0 0 96 64" width={size * 1.5} height={size} className={className} role="img" aria-label="AO monogram: an A and an O drawn as one infinity loop">
-      <defs><mask id={crossingId} maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="64">
-        <rect width="96" height="64" fill="white" />
-        <path d={AO_OVER} fill="none" stroke="black" strokeWidth="14" />
-      </mask></defs>
+    <svg viewBox="0 0 96 64" width={size * 1.5} height={size} className={cn("ao-logo", className)} role="img" aria-label="AO monogram: an A and an O drawn as one infinity loop">
+      <defs>
+        <mask id={crossingId} maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="64">
+          <rect width="96" height="64" fill="white" />
+          <path d={AO_OVER} fill="none" stroke="black" strokeWidth="14" />
+        </mask>
+        <mask id={overId} maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="64">
+          <path d={AO_OVER} fill="none" stroke="white" strokeWidth="9" strokeLinecap="round" />
+        </mask>
+      </defs>
       <g fill="none" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
         <g mask={`url(#${crossingId})`}>
           <path d={AO_BAND} stroke="currentColor" />
           <path d={AO_LOOP} stroke="#a4452d" />
+          <path className="ao-spark" d={AO_PATH} pathLength={AO_LENGTH} strokeDasharray={dash} />
         </g>
         <path d={AO_OVER} stroke="currentColor" />
+        <path
+          className="ao-spark ao-spark--over"
+          d={AO_OVER}
+          pathLength={AO_OVER_LENGTH}
+          strokeDasharray={dash}
+          strokeDashoffset={-AO_OVER_LEAD}
+          mask={`url(#${overId})`}
+        />
       </g>
     </svg>
   );

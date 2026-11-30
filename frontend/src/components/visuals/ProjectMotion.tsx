@@ -8,15 +8,19 @@ import { SceneContext } from "@/components/visuals/sceneControl";
  * observe, whether it should be moving at all.
  *
  * Motion yields in four cases — the system asks for reduced motion, the tab is hidden,
- * the scene has scrolled out of view, or someone has taken the scene over by hand. The
- * fifth, pausing under a pointer or keyboard focus, is pure CSS in project-stories.css,
- * because it has to respond faster than a render.
+ * the scene has scrolled out of view, or someone has taken the scene over by hand (which
+ * stops only the story, not the ambient layer). The fifth, pausing while keyboard focus is
+ * inside a scene, is pure CSS in project-stories.css, because it has to respond faster
+ * than a render. The pointer deliberately never pauses anything.
  */
 type Motion = { reduced: boolean; hidden: boolean };
 const MotionContext = createContext<Motion | null>(null);
 
 /** One pass of a scene's animation; the CSS keyframes share this duration. */
 export const SCENE_DURATION = 4800;
+
+/** The ambient layer's longest loop; every ambient period divides it. */
+export const AMBIENT_PERIOD = SCENE_DURATION * 2;
 
 /** Half a scene has to be in view before it is worth animating. */
 const VISIBLE_RATIO = 0.5;
@@ -53,11 +57,19 @@ export function MotionScene({ kind, children, className = "" }: { kind: string; 
   }, []);
   // A scene reused for a different visual is a different scene, and starts untouched.
   useEffect(() => { setHeld(false); }, [kind]);
-  const playing = visible && !held && !motion?.reduced && !motion?.hidden;
-  // Taking a scene over by hand stops it for good: there is no control to hand it back,
-  // so a choice someone made is never animated over.
+  const alive = visible && !motion?.reduced && !motion?.hidden;
+  const playing = alive && !held;
+  // Taking a scene over by hand stops its story for good: there is no control to hand it
+  // back, so a choice someone made is never animated over. The ambient layer (data-alive)
+  // keeps breathing regardless, because it never touches what the choice changed.
   const control = useMemo(() => ({ playing, takeOver: () => setHeld(true) }), [playing]);
-  return <div ref={element} className={`motion-scene motion-scene--${kind} ${className}`} data-playing={playing ? "true" : "false"}>
+  // Every scene's ambient layer reads one page clock, so scenes that come into view at
+  // different moments still float and pulse in step with each other.
+  const [phase, setPhase] = useState(0);
+  useEffect(() => { if (alive) setPhase(-(performance.now() % AMBIENT_PERIOD)); }, [alive]);
+  return <div ref={element} className={`motion-scene motion-scene--${kind} ${className}`}
+    data-playing={playing ? "true" : "false"} data-alive={alive ? "true" : "false"}
+    style={{ ["--alive-phase" as string]: `${Math.round(phase)}ms` }}>
     <SceneContext.Provider value={control}><div className="scene-art">{children}</div></SceneContext.Provider>
   </div>;
 }

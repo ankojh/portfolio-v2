@@ -103,9 +103,9 @@
 [data-playing="true"] .practitioner-0 { animation:team-left 4.8s ease both; }[data-playing="true"] .practitioner-1 { animation:team-middle 4.8s ease both; }[data-playing="true"] .practitioner-2 { animation:team-right 4.8s ease both; }
 [data-playing="true"] .record-middle { animation:record-transfer 4.8s ease both; }[data-playing="true"] .ledger-scanner { animation:ledger-scan 4.8s ease both; }[data-playing="true"] .ledger-seal { animation:work-check 4.8s ease both; }
 [data-playing="true"] .portal-field strong { animation:portal-fill 4.8s ease both; }[data-playing="true"] .work-delay-1 strong,[data-playing="true"] .work-delay-1 svg { animation-delay:.4s;animation-duration:4.4s; }[data-playing="true"] .work-delay-2 strong,[data-playing="true"] .work-delay-2 svg { animation-delay:.8s;animation-duration:4s; }[data-playing="true"] .portal-ready { animation:work-stamp 4.8s ease both; }
-@keyframes work-bars{0%,10%{transform:scaleY(.1)}65%,100%{transform:scaleY(1)}}
-@keyframes work-write{0%,15%{clip-path:inset(0 100% 0 0)}70%,100%{clip-path:inset(0)}}
-@keyframes work-check{0%,25%{opacity:.15;transform:scale(.6)}60%,100%{opacity:1;transform:scale(1)}}
+@keyframes work-bars{0%{transform:scaleY(.1)}88%,100%{transform:scaleY(1)}}
+@keyframes work-write{0%,5%{clip-path:inset(0 100% 0 0)}88%,100%{clip-path:inset(0)}}
+@keyframes work-check{0%,10%{opacity:.15;transform:scale(.6)}80%,100%{opacity:1;transform:scale(1)}}
 @keyframes work-stamp{0%,50%{opacity:0}65%{opacity:1;scale:1.08}78%,100%{opacity:1;scale:1}}
 @keyframes license-wrong{0%,30%{opacity:1}42%,100%{opacity:0}}
 @keyframes license-correct{0%,38%{opacity:0}52%,100%{opacity:1}}
@@ -118,7 +118,7 @@
 @keyframes team-right{0%,25%{transform:translateX(-40%) rotate(0);opacity:.3}65%,100%{transform:translateX(0) rotate(4deg);opacity:1}}
 @keyframes record-transfer{0%,15%{transform:rotate(-4deg) translateX(-4px)}55%{transform:rotate(3deg) translateX(12px)}85%,100%{transform:rotate(-4deg) translateX(-4px)}}
 @keyframes ledger-scan{0%,10%{top:20%;opacity:0}20%{opacity:.7}70%{top:80%;opacity:.7}85%,100%{top:80%;opacity:0}}
-@keyframes portal-fill{0%,10%{clip-path:inset(0 100% 0 0)}55%,100%{clip-path:inset(0)}}
+@keyframes portal-fill{0%,5%{clip-path:inset(0 100% 0 0)}80%,100%{clip-path:inset(0)}}
 /* Container queries keep the same illustration useful in cards and wide case studies. */
 @container (max-height:280px){
  .work-stage{padding:12px 18px;gap:9px}.work-scene-label{font-size:8px}.work-scene-note{font-size:12px}
@@ -201,10 +201,41 @@
 .motion-scene[data-playing="true"] *::before,
 .motion-scene[data-playing="true"] *::after { animation-iteration-count:infinite; animation-direction:alternate; }
 .motion-scene[data-playing="true"] .hush-wave i:nth-child(even) { animation-direction:alternate-reverse; }
-/* Motion gives way to attention. With no pause button, a scene under the pointer or
-   holding keyboard focus is how a reader stops it — and how a screen-reader user does,
-   since moving through the controls inside a scene settles it. */
-@media (hover:hover) {
-  .motion-scene:hover *,.motion-scene:hover *::before,.motion-scene:hover *::after { animation-play-state:paused; }
-}
+/* The ambient layer: something in every scene is always moving, between story beats and
+   after someone has made a choice (data-alive ignores a hand takeover; data-playing does
+   not). It moves only paper, light and emphasis — never what a choice changed — and it
+   runs off one page clock (--alive-phase), so every scene floats and pulses in step.
+   Periods divide 9.6s. Each rule spells out its direction, because the shorthand would
+   otherwise inherit the story loop's alternate from the rule above. */
+.motion-scene { --alive-phase:0ms; }
+.motion-scene[data-alive="true"] :is(.input-sheet,.license-record,.offer-letter,.update-edition,.physician-anchor,.credential-ledger,.onboarding-portal,.scene-run-plan,.focus-play-track,.self-end),
+.motion-scene--council[data-alive="true"] .ui-card { animation:alive-float 9.6s ease-in-out calc(var(--alive-phase)) infinite normal; }
+.motion-scene[data-alive="true"] :is(.valuation-paper,.offer-terms,.company-snippets,.practitioner-roster,.record-stack) { animation:alive-float 9.6s ease-in-out calc(var(--alive-phase) - 4.8s) infinite normal; }
+.motion-scene[data-alive="true"] :is(.physician-anchor .work-avatar,.token-next,.focus-play-track > span,.scene-run-plan .border-terra,.motion-scene--hush-player .ui-card > span:first-child) { animation:alive-pulse 2.4s ease-in-out calc(var(--alive-phase)) infinite normal; }
+.motion-scene[data-alive="true"] :is(.license-person > svg,.record-front > svg) { animation:alive-glow 3.2s ease-in-out calc(var(--alive-phase)) infinite normal; }
+.motion-scene[data-alive="true"] .heads-video > svg { animation:alive-beat 2.4s ease-in-out calc(var(--alive-phase)) infinite normal; }
+.motion-scene[data-alive="true"] .dor-land { animation:alive-turn 9.6s ease-in-out calc(var(--alive-phase)) infinite normal; }
+/* Things that take turns: a reviewer's eye down the valuation inputs, the portal's nav, the
+   feed's thumbnails and Ask's sources. Lags are a third of the loop apart. */
+.motion-scene[data-alive="true"] .input-row { animation:alive-review 4.8s ease-in-out calc(var(--alive-phase) + var(--alive-lag,0s)) infinite normal; }
+.motion-scene[data-alive="true"] :is(.onboarding-portal aside i,.heads-recommendation > i,.ui-card .flex-wrap > span) { animation:alive-turn-taking 4.8s ease-in-out calc(var(--alive-phase) + var(--alive-lag,0s)) infinite normal; }
+:is(.input-row,.onboarding-portal aside i):nth-child(3),.ui-card .flex-wrap > span:nth-child(2),.heads-recommendation:nth-child(2) > i { --alive-lag:-3.2s; }
+:is(.input-row,.onboarding-portal aside i):nth-child(4) { --alive-lag:-1.6s; }
+.input-row { margin-inline:-6px; padding-inline:6px; border-radius:3px; }
+/* Valuation: the bars settle into a report, then keep recalculating around their values. */
+.valuation-bars i:nth-child(2) { --alive-lag:-.6s; }.valuation-bars i:nth-child(3) { --alive-lag:-1.2s; }.valuation-bars i:nth-child(4) { --alive-lag:-1.8s; }.valuation-bars i:nth-child(5) { --alive-lag:-2.4s; }
+.motion-scene[data-alive="true"] .valuation-bars i { animation:bar-live 3.2s ease-in-out calc(var(--alive-phase) + var(--alive-lag,0s)) infinite normal; }
+.motion-scene[data-playing="true"] .valuation-bars i { animation:work-bars 4.8s ease 0s infinite alternate both,bar-live 3.2s ease-in-out calc(var(--alive-phase) + var(--alive-lag,0s)) infinite normal; }
+@keyframes alive-float { 0%,100% { translate:0 0; } 50% { translate:0 -4px; } }
+@keyframes alive-pulse { 0%,100% { box-shadow:0 0 0 0 #a4452d00; } 50% { box-shadow:0 0 0 5px #a4452d2e; } }
+@keyframes alive-glow { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+@keyframes alive-beat { 0%,100% { scale:1; } 50% { scale:1.18; } }
+@keyframes alive-turn { 0%,100% { translate:-14px 0; } 50% { translate:14px 0; } }
+@keyframes alive-review { 0%,100% { background-color:transparent; } 12%,30% { background-color:#a4452d17; } 42% { background-color:transparent; } }
+@keyframes alive-turn-taking { 0%,100% { opacity:.6; } 12%,30% { opacity:1; } 42% { opacity:.6; } }
+@keyframes bar-live { 0%,100% { scale:1 1; } 50% { scale:1 .78; } }
+
+/* The pointer never pauses a scene: motion keeps running under the mouse. Keyboard focus
+   inside a scene still settles it, which is how a keyboard or screen-reader user stops
+   one while working its controls. Reduced motion stops everything (index.css). */
 .motion-scene:focus-within *,.motion-scene:focus-within *::before,.motion-scene:focus-within *::after { animation-play-state:paused; }
