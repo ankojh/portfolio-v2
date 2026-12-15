@@ -7,7 +7,7 @@ export const workCases: CaseSummary[] = [
   featuredCase,
   supportingCases.find((item) => item.id === "license")!,
   {
-    id: "offer-letter", meta: "Pulley · Hiring & equity", title: "An offer workflow people actually used.",
+    id: "offer-letter", name: "Offer Letter Builder", short: "Thousands of offer letters sent through a V1 I built as the sole engineer.", meta: "Pulley · Hiring & equity", title: "An offer workflow people actually used.",
     problem: "Companies needed a reliable way to create and manage offer letters alongside their equity workflows.",
     bet: "Scope a usable first version with product and design, and carry it through launch with clear end-to-end ownership.",
     outcome: "Thousands of offer letters were sent through the product after launch.",
@@ -15,7 +15,7 @@ export const workCases: CaseSummary[] = [
     tags: shipped, href: "/work/offer-letter", visual: "offer-flow", visualCaption: "Illustrative offer letter assembly",
   },
   {
-    id: "communications-hub", meta: "Pulley · Investor communication", title: "Company updates, connected to company data.",
+    id: "communications-hub", name: "Communications Hub", short: "Investor updates tied to company data, replacing email-based workflows.", meta: "Pulley · Investor communication", title: "Company updates, connected to company data.",
     problem: "Investor updates lived in email-based workflows, separated from the company data they were meant to communicate.",
     bet: "Bring investor communication into the product and connect updates to the company’s data.",
     outcome: "Replaced email-based workflows with more consistent, transparent investor updates.",
@@ -23,7 +23,7 @@ export const workCases: CaseSummary[] = [
     tags: shipped, href: "/work/communications-hub", visual: "comms-flow", visualCaption: "Illustrative investor update composition",
   },
   {
-    id: "collaborating-physicians", meta: "Mochi Health · Care operations", title: "One physician. A broader care team.",
+    id: "collaborating-physicians", name: "Collaborating Physicians", short: "One physician supervising several nurse practitioners, expanding care capacity.", meta: "Mochi Health · Care operations", title: "One physician. A broader care team.",
     problem: "Care operations needed a way for physicians to supervise multiple nurse practitioners as the provider network grew.",
     bet: "Make the collaborating-physician relationship a supported product workflow.",
     outcome: "Launched the Collaborating Physicians product, expanding care capacity across hundreds of providers in the United States.",
@@ -31,7 +31,7 @@ export const workCases: CaseSummary[] = [
     tags: shipped, href: "/work/collaborating-physicians", visual: "physician-flow", visualCaption: "Illustrative care-team roster",
   },
   {
-    id: "credentialing", meta: "Mochi Health · Insurance operations", title: "Reliable credentials, through a large migration.",
+    id: "credentialing", name: "Credentialing", short: "A credentialing system built with Insurance, migrating hundreds of thousands of records.", meta: "Mochi Health · Insurance operations", title: "Reliable credentials, through a large migration.",
     problem: "Insurance operations needed a credentialing system that improved workflow speed and data consistency while existing records moved into it.",
     bet: "Own the product and engineering partnership with Insurance, treating workflow design and migration as parts of the same delivery.",
     outcome: "Improved speed and data consistency while migrating hundreds of thousands of records.",
@@ -39,7 +39,7 @@ export const workCases: CaseSummary[] = [
     tags: shipped, href: "/work/credentialing", visual: "credential-flow", visualCaption: "Illustrative record reconciliation",
   },
   {
-    id: "provider-onboarding", meta: "Mochi Health · Provider experience", title: "Bring onboarding inside the portal.",
+    id: "provider-onboarding", name: "Provider Onboarding", short: "Onboarding brought into the portal, from data collection to credentialing.", meta: "Mochi Health · Provider experience", title: "Bring onboarding inside the portal.",
     problem: "Provider onboarding happened outside the Mochi portal, separating the start of a provider’s journey from the tools used to manage it.",
     bet: "Bring onboarding into the portal, including provider data collection and credentialing steps.",
     outcome: "A more streamlined onboarding workflow, with data collection and credentialing steps inside the Mochi portal.",
@@ -49,15 +49,27 @@ export const workCases: CaseSummary[] = [
 ];
 
 export type Decision = { title: string; detail: string; tradeoff: string };
+export type Figure = { value: string; label: string };
 export type CaseStudy = {
   slug: string; title: string; meta: string; summary: string; question: string; role: string;
   decisions: Decision[]; evidence: string; limits: string; next: string;
   visual: VisualKey; caption: string; sourceUrl?: string; tryHref?: string;
+  /** Which room of the gallery it hangs in: shipped work, or a project from the desk. */
+  room: "shipped" | "desk";
+  status: string;
+  /** The second half of the framing pair: the bet for shipped work, the principle for a project. */
+  bet: string; betLabel: string; summaryLabel: string;
+  stack?: string; figures?: Figure[];
 };
 
-type Notes = Pick<CaseStudy, "question" | "decisions" | "limits" | "next">;
+type Notes = Pick<CaseStudy, "question" | "decisions" | "limits" | "next"> & { figures?: Figure[] };
 const workNotes: Record<string, Notes> = {
   valuation: {
+    figures: [
+      { value: "Days → ~2 hrs", label: "Valuation turnaround after the platform launched" },
+      { value: "1,800+", label: "Valuations supported in the platform’s first year" },
+      { value: "Team", label: "These describe the platform as a whole, not a controlled estimate of my individual impact" },
+    ],
     question: "How much of a valuation can become a repeatable workflow while preserving expert judgment?",
     decisions: [
       { title: "Make the repeated work explicit", detail: "The initiative brought analyst tooling, structured inputs, review states and generated documents into a more repeatable process. I led the analyst-facing implementation and partnered on the workflow design.", tradeoff: "Standardization has to leave room for the analyst’s case-specific judgment." },
@@ -67,6 +79,11 @@ const workNotes: Record<string, Notes> = {
     next: "A useful follow-up would separate time spent gathering inputs, reviewing and generating reports to identify the next constraint.",
   },
   license: {
+    figures: [
+      { value: "~1,000", label: "Providers using the Clinical Ops workflows" },
+      { value: "200K+", label: "Patients whose care those workflows support" },
+      { value: "Fewer tickets", label: "A recurring class of operational tickets reduced — a qualitative outcome" },
+    ],
     question: "Can operations correct a license-state mistake without creating another engineering ticket?",
     decisions: [
       { title: "Treat state as the product", detail: "The work focused on accurate license states and clear transitions so operations could understand what had happened.", tradeoff: "A clear interface depends on the underlying state model being correct." },
@@ -200,6 +217,8 @@ export const caseStudies: CaseStudy[] = [
     slug: item.href!.split("/").pop()!, title: item.title, meta: item.meta,
     summary: item.problem, role: item.role, evidence: item.outcome,
     visual: item.visual, caption: item.visualCaption, ...workNotes[item.id],
+    room: "shipped" as const, status: item.tags.map((tag) => tag.label).join(" · "),
+    bet: item.bet, betLabel: "The bet", summaryLabel: "The friction",
   })),
   ...projects.filter((item) => item.slug !== "heads-down").map((item) => ({
     slug: item.slug, title: item.name, meta: item.meta,
@@ -207,5 +226,7 @@ export const caseStudies: CaseStudy[] = [
     evidence: item.evidence, visual: item.visual, caption: "Illustrative product reconstruction",
     sourceUrl: item.sourceUrl, tryHref: item.slug === "ask-ankit" ? "/#ask" : undefined,
     ...independentNotes[item.slug],
+    room: "desk" as const, status: item.status.label, stack: item.stack,
+    bet: item.principle, betLabel: "The principle", summaryLabel: "The idea",
   })),
 ];

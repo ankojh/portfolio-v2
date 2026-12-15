@@ -33,7 +33,7 @@ function CheckDot({ state }: { state: "done" | "current" | "todo" }) {
     <span
       className={cn(
         "size-4 rounded-full border-solid",
-        state === "current" ? "border-2 border-terra" : "border-[1.5px] border-[#B9AA94]",
+        state === "current" ? "border-2 border-terra" : "border-[1.5px] border-quiet",
       )}
     />
   );
@@ -74,8 +74,8 @@ export function TffApproval() {
       <div aria-hidden="true"><RunPlan /></div>
       <div className="ui-card absolute right-5 top-[26px] w-1/2 p-3.5">
         <div aria-hidden="true">
-          <div className="label text-[10px] text-[#8A3A1C]">{decisions[decision].label}</div>
-          <div className="mt-2 rounded-md bg-[#F5EFE6] p-2 font-mono text-[11.5px]">run_command  pytest -q</div>
+          <div className="label text-[10px] text-terra">{decisions[decision].label}</div>
+          <div className="mt-2 rounded-md bg-[#2B2723] p-2 font-mono text-[11.5px]">run_command  pytest -q</div>
         </div>
         <SceneNote className="mt-2 text-[11px] leading-snug text-quiet">{decisions[decision].note}</SceneNote>
         {/* Both decisions stay fully legible whichever one is taken: the chosen one is
@@ -84,12 +84,12 @@ export function TffApproval() {
           <SceneChoice
             pressed={decision === "approved"}
             onClick={() => choose("approved")}
-            className={cn("flex-1 rounded-[7px] p-[7px] text-center text-[11.5px] font-semibold", decision === "denied" ? "border border-[#CDBDA5] text-ink" : "bg-ink text-ground")}
+            className={cn("flex-1 rounded-[7px] p-[7px] text-center text-[11.5px] font-semibold", decision === "denied" ? "border border-[#3A352F] text-ink" : "bg-ink text-ground")}
           >Approve</SceneChoice>
           <SceneChoice
             pressed={decision === "denied"}
             onClick={() => choose("denied")}
-            className={cn("flex-1 rounded-[7px] border p-[7px] text-center text-[11.5px] font-semibold text-ink", decision === "denied" ? "border-ink bg-[#EFE2D4]" : "border-[#CDBDA5]")}
+            className={cn("flex-1 rounded-[7px] border p-[7px] text-center text-[11.5px] font-semibold text-ink", decision === "denied" ? "border-ink bg-sand" : "border-[#3A352F]")}
           >Deny</SceneChoice>
         </div>
       </div>
@@ -103,10 +103,10 @@ export function TffReview() {
       <div aria-hidden="true">
         <RunPlan />
         <div className="ui-card absolute right-5 top-[22px] w-1/2 p-3.5">
-          <div className="label text-[10px] text-[#8A3A1C]">Review worker changes</div>
-          <div className="mt-2 rounded-md bg-[#F5EFE6] p-2 font-mono text-[11px] leading-relaxed">
-            <div className="text-[#8A3A1C]">- return None</div>
-            <div className="text-[#2F5D3A]">+ return default</div>
+          <div className="label text-[10px] text-terra">Review worker changes</div>
+          <div className="mt-2 rounded-md bg-[#2B2723] p-2 font-mono text-[11px] leading-relaxed">
+            <div className="text-terra">- return None</div>
+            <div className="text-[#9CC59A]">+ return default</div>
           </div>
           <div className="mt-2.5 flex flex-col gap-1.5 text-[11.5px]">
             <span>☑ Hunk 1 · parser.py</span>
@@ -114,7 +114,7 @@ export function TffReview() {
           </div>
           <div className="mt-2.5 flex gap-1.5">
             <span className="flex-1 rounded-[7px] bg-ink p-[7px] text-center text-[11.5px] font-semibold text-ground">Integrate 1</span>
-            <span className="flex-1 rounded-[7px] border border-[#CDBDA5] p-[7px] text-center text-[11.5px] font-semibold">Discard</span>
+            <span className="flex-1 rounded-[7px] border border-[#3A352F] p-[7px] text-center text-[11.5px] font-semibold">Discard</span>
           </div>
         </div>
       </div>
@@ -135,7 +135,7 @@ export function HushPlayer() {
             <Pause className="size-3 fill-ground text-ground" />
           </span>
           <span className="hush-wave"><i /><i /><i /><i /><i /></span><span className="text-xs font-semibold">Heart</span>
-          <span className="rounded-full bg-[#F3ECE1] px-2 py-1 text-xs">1.25×</span>
+          <span className="rounded-full bg-[#2B2723] px-2 py-1 text-xs">1.25×</span>
           <span className="hidden text-[11.5px] text-quiet min-[400px]:inline">Waiting for new text…</span>
         </div>
       </div>
@@ -150,9 +150,9 @@ export function CouncilCard() {
         <div className="label text-[10px]">Meridian Council · emergency session</div>
         <div className="mt-1.5 font-serif text-[17px]">Review the matter</div>
         <div className="council-choices mt-3 flex gap-1.5">
-          <span className="flex-1 rounded-[7px] border border-[#CDBDA5] px-1 py-2 text-center text-[11.5px]">Rule for Aurelia</span>
+          <span className="flex-1 rounded-[7px] border border-[#3A352F] px-1 py-2 text-center text-[11.5px]">Rule for Aurelia</span>
           <span className="flex-1 rounded-[7px] bg-ink px-1 py-2 text-center text-[11.5px] text-ground">Middle ground</span>
-          <span className="flex-1 rounded-[7px] border border-[#CDBDA5] px-1 py-2 text-center text-[11.5px]">Rule for Korsav</span>
+          <span className="flex-1 rounded-[7px] border border-[#3A352F] px-1 py-2 text-center text-[11.5px]">Rule for Korsav</span>
         </div>
         <div className="mt-3 text-[11px] text-quiet">Commanders choose only from legal moves: fortify · open_talks · hold …</div>
       </div>
@@ -169,7 +169,7 @@ function ChatSample({ question, answer, sources }: { question: string; answer: s
         {sources && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {sources.map((source) => (
-              <span key={source} className="rounded-[5px] bg-[#F3ECE1] px-[7px] py-[3px] text-[10.5px] text-[#6B4A33]">{source}</span>
+              <span key={source} className="rounded-[5px] bg-[#2B2723] px-[7px] py-[3px] text-[10.5px] text-body">{source}</span>
             ))}
           </div>
         )}

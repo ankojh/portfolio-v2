@@ -28,7 +28,7 @@ function ProjectFacts({ project }: { project: Project }) {
       {rows.map(([term, value]) => (
         <div key={term} className="contents">
           <dt className="pt-[3px] text-xs font-semibold uppercase tracking-[0.06em] text-terra">{term}</dt>
-          <dd className={cn("mb-2 text-[#3F372F] sm:mb-0", term === "Stack" && "text-quiet")}>{value}</dd>
+          <dd className={cn("mb-2 text-body sm:mb-0", term === "Stack" && "text-quiet")}>{value}</dd>
         </div>
       ))}
     </dl>
@@ -55,7 +55,7 @@ export function ProjectsPage() {
   const gridProjects = featuredHasCase ? rest : visible;
 
   return (
-    <main id="main" className="mx-auto w-full max-w-site px-5 pb-20 pt-6 sm:px-14 sm:pt-12">
+    <main id="main" className="page-width pb-20 pt-6 sm:pt-12">
       <div className="flex flex-wrap items-end justify-between gap-8">
         <div className="max-w-[720px]">
           <Eyebrow>Projects · {projects.length}</Eyebrow>
@@ -81,7 +81,7 @@ export function ProjectsPage() {
               onClick={() => setFilter(option)}
               className={cn(
                 "min-h-10 rounded-full border px-4 text-sm font-medium transition-colors",
-                filter === option ? "border-ink bg-ink text-ground" : "border-[#D5C6AE] text-ink hover:border-ink",
+                filter === option ? "border-ink bg-ink text-ground" : "border-rule text-ink hover:border-ink",
               )}
             >
               {option}
@@ -96,8 +96,8 @@ export function ProjectsPage() {
       <div className="motion-toolbar"><span>Illustrative product stories · looping gently · some you can try</span></div>
 
       {featured && featuredHasCase && (
-        <article id={featured.slug} className="mt-10 flex flex-wrap overflow-hidden rounded-3xl bg-sand">
-          <div className="relative min-h-[300px] min-w-0 flex-[1_1_520px] bg-[#E9DDCA] sm:min-h-[420px]">
+        <article id={featured.slug} className="mt-10 flex flex-wrap overflow-hidden rounded-md border border-rule bg-paper">
+          <div className="night-lit min-h-[320px] min-w-0 flex-[1_1_520px] rounded-none sm:min-h-[440px]">
             <VisualPanel visual={featured.visual} />
           </div>
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4 px-6 py-8 sm:px-11 sm:py-10">
@@ -106,7 +106,7 @@ export function ProjectsPage() {
               <EvidenceBadge kind={featured.status.kind} label={featured.status.label} />
             </div>
             <h2 className="display text-[32px] leading-tight sm:text-[40px]">{featured.name}</h2>
-            <p className="text-[17px] leading-relaxed text-[#3F372F]">{featured.oneLiner}</p>
+            <p className="text-[17px] leading-relaxed text-body">{featured.oneLiner}</p>
             <ProjectFacts project={featured} />
             <ProjectLink project={featured} />
           </div>
@@ -115,8 +115,8 @@ export function ProjectsPage() {
 
       <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-2">
         {gridProjects.map((project) => (
-          <article key={project.slug} id={project.slug} className="flex flex-col rounded-[22px] border border-[#E4D9C7] bg-paper p-3.5 pb-7">
-            <div className="relative h-[220px] overflow-hidden rounded-xl bg-clay">
+          <article key={project.slug} id={project.slug} className="flex flex-col rounded-md border border-rule bg-paper p-3.5 pb-7">
+            <div className="night-lit h-[260px]">
               <VisualPanel visual={project.visual} />
             </div>
             <div className="flex flex-col gap-3.5 px-3 pt-[22px]">
@@ -125,7 +125,7 @@ export function ProjectsPage() {
                 <EvidenceBadge kind={project.status.kind} label={project.status.label} />
               </div>
               <h2 className="display text-[28px] sm:text-[32px]">{project.name}</h2>
-              <p className="text-base leading-relaxed text-[#3F372F]">{project.oneLiner}</p>
+              <p className="text-base leading-relaxed text-body">{project.oneLiner}</p>
               <ProjectFacts project={project} />
               <ProjectLink project={project} />
             </div>

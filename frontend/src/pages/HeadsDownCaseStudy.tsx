@@ -123,7 +123,7 @@ function CaseSection({
 function Bar({ value, total, color }: { value: number; total: number; color: string }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex-1 border-l border-[#B9AA94]">
+      <div className="flex-1 border-l border-quiet">
         <div className="h-3 rounded-r" style={{ width: `${(value / total) * 100}%`, background: color }} />
       </div>
       <span className="w-11 text-[13.5px] font-semibold">{value}</span>
@@ -133,11 +133,9 @@ function Bar({ value, total, color }: { value: number; total: number; color: str
 
 export function HeadsDownCaseStudy() {
   return (
-    <main id="main" className="mx-auto w-full max-w-site px-5 pb-10 sm:px-14">
+    <main id="main" className="page-width pb-10">
       <div className="pb-8 pt-4 sm:pt-10">
-        <nav aria-label="Breadcrumb" className="text-sm text-quiet">
-          <Link to="/#work" className="text-terra hover:text-terra-deep">Work</Link> <span aria-hidden="true">/</span> Heads Down
-        </nav>
+        <Link to="/#desk" className="case-back">← Back to the gallery</Link>
         <Eyebrow className="mt-8 sm:mt-10">Case study · Independent project · Applied AI</Eyebrow>
         <h1 className="display mt-3 max-w-[960px] text-[38px] leading-[1.06] tracking-[-0.022em] sm:mt-[18px] sm:text-[66px] sm:leading-[1.04]">
           Heads Down: blur the distraction, <em className="italic text-terra">not the website.</em>
@@ -169,9 +167,9 @@ export function HeadsDownCaseStudy() {
         </dl>
       </div>
 
-      <section aria-label="Summary" className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-[#E4D9C7] bg-paper sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Summary" className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-rule bg-paper sm:grid-cols-2 lg:grid-cols-4">
         {summary.map((item, index) => (
-          <div key={item.label} className={index > 0 ? "border-t border-[#EDE3D4] px-6 py-5 sm:border-t-0 sm:border-l lg:py-[22px]" : "px-6 py-5 lg:py-[22px]"}>
+          <div key={item.label} className={index > 0 ? "border-t border-rule px-6 py-5 sm:border-t-0 sm:border-l lg:py-[22px]" : "px-6 py-5 lg:py-[22px]"}>
             <div className="label text-[10.5px] text-terra">{item.label}</div>
             <p className="mt-2 text-[15px] leading-normal">{item.body}</p>
           </div>
@@ -179,7 +177,7 @@ export function HeadsDownCaseStudy() {
       </section>
 
       <figure className="mt-12 sm:mt-14">
-        <div className="relative h-[330px] overflow-hidden rounded-md border border-rule sm:h-[380px]">
+        <div className="night-lit h-[340px] sm:h-[460px]">
           <VisualPanel visual="heads-down-window" />
         </div>
         <figcaption className="mt-3.5 text-[13px] leading-normal text-quiet">
@@ -189,7 +187,7 @@ export function HeadsDownCaseStudy() {
 
       <div className="mt-14 sm:mt-[72px]">
         <CaseSection number="01" title="The user and the problem">
-          <p className="text-[16.5px] leading-[1.7] text-[#3F372F] sm:text-[17.5px]">
+          <p className="text-[16.5px] leading-[1.7] text-body sm:text-[17.5px]">
             Heads Down is for people whose work lives in the same apps and sites that distract them: a student watching a lecture, an engineer reading docs, someone researching an essay. Blocklists decide by website. That fails both ways — a Kano-model lecture on a video site is on-task for someone studying product management, and the recommendations next to it are not.
           </p>
           <p className="display mt-7 text-[24px] leading-[1.3] sm:mt-8 sm:text-[30px]">
@@ -211,16 +209,16 @@ export function HeadsDownCaseStudy() {
         <CaseSection number="03" title="Decisions and tradeoffs" id="decisions" wide>
           <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-2">
             {decisions.map((decision, index) => (
-              <div key={decision.title} className="flex flex-col gap-3 rounded-[18px] border border-[#E4D9C7] bg-paper p-5 sm:p-[26px] sm:pb-[22px]">
+              <div key={decision.title} className="flex flex-col gap-3 rounded-[18px] border border-rule bg-paper p-5 sm:p-[26px] sm:pb-[22px]">
                 <div className="label text-[11px] text-terra">Decision {index + 1}</div>
                 <h3 className="display text-[22px] font-medium leading-tight sm:text-[25px]">{decision.title}</h3>
                 <p className="text-[15.5px] leading-relaxed text-body">{decision.body}</p>
-                <p className="mt-1 border-t border-[#EDE3D4] pt-3 text-[14.5px] leading-normal text-quiet">
+                <p className="mt-1 border-t border-rule pt-3 text-[14.5px] leading-normal text-quiet">
                   <b className="font-semibold text-ink">Tradeoff:</b> {decision.tradeoff}
                 </p>
               </div>
             ))}
-            <div className="flex flex-col gap-3 rounded-[18px] border border-[#E4D6C1] bg-sand p-5 sm:p-[26px]">
+            <div className="flex flex-col gap-3 rounded-[18px] border border-rule bg-sand p-5 sm:p-[26px]">
               <div className="label text-[11px] text-terra">Extension</div>
               <h3 className="display text-[22px] font-medium leading-tight sm:text-[25px]">Start from the calendar, but never wait on it</h3>
               <p className="text-[15.5px] leading-relaxed text-body">
@@ -231,26 +229,26 @@ export function HeadsDownCaseStudy() {
         </CaseSection>
 
         <CaseSection number="04" title="Model evaluation" id="evaluation" wide>
-          <p className="max-w-[780px] text-[16.5px] leading-[1.7] text-[#3F372F] sm:text-[17.5px]">
+          <p className="max-w-[780px] text-[16.5px] leading-[1.7] text-body sm:text-[17.5px]">
             I built a benchmark before trusting either model: 48 hand-labeled screen regions across four tasks — studying product management, coding a backend, a group sync call, a history essay. Eleven are <b className="font-semibold">tricky</b>: a fixed blocklist would get them wrong.
           </p>
           <div className="mt-7 grid grid-cols-1 gap-5 xl:grid-cols-2">
-            <figure className="rounded-[18px] border border-[#E4D9C7] bg-paper p-5 sm:p-[26px]">
+            <figure className="rounded-[18px] border border-rule bg-paper p-5 sm:p-[26px]">
               <figcaption>
                 <div className="text-base font-semibold">Correct calls, by classifier</div>
                 <div className="mt-1 text-[13.5px] text-quiet">Cases answered correctly</div>
               </figcaption>
               <div className="mt-4 flex gap-4 text-[13px] text-body" aria-hidden="true">
                 <span className="flex items-center gap-1.5"><span className="size-3 rounded-[3px] bg-ink" />Jev (cloud)</span>
-                <span className="flex items-center gap-1.5"><span className="size-3 rounded-[3px] bg-[#C58A68]" />Laya (local)</span>
+                <span className="flex items-center gap-1.5"><span className="size-3 rounded-[3px] bg-terra" />Laya (local)</span>
               </div>
               <div className="mt-5 flex flex-col gap-5">
                 {classifierBars.map((row) => (
                   <div key={row.group}>
                     <div className="mb-2 text-[13.5px] font-semibold">{row.group}</div>
-                    <Bar value={row.jev} total={row.total} color="#1E1A16" />
+                    <Bar value={row.jev} total={row.total} color="#EDE7DD" />
                     <div className="mt-1" />
-                    <Bar value={row.laya} total={row.total} color="#C58A68" />
+                    <Bar value={row.laya} total={row.total} color="#E7B98E" />
                   </div>
                 ))}
               </div>
@@ -267,7 +265,7 @@ export function HeadsDownCaseStudy() {
                 The local model behaved like a site blocker: it marked a Kano-model lecture as distracting (0.91) and a sports score during a team call as fine.
               </p>
             </figure>
-            <figure className="rounded-[18px] border border-[#E4D9C7] bg-paper p-5 sm:p-[26px]">
+            <figure className="rounded-[18px] border border-rule bg-paper p-5 sm:p-[26px]">
               <figcaption>
                 <div className="text-base font-semibold">The wording of the question mattered most</div>
                 <div className="mt-1 text-[13.5px] text-quiet">Laya (local) accuracy on the same 48 cases, by prompt wording</div>
@@ -275,10 +273,10 @@ export function HeadsDownCaseStudy() {
               <div className="mt-5 flex flex-col gap-4">
                 {phrasingBars.map((row) => (
                   <div key={row.prompt}>
-                    <div className="mb-1.5 text-[13.5px] text-[#3F372F]">{row.prompt}</div>
+                    <div className="mb-1.5 text-[13.5px] text-body">{row.prompt}</div>
                     <div className="flex items-center gap-2.5">
-                      <div className="flex-1 border-l border-[#B9AA94]">
-                        <div className="h-3 rounded-r bg-[#C58A68]" style={{ width: `${row.value}%` }} />
+                      <div className="flex-1 border-l border-quiet">
+                        <div className="h-3 rounded-r bg-terra" style={{ width: `${row.value}%` }} />
                       </div>
                       <span className="w-11 text-[13.5px] font-semibold">{row.value}%</span>
                     </div>
@@ -297,7 +295,7 @@ export function HeadsDownCaseStudy() {
         </CaseSection>
 
         <CaseSection number="05" title="How I’d know it works" wide>
-          <p className="max-w-[780px] text-[16.5px] leading-[1.7] text-[#3F372F] sm:text-[17.5px]">
+          <p className="max-w-[780px] text-[16.5px] leading-[1.7] text-body sm:text-[17.5px]">
             Accuracy on a benchmark isn’t the outcome. The outcome is people staying on task without feeling policed. These are the signals I’d instrument for the first real study sessions.
           </p>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -313,18 +311,18 @@ export function HeadsDownCaseStudy() {
         </CaseSection>
 
         <CaseSection number="06" title="When it’s wrong" wide>
-          <div className="overflow-x-auto rounded-[18px] border border-[#E4D9C7] bg-paper">
+          <div className="overflow-x-auto rounded-[18px] border border-rule bg-paper">
             <table className="w-full min-w-[720px] border-collapse text-[15px] leading-normal">
               <thead>
                 <tr className="text-left">
                   {["Failure", "What happens", "How the product responds"].map((heading) => (
-                    <th key={heading} scope="col" className="label border-b border-[#E4D9C7] px-[22px] py-4 text-[11px]">{heading}</th>
+                    <th key={heading} scope="col" className="label border-b border-rule px-[22px] py-4 text-[11px]">{heading}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {failureModes.map(([failure, happens, response], index) => (
-                  <tr key={failure} className={index < failureModes.length - 1 ? "border-b border-[#EFE6D8]" : undefined}>
+                  <tr key={failure} className={index < failureModes.length - 1 ? "border-b border-rule" : undefined}>
                     <td className="px-[22px] py-4 align-top font-semibold">{failure}</td>
                     <td className="px-[22px] py-4 align-top text-body">{happens}</td>
                     <td className="px-[22px] py-4 align-top text-body">{response}</td>
@@ -339,7 +337,7 @@ export function HeadsDownCaseStudy() {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             <div className="border-t-2 border-ink pt-[18px]">
               <EvidenceBadge kind="prototype" label="Prototype evidence" />
-              <ul className="mt-4 flex list-disc flex-col gap-2.5 pl-[18px] text-[15px] leading-relaxed text-[#3F372F]">
+              <ul className="mt-4 flex list-disc flex-col gap-2.5 pl-[18px] text-[15px] leading-relaxed text-body">
                 <li>Builds, launches as a menu-bar app, and quits cleanly.</li>
                 <li>Benchmark results above.</li>
                 <li>Synthetic regression checks for cover continuity.</li>
@@ -348,7 +346,7 @@ export function HeadsDownCaseStudy() {
             </div>
             <div className="border-t-2 border-ink pt-[18px]">
               <EvidenceBadge kind="hypothesis" label="Not yet verified" />
-              <ul className="mt-4 flex list-disc flex-col gap-2.5 pl-[18px] text-[15px] leading-relaxed text-[#3F372F]">
+              <ul className="mt-4 flex list-disc flex-col gap-2.5 pl-[18px] text-[15px] leading-relaxed text-body">
                 <li>Cover alignment and scroll tracking on real apps.</li>
                 <li>End-to-end latency in a real session.</li>
                 <li>Calendar auto-start against real calendars.</li>
@@ -367,7 +365,7 @@ export function HeadsDownCaseStudy() {
         </CaseSection>
 
         <CaseSection number="08" title="What I left out of v1" wide>
-          <p className="max-w-[780px] text-[16.5px] leading-[1.7] text-[#3F372F] sm:text-[17.5px]">
+          <p className="max-w-[780px] text-[16.5px] leading-[1.7] text-body sm:text-[17.5px]">
             A focused v1 meant saying no to things that would have been easy to want. Some are deliberate; some are simply next.
           </p>
           <div className="mt-2 grid grid-cols-1 gap-x-10 md:grid-cols-2">

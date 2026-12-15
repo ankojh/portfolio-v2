@@ -15,24 +15,24 @@ const config = {
     extend: {
       fontFamily: {
         sans: ['"Instrument Sans"', "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        serif: ["Newsreader", "Georgia", "serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        // Paper, plum ink, persimmon accents.
-        ground: "#FAF7F2",
-        paper: "#FFFDFA",
-        sand: "#F1EBE6",
-        clay: "#EEE5DF",
-        stone: "#E8DCD4",
-        ink: "#382833",
-        body: "#62545B",
-        quiet: "#77676E",
-        rule: "#DFD3D2",
+        // Night gallery: a warm dark wall, light falling on the work, one amber accent.
+        ground: "#0F0E0D",
+        paper: "#181613",
+        sand: "#221F1B",
+        clay: "#1C1A17",
+        stone: "#1C1A17",
+        ink: "#EDE7DD",
+        body: "#BDB5A8",
+        quiet: "#9A9388",
+        rule: "#2A2723",
         terra: {
-          DEFAULT: "#A4452D",
-          deep: "#763022",
-          soft: "#F6E7DE",
+          DEFAULT: "#E7B98E",
+          deep: "#F3D9BE",
+          soft: "#2B241D",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -77,7 +77,7 @@ const config = {
         site: "1240px",
       },
       boxShadow: {
-        ui: "0 1px 2px rgba(70,45,20,.06), 0 22px 44px -18px rgba(70,45,20,.24)",
+        ui: "0 1px 0 rgba(255,255,255,.03), 0 30px 50px -24px rgba(0,0,0,.8)",
       },
     },
   },

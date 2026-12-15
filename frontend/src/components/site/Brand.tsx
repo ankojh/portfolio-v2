@@ -7,7 +7,7 @@ import type { EvidenceKind } from "@/content/site";
  * Logo motion lives in index.css (.ao-spark): a slow light, paused for reduced motion.
  *
  * AO, to infinity: one heavy band draws a triangular loop (the A) and a round loop (the O)
- * and crosses itself once. The A half takes currentColor, the O half persimmon. The strand
+ * and crosses itself once. The A half takes currentColor, the O half the gallery’s amber. The strand
  * from the O's lower edge into the A's right leg passes over; the gap under it is a mask, so
  * the mark works on any background.
  */
@@ -46,7 +46,7 @@ export function AoLogo({ size = 36, className }: { size?: number; className?: st
       <g fill="none" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
         <g mask={`url(#${crossingId})`}>
           <path d={AO_BAND} stroke="currentColor" />
-          <path d={AO_LOOP} stroke="#a4452d" />
+          <path d={AO_LOOP} stroke="#E7B98E" />
           <path className="ao-spark" d={AO_PATH} pathLength={AO_LENGTH} strokeDasharray={dash} />
         </g>
         <path d={AO_OVER} stroke="currentColor" />
@@ -74,7 +74,7 @@ export function PrintFlower({ className }: { className?: string }) {
 const dotClass: Record<EvidenceKind, string> = {
   // Shape, not just color, distinguishes the three evidence levels.
   shipped: "bg-ink",
-  prototype: "border border-ink bg-[linear-gradient(90deg,#1E1A16_50%,#FFFCF7_50%)]",
+  prototype: "border border-ink bg-[linear-gradient(90deg,#EDE7DD_50%,#0F0E0D_50%)]",
   hypothesis: "border-[1.5px] border-ink",
 };
 

@@ -34,13 +34,13 @@ export function AskAnkit({ onError }: { onError: (message: string) => void }) {
   }, [messages, pending]);
 
   return (
-    <div className="rounded-[20px] bg-ground p-5 sm:p-6">
+    <div className="rounded-md border border-rule bg-paper p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-[23px] font-semibold tracking-tight">Ask Ankit</h3>
+        <h3 className="font-serif text-[28px] font-normal leading-tight">Ask my notes</h3>
         <ServiceHealth />
       </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-body">Explore my decisions, projects and experience through a chat grounded in my notes.</p>
+      <p className="mt-2 text-sm leading-relaxed text-quiet">Answers come only from notes I wrote about my work, with sources. Off-topic questions are declined.</p>
 
       {conversation.length > 0 && (
         <div
@@ -57,14 +57,14 @@ export function AskAnkit({ onError }: { onError: (message: string) => void }) {
                 "max-w-[88%] whitespace-pre-wrap px-3.5 py-3 text-sm leading-relaxed",
                 message.role === "user"
                   ? "self-end rounded-[14px_14px_4px_14px] bg-ink text-ground"
-                  : "self-start rounded-[14px_14px_14px_4px] border border-[#E4D9C7] bg-white text-ink",
+                  : "self-start rounded-[14px_14px_14px_4px] border border-[#34302A] bg-sand text-ink",
               )}
             >
               {message.content}
             </p>
           ))}
           {pending && waiting && (
-            <p className="self-start rounded-[14px_14px_14px_4px] border border-[#E4D9C7] bg-white px-3.5 py-3 text-sm text-quiet">
+            <p className="self-start rounded-[14px_14px_14px_4px] border border-[#34302A] bg-sand px-3.5 py-3 text-sm text-quiet">
               {slow ? "The service may be waking up. Your question is still on its way…" : "Thinking…"}
             </p>
           )}
@@ -145,13 +145,13 @@ function AskComposer({
           onChange={(event) => setQuestion(event.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="e.g. What did Ankit own at Pulley?"
-          className="min-h-[46px] min-w-0 flex-1 resize-none rounded-xl border border-[#D5C6AE] bg-white px-3.5 py-3 text-[15px] leading-5 text-ink outline-none placeholder:text-quiet focus-visible:border-terra"
+          className="min-h-[46px] min-w-0 flex-1 resize-none rounded-xl border border-[#34302A] bg-ground px-3.5 py-3 text-[15px] leading-5 text-ink outline-none placeholder:text-quiet focus-visible:border-terra"
         />
         <button
           type="submit"
           disabled={disabled || !question.trim()}
           aria-label="Send question"
-          className="flex size-[46px] shrink-0 items-center justify-center rounded-full bg-ink text-ground transition-colors hover:bg-[#3A322A] disabled:opacity-40"
+          className="flex size-[46px] shrink-0 items-center justify-center rounded-full bg-ink text-ground transition-colors hover:bg-white disabled:opacity-40"
         >
           <ArrowUp className="size-[18px]" />
         </button>

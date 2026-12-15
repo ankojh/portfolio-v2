@@ -89,6 +89,10 @@ export const principles = [
 
 export type CaseSummary = {
   id: string;
+  /** Product name, used as the wall label on the homepage. */
+  name?: string;
+  /** One line for the homepage wall label. */
+  short?: string;
   meta: string;
   title: string;
   problem: string;
@@ -105,6 +109,8 @@ export type CaseSummary = {
 
 export const featuredCase: CaseSummary = {
   id: "valuation",
+  name: "Valuation Platform",
+  short: "Automate the repetition, keep the judgment. Turnaround fell from days to about two hours; 1,800+ valuations in the first year. Team outcome.",
   meta: "Pulley · Fintech · 0-to-1",
   title: "Valuation Platform: from days to about two hours",
   problem:
@@ -123,6 +129,8 @@ export const featuredCase: CaseSummary = {
 export const supportingCases: CaseSummary[] = [
   {
     id: "license",
+    name: "License expiry",
+    short: "Correct, clear and reversible. Fewer repeat tickets, in workflows used by ~1,000 providers caring for 200K+ patients.",
     meta: "Mochi Health · Healthcare operations",
     title: "License expiry: correct, clear and reversible",
     problem:
