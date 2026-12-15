@@ -59,7 +59,7 @@ export type CaseStudy = {
   status: string;
   /** The second half of the framing pair: the bet for shipped work, the principle for a project. */
   bet: string; betLabel: string; summaryLabel: string;
-  stack?: string; figures?: Figure[];
+  stack?: string; figures?: Figure[]; recognition?: string;
 };
 
 type Notes = Pick<CaseStudy, "question" | "decisions" | "limits" | "next"> & { figures?: Figure[] };
@@ -147,7 +147,7 @@ const independentNotes: Record<string, Notes> = {
       { title: "Separate repeated coverage from related stories", detail: "Specialized agents normalize, locate, classify and embed reports. Clustering groups coverage of one event; a separate relation judge assesses candidate links between distinct events.", tradeoff: "Semantic similarity does not establish causation. Predicted relationships remain labelled and inspectable." },
       { title: "Design for uneven model availability", detail: "Go agents coordinate over NATS JetStream, with durable messages, retries and entity-level idempotency. Configured fallbacks keep parts of the pipeline running when enrichment is unavailable; an operations surface exposes runtime state.", tradeoff: "A functioning fallback path is not equivalent to model-quality enrichment. The November 22 run used deterministic fallbacks for most later items after throttling." },
     ],
-    limits: "Dor is a team project by Haider Abbas, Nikhil Gaurav and Ankit Ojha. The bounded live-data run demonstrates selected functional paths, not independent accuracy, sustained reliability, or measured reader benefit. Placement and classification can be approximate; story links remain unverified. External alerts require separate demonstration.",
+    limits: "Dor is a team project by Haider Abbas, Nikhil Gaurav and Ankit Ojha. The pitch placing reflects how judges saw the idea, the demo and our answers to their questions; it doesn’t measure accuracy or reader benefit. The bounded live-data run demonstrates selected functional paths, not independent accuracy, sustained reliability, or measured reader benefit. Placement and classification can be approximate; story links remain unverified. External alerts require separate demonstration.",
     next: "Compare placement, clustering and relation judgments against human-labelled baselines, then observe whether readers can investigate an event and explain the evidence behind a connection.",
   },
   transformer: {
@@ -226,7 +226,7 @@ export const caseStudies: CaseStudy[] = [
     evidence: item.evidence, visual: item.visual, caption: "Illustrative product reconstruction",
     sourceUrl: item.sourceUrl, tryHref: item.slug === "ask-ankit" ? "/#ask" : undefined,
     ...independentNotes[item.slug],
-    room: "desk" as const, status: item.status.label, stack: item.stack,
+    room: "desk" as const, status: item.status.label, stack: item.stack, recognition: item.recognition,
     bet: item.principle, betLabel: "The principle", summaryLabel: "The idea",
   })),
 ];

@@ -207,6 +207,8 @@ export type Project = {
   evidence: string;
   explores: string;
   stack: string;
+  /** An outside award or placing, shown as one line on the wall label and case-study plaque. */
+  recognition?: string;
   href?: string;
   sourceUrl?: string;
   visual: VisualKey;
@@ -228,9 +230,10 @@ export const projects: Project[] = [
     oneLiner: "A real-time news globe that places reports, groups coverage of the same event, and surfaces possible connections between stories.",
     productQuestion: "Can a map help people connect the news without hiding its sources or uncertainty?",
     principle: "Make connections inspectable. A predicted relationship is a lead to investigate, not proof.",
-    evidence: "A team prototype. A bounded November 22 live-data run persisted 103 fresh articles and passed six core browser journeys. These are functional observations; accuracy and reader benefit are not yet independently established.",
+    evidence: "A team prototype that placed 2nd at Carnegie Mellon’s Advanced AI Entrepreneurial Pitch. A bounded November 22 live-data run persisted 103 fresh articles and passed six core browser journeys. These are functional observations; accuracy and reader benefit are not yet independently established.",
     explores: "Geographic context, agent coordination, source trust",
     stack: "Go · NATS JetStream · PostgreSQL + pgvector · SolidJS · MapLibre · Jev",
+    recognition: "2nd place · CMU Advanced AI Entrepreneurial Pitch",
     href: "/work/dor",
     sourceUrl: "https://github.com/ankojh/dor",
     visual: "dor-globe",

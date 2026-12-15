@@ -32,6 +32,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <dl className="plaque">
           <div><dt>My part</dt><dd>{study.role}</dd></div>
           <div><dt>Status</dt><dd>{study.status}</dd></div>
+          {study.recognition && <div><dt>Recognition</dt><dd className="honor">{study.recognition}</dd></div>}
           {study.stack && <div><dt>Built with</dt><dd>{study.stack}</dd></div>}
         </dl>
       </header>

@@ -18,6 +18,7 @@ const projectEvidenceKey = evidenceKey.map((tag) =>
 
 function ProjectFacts({ project }: { project: Project }) {
   const rows: Array<[string, string]> = [
+    ...(project.recognition ? [["Recognition", project.recognition] as [string, string]] : []),
     ["Product question", project.productQuestion],
     ["Principle", project.principle],
     [project.slug === "heads-down" ? "Evidence" : "What exists", project.evidence],

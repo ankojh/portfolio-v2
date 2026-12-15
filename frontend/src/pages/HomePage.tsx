@@ -78,6 +78,7 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
               <div className="wall-label">
                 <h3><Link to={project.href!}>{project.name}</Link></h3>
                 <span className="meta">{project.filters[project.filters.length - 1]}</span>
+                {project.recognition && <p className="honor">{project.recognition}</p>}
                 <p>{project.pitch}</p>
               </div>
             </article>
