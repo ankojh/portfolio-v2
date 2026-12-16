@@ -162,6 +162,16 @@ The ask flow embeds the question with `text-embedding-3-small`, retrieves the ne
 
 The `/ask` endpoint is intentionally scoped to portfolio questions about Ankit Ojha's work, projects, skills, background, and contact details. Unrelated questions are rejected before embeddings or answer-model calls run. The backend also enforces a default app-level rate limit of 10 accepted or unrelated-question attempts per IP address every 30 minutes.
 
+## Next-word prediction: `/predict`
+
+The backend exposes a next-word prediction endpoint for a planned portfolio feature (no page uses it yet). A client sends one word to `POST /predict` (`{"word": "product"}`). The backend embeds the word, retrieves the closest knowledge chunks (the same pgvector index as `/ask`), and asks `OPENAI_PREDICT_MODEL` (default `gpt-4.1-mini`) to continue the word into one short sentence using only those notes, with `logprobs` and `top_logprobs`. The response lists each next word with the model's real top candidates and probabilities:
+
+```json
+{"prompt": "product", "words": [{"word": "decisions", "candidates": [{"word": "decisions", "p": 0.46}, {"word": "management", "p": 0.31}]}]}
+```
+
+The prediction model must return token log-probabilities, so use a non-reasoning model. If a model returns none, the words come back without probabilities. Requests are limited to one word (letters, up to 32 characters) and to `PREDICT_RATE_LIMIT_COUNT` per IP every `PREDICT_RATE_LIMIT_WINDOW_MINUTES` (defaults 20 per 10 minutes, kept in memory). The visitor's word is not stored.
+
 ## Portfolio checks and motion
 
 From `frontend/`, run `npm test`, `npm run lint`, and `npm run build`. Regression tests cover the SSE protocol, transport failure/timeout behavior, completed-turn chat history, retry/concurrent submissions, project-to-case-study coverage, and illustration visibility, motion preferences and interaction state. From `backend/`, run `python -m pytest tests -q` (install the `dev` extra first); those tests mock upstream calls and cover project scope and safe embedding failures.

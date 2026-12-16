@@ -3,6 +3,7 @@ import { getClientMetadata } from "@/lib/clientMetadata";
 import type {
   ChatHistoryTurn,
   HealthResponse,
+  PredictResponse,
   TopQuestionsResponse,
 } from "@/types/chat";
 
@@ -100,6 +101,40 @@ export async function askQuestion({
     throw error;
   } finally {
     clearTimeout(timeout!);
+    signal?.removeEventListener("abort", abort);
+  }
+}
+
+/** Asks the background model to continue one word, grounded in the portfolio notes. */
+export async function predictNext(word: string, signal?: AbortSignal): Promise<PredictResponse> {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 45_000);
+  const abort = () => controller.abort();
+  if (signal?.aborted) controller.abort();
+  signal?.addEventListener("abort", abort, { once: true });
+  try {
+    let response: Response;
+    try {
+      response = await fetch(`${apiBaseUrl}/predict`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ word }),
+        signal: controller.signal,
+      });
+    } catch (error) {
+      if (timedOut) throw new Error("The model took too long. It may be waking up, so try again.");
+      if (signal?.aborted) throw error;
+      throw new Error("Couldn’t reach the model. Check your connection and try again.");
+    }
+    if (!response.ok) {
+      if (response.status === 429) throw new Error("The model needs a short break. Try again in a few minutes.");
+      if (response.status === 400) throw new Error("One word, letters only.");
+      throw new Error("The model is resting right now. Try again in a moment.");
+    }
+    return (await response.json()) as PredictResponse;
+  } finally {
+    clearTimeout(timer);
     signal?.removeEventListener("abort", abort);
   }
 }

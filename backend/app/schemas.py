@@ -1,4 +1,4 @@
-from typing import Any, Literal
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -37,3 +37,24 @@ class IngestResponse(BaseModel):
     chunks_indexed: int
     chunks_embedded: int = 0
     chunks_deleted: int = 0
+
+
+class PredictRequest(BaseModel):
+    word: str = Field(min_length=1, max_length=40)
+
+
+class PredictCandidate(BaseModel):
+    word: str
+    # The model's probability for this word; None when the model gave no log-probabilities.
+    p: Optional[float] = None
+
+
+class PredictedWord(BaseModel):
+    word: str
+    # The chosen word first, then the model's runners-up.
+    candidates: list[PredictCandidate]
+
+
+class PredictResponse(BaseModel):
+    prompt: str
+    words: list[PredictedWord]

@@ -14,12 +14,15 @@ from app.resume_events import record_resume_download_event
 from app.schemas import (
     AskRequest,
     IngestResponse,
+    PredictRequest,
+    PredictResponse,
     ResumeDownloadRequest,
     ResumeDownloadResponse,
     TopQuestionResponse,
     TopQuestionsResponse,
 )
 from app.services.ask import handle_ask_request
+from app.services.predict import handle_predict_request
 from app.services.health import get_health_status
 
 
@@ -63,6 +66,19 @@ def create_app() -> FastAPI:
         session: AsyncSession = Depends(get_session),
     ) -> StreamingResponse:
         return await handle_ask_request(
+            payload=payload,
+            request=http_request,
+            session=session,
+            settings=settings,
+        )
+
+    @app.post("/predict", response_model=PredictResponse)
+    async def predict(
+        payload: PredictRequest,
+        http_request: Request,
+        session: AsyncSession = Depends(get_session),
+    ) -> PredictResponse:
+        return await handle_predict_request(
             payload=payload,
             request=http_request,
             session=session,

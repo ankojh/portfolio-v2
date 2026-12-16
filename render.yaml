@@ -12,6 +12,8 @@ services:
         value: https://ankojh.com,https://www.ankojh.com
       - key: OPENAI_ANSWER_MODEL
         value: gpt-5-mini
+      - key: OPENAI_PREDICT_MODEL
+        value: gpt-4.1-mini
       - key: OPENAI_EMBEDDING_MODEL
         value: text-embedding-3-small
       - key: OPENAI_EMBEDDING_DIMENSIONS

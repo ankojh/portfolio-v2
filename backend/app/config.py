@@ -24,6 +24,11 @@ class Settings(BaseSettings):
     admin_api_token: Optional[str] = None
     ask_rate_limit_count: int = 12
     ask_rate_limit_window_minutes: int = 30
+    # Next-word prediction needs a model that returns token log-probabilities (a non-reasoning model).
+    openai_predict_model: str = "gpt-4.1-mini"
+    predict_max_words: int = 10
+    predict_rate_limit_count: int = 20
+    predict_rate_limit_window_minutes: int = 10
     cors_origins: str = Field(
         default=(
             "http://localhost:5173,"
