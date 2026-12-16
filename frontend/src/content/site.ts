@@ -414,7 +414,7 @@ export const engineeringLeverage = [
 export const about = {
   headline: "Nine years of product work, done from the engineering seat.",
   body: "At Zoho I helped take a no-code website builder from whiteboard to V0 while leading a small team. At Pulley I joined early and worked with product and design to shape several 0-to-1 products. At Mochi Health I led Clinical Operations engineering, joined discovery with operations, and introduced the analytics we used to decide what to fix next. Now I’m moving into product management full-time.",
-  personal: "Outside work: I reached the top of Meesapulimala on my second attempt.",
+  personal: "Off the clock: halfway up a trail, a few hundred miles into a road trip, or second-guessing an F1 pit wall from my couch.",
 };
 
 export const education = {

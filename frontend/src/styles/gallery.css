@@ -55,14 +55,25 @@
 .g-hero-copy b { color: var(--light); font-weight: 400; }
 
 /* Hero flow: requests pile up at the decision; agents build; people use it. One 4.8s beat. */
-.flow { --beat: 4.8s; display: grid; gap: 14px; min-width: 0; }
-.flow-stage { display: grid; grid-template-columns: minmax(0, 1.3fr) 60px minmax(0, 1fr) minmax(0, .9fr); gap: 0 18px; height: 300px; padding: 22px 22px 22px 0; }
-.flow-labels { display: grid; grid-template-columns: minmax(0, 1.3fr) 60px minmax(0, 1fr) minmax(0, .9fr); gap: 0 18px; padding-right: 22px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.flow-labels > span:first-child { padding-left: 22px; }
-.flow-label-gate { color: var(--amber); text-align: center; }
+.flow { --beat: 4.8s; --flow-cols: minmax(0, 1.15fr) 150px minmax(0, 1fr) minmax(0, .9fr); display: grid; gap: 18px; min-width: 0; margin-top: 40px; }
+/* Like a room's heading, so the picture reads as a section with a point, not decoration. */
+.flow-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; padding: 20px 0 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.flow-head h2 { font-size: 32px; line-height: 1.1; color: var(--light); }
+.flow-stage { display: grid; grid-template-columns: var(--flow-cols); gap: 0 18px; height: 300px; padding: 22px 22px 22px 0; }
+/* Four numbered steps, each under its part of the picture. */
+.flow-steps { counter-reset: flow-step; display: grid; grid-template-columns: var(--flow-cols); gap: 0 18px; padding-right: 22px; }
+.flow-steps li { counter-increment: flow-step; display: grid; gap: 4px; align-content: start; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.flow-steps li:first-child { margin-left: 22px; }
+.flow-steps li::before { content: counter(flow-step, decimal-leading-zero); font-size: 11px; letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.flow-steps b { font-size: 15px; font-weight: 500; color: var(--light); }
+.flow-steps span { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.flow-steps em { justify-self: start; margin-top: 6px; padding: 3px 9px; border: 1px solid rgba(231, 185, 142, .45); border-radius: 999px; font-style: normal; font-size: 11px; letter-spacing: .04em; color: var(--amber); }
+.flow-step-mine { border-top-color: var(--amber) !important; }
+.flow-step-mine b, .flow-step-mine::before { color: var(--amber) !important; }
 
 .flow-requests { position: relative; container-type: size; overflow: hidden; }
-.flow-req { position: absolute; right: calc(4px + var(--pile) * 50%); top: calc(var(--row) * 16% + 2%); padding: 6px 11px; border: 1px solid #3A352F; border-radius: 999px; background: #221F1B; font-size: 12px; line-height: 1.2; color: #CFC7BA; white-space: nowrap;
+/* Requests heading for the far pile slide under the ones already waiting, so labels never overlap. */
+.flow-req { position: absolute; z-index: var(--pile); right: calc(4px + var(--pile) * 50%); top: calc(var(--row) * 16% + 2%); padding: 6px 11px; border: 1px solid #3A352F; border-radius: 999px; background: #221F1B; font-size: 12px; line-height: 1.2; color: #CFC7BA; white-space: nowrap;
   animation: flow-arrive calc(var(--beat) * 2) cubic-bezier(.2,.7,.3,1) calc(var(--i) * var(--beat) / -6) infinite; }
 @keyframes flow-arrive {
   0% { translate: -100cqw 0; opacity: 0; }
@@ -72,7 +83,7 @@
   100% { translate: 0 0; opacity: 0; }
 }
 
-.flow-gate { position: relative; }
+.flow-gate { position: relative; container-type: inline-size; }
 .flow-gate svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .flow-gate path { fill: none; stroke: #8C857A; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .flow-chosen { position: absolute; top: 50%; left: 0; width: 26px; height: 10px; margin-top: -5px; border-radius: 999px; background: var(--amber); box-shadow: 0 0 18px rgba(231,185,142,.45);
@@ -80,8 +91,8 @@
 @keyframes flow-pass {
   0%, 20% { translate: -10px 0; opacity: 0; }
   30% { opacity: 1; }
-  55% { translate: 34px 0; opacity: 1; }
-  70%, 100% { translate: 64px 0; opacity: 0; }
+  55% { translate: 57cqw 0; opacity: 1; }
+  70%, 100% { translate: 107cqw 0; opacity: 0; }
 }
 
 .flow-agents { display: grid; align-content: center; gap: 14px; }
@@ -130,7 +141,7 @@
 @media (prefers-reduced-motion: reduce) {
   .flow * { animation: none !important; }
   .flow-req { translate: 0 0; opacity: .8; }
-  .flow-chosen { translate: 34px 0; }
+  .flow-chosen { translate: 57cqw 0; }
   .flow-people i:nth-child(-n+3) { background: #EDE7DD; }
   .flow-loop i { left: 50%; top: 100%; }
 }
@@ -267,15 +278,19 @@
   .g-hero-portrait .frame { width: 56%; padding: 10px; }
   .g-hero-copy { gap: 20px; padding-top: 0; }
   .g-hero-copy p { font-size: 16px; }
-  .flow-stage { grid-template-columns: minmax(0, 1.1fr) 30px minmax(0, .9fr) minmax(0, .8fr); gap: 0 10px; }
+  .flow { --flow-cols: minmax(0, 1.1fr) 44px minmax(0, .9fr) minmax(0, .8fr); margin-top: 24px; }
+  .flow-head { padding-top: 18px; }
+  .flow-head h2 { font-size: 28px; }
+  .flow-stage { gap: 0 10px; }
   .flow-stage { height: 230px; padding: 16px 14px 16px 0; }
   .flow-req { padding: 4px 8px; font-size: 10px; right: 2px; }
   .flow-req:nth-child(n+7) { display: none; }
   .flow-loop { left: 38%; right: 10%; bottom: 12px; height: 36px; border-radius: 0 0 20px 20px; }
   .flow-loop span { font-size: 9px; padding: 0 6px; bottom: -7px; }
-  .flow-labels { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 0; font-size: 10px; }
-  .flow-labels > span:first-child { padding-left: 0; }
-  .flow-labels > span:not(:last-child)::after { content: " →"; color: var(--muted); }
+  /* On a phone the steps can't sit under their columns, so they become a two-by-two list. */
+  .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; padding: 0; }
+  .flow-steps li:first-child { margin-left: 0; }
+  .flow-steps b { font-size: 14px; }
   .flow-agents { gap: 10px; }
   .flow-agent { grid-template-columns: 10px minmax(0, 1fr); gap: 6px; }
   .flow-agent em { display: none; }

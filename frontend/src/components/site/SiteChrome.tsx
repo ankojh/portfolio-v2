@@ -68,7 +68,7 @@ export function SiteFooter() {
   return (
     <footer className="page-width mt-auto">
       <div className="site-foot">
-        <span><AoLogo size={16} className="h-4 w-6 shrink-0 text-ink" /><span>© {new Date().getFullYear()} Ankit Ojha · Product scenes are illustrative reconstructions.</span></span>
+        <span><AoLogo size={16} className="h-4 w-6 shrink-0 text-ink" /><span>© {Math.max(2027, new Date().getFullYear())} Ankit Ojha · Product scenes are illustrative reconstructions.</span></span>
         <nav aria-label="Footer">
           <Link to="/#work">Work</Link>
           <Link to="/projects">Projects</Link>

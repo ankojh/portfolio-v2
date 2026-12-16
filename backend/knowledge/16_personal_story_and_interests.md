@@ -21,12 +21,18 @@ Ankit is curious, self-improving, and honest about what he knows and what he is 
 Personal and professional interests include:
 
 - Hiking and mountains.
+- Formula 1, especially race strategy and pit-wall calls.
+- Road trips.
 - Planes, drones, and aerospace-adjacent engineering.
 - AI tools and portfolio experiments.
 - Product management and strategy.
 - Developer tools.
 - Startup products.
 - Clean but slightly playful portfolio design.
+
+## Off the clock
+
+Outside work, Ankit is usually hiking, on a long road trip, or watching Formula 1 and second-guessing the teams' strategy calls. The portfolio puts it as: "Off the clock: halfway up a trail, a few hundred miles into a road trip, or second-guessing an F1 pit wall from my couch."
 
 ## Hiking story
 

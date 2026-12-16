@@ -34,7 +34,7 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
         </div>
         <figure className="night-lit g-hero-portrait">
           <div className="frame"><img src={profile.photoUrl} width={560} height={560} alt="Ankit Ojha by the Golden Gate Bridge" /></div>
-          <figcaption>Me, by the GG.</figcaption>
+          <figcaption>Me, by the Golden Gate.</figcaption>
         </figure>
         <HeroFlow />
       </section>
