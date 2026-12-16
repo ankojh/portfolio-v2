@@ -1,0 +1,66 @@
+/* A small, unframed note in the gap beside the introduction. */
+.prediction {
+  align-self: end; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr);
+  align-items: center; gap: 10px 12px; color: var(--muted);
+  font: 11px/1.55 ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+.prediction-line {
+  grid-column: 1 / -1; min-height: 3lh; display: block;
+  color: #b9b1a5; overflow-wrap: anywhere;
+}
+.prediction-line span { color: var(--amber); }
+.prediction-action button:focus-visible { outline: none; }
+.prediction-action button:focus-visible > span { outline: 1px solid var(--amber); outline-offset: 4px; }
+.prediction-step { display: flex; align-items: center; gap: 14px; min-height: 51px; }
+.prediction-step svg { width: 72px; flex-shrink: 0; }
+.prediction-step line { stroke: #494239; stroke-width: .65; }
+.prediction-step circle { fill: #918879; }
+.prediction-step .lit { stroke: var(--amber); fill: var(--amber); }
+.prediction-scores > div { display: grid; grid-template-columns: 10ch 38px 4ch; gap: 7px; align-items: center; }
+.prediction-scores span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prediction-scores i { display: block; height: 2px; background: var(--line); }
+.prediction-scores i i { background: currentColor; }
+.prediction-scores > div:first-child { color: var(--amber); }
+.prediction-action, .prediction form {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 12px;
+  min-width: 0; min-height: 44px; justify-content: space-between;
+}
+.prediction-action > span { font-size: 10px; }
+.prediction-action button { min-height: 44px; font: 13px "Instrument Sans", sans-serif; }
+.prediction-action button > span { padding-bottom: 4px; border-bottom: 1px solid #655e56; }
+.prediction button:hover, .prediction button:focus-visible { color: var(--amber); }
+.prediction form { gap: 4px; flex-wrap: wrap; }
+.prediction input {
+  flex: 1; min-width: 0; width: 0; background: transparent; font: 16px "Instrument Sans", sans-serif;
+  padding: 5px 3px; color: var(--light); border-bottom: 1px solid var(--muted);
+}
+.prediction input:focus-visible { outline: none; border-color: var(--amber); }
+.prediction form button { width: 44px; height: 44px; display: grid; place-items: center; }
+.prediction form button:first-of-type, .prediction [role="alert"] { color: var(--amber); }
+.prediction [role="alert"] { width: 100%; }
+@media (max-width: 1239px) {
+  .prediction { grid-template-columns: 1fr auto; align-self: start; max-width: 450px; }
+  .prediction-line { min-height: 2lh; }
+  .prediction-action { grid-column: 2; flex-direction: column; align-items: end; gap: 0; }
+  .prediction-action > span { font-size: 9px; }
+
+  .prediction-step svg { width: clamp(48px, 16vw, 70px); }
+  .prediction-step { gap: 10px; }
+}
+@media (max-width: 389px), (min-width: 901px) and (max-width: 1020px) {
+  .prediction-step { gap: 9px; }
+  .prediction-step svg { width: 48px; }
+  .prediction-scores > div { grid-template-columns: 9ch 26px 4ch; gap: 5px; }
+  .prediction-line { min-height: 3lh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prediction[data-playing="true"] .prediction-step :is(line,circle) { transition: stroke .22s, fill .22s; }
+  .prediction[data-playing="true"] .prediction-scores > div:first-child { animation: prediction-pick .32s ease-out; }
+  .prediction[data-playing="true"] .prediction-line[data-done="true"] { animation: prediction-settle .35s ease-out; }
+  .prediction[data-playing="true"][data-source="idle"] .prediction-line[data-done="true"] {
+    animation: prediction-settle .35s ease-out, prediction-fade .35s ease-in 2.85s forwards;
+  }
+}
+@keyframes prediction-fade { to { opacity: 0; } }
+@keyframes prediction-pick { from { color: var(--muted); } }
+@keyframes prediction-settle { from { color: var(--amber); } }

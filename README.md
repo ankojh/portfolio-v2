@@ -164,13 +164,17 @@ The `/ask` endpoint is intentionally scoped to portfolio questions about Ankit O
 
 ## Next-word prediction: `/predict`
 
-The backend exposes a next-word prediction endpoint for a planned portfolio feature (no page uses it yet). A client sends one word to `POST /predict` (`{"word": "product"}`). The backend embeds the word, retrieves the closest knowledge chunks (the same pgvector index as `/ask`), and asks `OPENAI_PREDICT_MODEL` (default `gpt-4.1-mini`) to continue the word into one short sentence using only those notes, with `logprobs` and `top_logprobs`. The response lists each next word with the model's real top candidates and probabilities:
+The homepage shuffles 61 reviewed portfolio sentences without replacement. They replay locally, with no prediction requests until a visitor submits a word. The network is illustrative. The scores in `frontend/src/data/predictions.json` come from GPT-4.1 mini generations based on public project and résumé facts. Each sentence starts with a prompt word. Each remaining word has a row containing its first token's probability followed by up to two alternative token and probability pairs. A missing score displays as a dash.
+
+**Try a word** sends one word to `POST /predict` (`{"word": "product"}`). A labeled sample starts immediately, preferring a matching example. The live result replaces it when ready. An unavailable or rate-limited service leaves the sample labeled. Reduced motion displays complete sentences without animation.
+
+The backend retrieves the closest notes from the same pgvector index as `/ask`. The OpenAI key needs access to embeddings and the Responses API. The prediction model (`OPENAI_PREDICT_MODEL`, default `gpt-4.1-mini`) supplies token log probabilities. The response groups tokens into whole words and preserves the first token's alternatives.
 
 ```json
 {"prompt": "product", "words": [{"word": "decisions", "candidates": [{"word": "decisions", "p": 0.46}, {"word": "management", "p": 0.31}]}]}
 ```
 
-The prediction model must return token log-probabilities, so use a non-reasoning model. If a model returns none, the words come back without probabilities. Requests are limited to one word (letters, up to 32 characters) and to `PREDICT_RATE_LIMIT_COUNT` per IP every `PREDICT_RATE_LIMIT_WINDOW_MINUTES` (defaults 20 per 10 minutes, kept in memory). The visitor's word is not stored.
+The prediction model must return token log-probabilities, so use a non-reasoning model. If a model returns none, the words come back without probabilities. Requests are limited to one word (up to 32 characters starting with an ASCII letter, with digits, hyphens and apostrophes allowed thereafter) and to `PREDICT_RATE_LIMIT_COUNT` per IP every `PREDICT_RATE_LIMIT_WINDOW_MINUTES` (defaults 20 per 10 minutes, kept in memory). The visitor's word is not stored.
 
 ## Portfolio checks and motion
 

@@ -1,6 +1,7 @@
 import { AskAnkit } from "@/components/AskAnkit";
 import { Link } from "@/components/site/Link";
 import { ResumeLink } from "@/components/site/SiteChrome";
+import { WordPrediction } from "@/components/visuals/WordPrediction";
 import { HeroFlow } from "@/components/visuals/HeroFlow";
 import { VisualPanel } from "@/components/visuals/ProductVisuals";
 import { about, education, experience, projects } from "@/content/site";
@@ -32,10 +33,9 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
             <a href="#work" className="walk"><span>Walk through the work</span><span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure className="night-lit g-hero-portrait">
-          <div className="frame"><img src={profile.photoUrl} width={560} height={560} alt="Ankit Ojha by the Golden Gate Bridge" /></div>
-          <figcaption>Me, by the Golden Gate.</figcaption>
-        </figure>
+        <WordPrediction />
+        <img className="g-hero-portrait" src={profile.photoUrl} width={560} height={560}
+          alt="Ankit Ojha by the Golden Gate Bridge" />
         <HeroFlow />
       </section>
 

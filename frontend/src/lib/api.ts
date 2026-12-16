@@ -105,6 +105,8 @@ export async function askQuestion({
   }
 }
 
+export class PredictionLimitError extends Error {}
+
 /** Asks the background model to continue one word, grounded in the portfolio notes. */
 export async function predictNext(word: string, signal?: AbortSignal): Promise<PredictResponse> {
   const controller = new AbortController();
@@ -128,7 +130,7 @@ export async function predictNext(word: string, signal?: AbortSignal): Promise<P
       throw new Error("Couldn’t reach the model. Check your connection and try again.");
     }
     if (!response.ok) {
-      if (response.status === 429) throw new Error("The model needs a short break. Try again in a few minutes.");
+      if (response.status === 429) throw new PredictionLimitError("The model needs a short break. Try again in a few minutes.");
       if (response.status === 400) throw new Error("One word, letters only.");
       throw new Error("The model is resting right now. Try again in a moment.");
     }

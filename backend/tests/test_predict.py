@@ -95,7 +95,11 @@ def app(monkeypatch):
 
 def completion(tokens, text="management decisions matter."):
     return SimpleNamespace(
-        choices=[SimpleNamespace(logprobs=SimpleNamespace(content=tokens) if tokens else None, message=SimpleNamespace(content=text))]
+        output=[SimpleNamespace(type="message", content=[
+            SimpleNamespace(type="output_text", logprobs=tokens)
+        ])],
+        output_text=text,
+        status="completed",
     )
 
 
@@ -111,7 +115,7 @@ async def test_predict_grounds_the_continuation_in_retrieved_notes(monkeypatch, 
         token("decisions", math.log(0.55), [("decisions", math.log(0.55)), ("thinking", math.log(0.25))]),
         token(".", math.log(0.9)),
     ]))
-    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    client = SimpleNamespace(responses=SimpleNamespace(create=create))
     monkeypatch.setattr(predict, "get_openai_client", lambda _: client)
     monkeypatch.setattr(predict, "create_embedding", AsyncMock(return_value=[0.1, 0.2]))
     retrieve = AsyncMock(return_value=[chunk])
@@ -127,9 +131,10 @@ async def test_predict_grounds_the_continuation_in_retrieved_notes(monkeypatch, 
     retrieve.assert_awaited_once()
     request = create.await_args.kwargs
     assert request["model"] == "test-model"
-    assert request["logprobs"] is True and request["top_logprobs"] >= 3
-    assert "Ankit built the Valuation Platform." in request["messages"][0]["content"]
-    assert request["messages"][1] == {"role": "user", "content": "product"}
+    assert request["include"] == ["message.output_text.logprobs"]
+    assert request["top_logprobs"] >= 3 and request["store"] is False
+    assert "Ankit built the Valuation Platform." in request["instructions"]
+    assert request["input"] == "product"
 
 
 async def test_predict_rejects_more_than_one_word_before_any_model_call(monkeypatch, app):
@@ -162,11 +167,45 @@ async def test_predict_is_rate_limited_per_visitor(monkeypatch, app):
 
 async def test_predict_without_logprobs_still_returns_the_words(monkeypatch, app):
     create = AsyncMock(return_value=completion(None, text="decisions matter."))
-    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    client = SimpleNamespace(responses=SimpleNamespace(create=create))
     monkeypatch.setattr(predict, "get_openai_client", lambda _: client)
     monkeypatch.setattr(predict, "create_embedding", AsyncMock(return_value=[0.1]))
-    monkeypatch.setattr(predict, "retrieve_context", AsyncMock(return_value=[]))
+    monkeypatch.setattr(predict, "retrieve_context", AsyncMock(return_value=[SimpleNamespace(title="Work", content="Product decisions matter.")]))
     response = await post(app, {"word": "product"})
     assert response.status_code == 200
     assert [w["word"] for w in response.json()["words"]] == ["decisions", "matter."]
     assert response.json()["words"][0]["candidates"] == [{"word": "decisions", "p": None}]
+
+
+def test_standalone_whitespace_separates_numbers_from_words():
+    parts = [token(piece, -0.2) for piece in ("over", " ", "1", ",", "800", " valuations", ".")]
+    words = predict.words_from_logprobs(parts, limit=10)
+    assert [w.word for w in words] == ["over", "1,800", "valuations."]
+
+
+async def test_empty_index_skips_generation(monkeypatch, app):
+    create = AsyncMock()
+    client = SimpleNamespace(responses=SimpleNamespace(create=create))
+    monkeypatch.setattr(predict, "get_openai_client", lambda _: client)
+    monkeypatch.setattr(predict, "create_embedding", AsyncMock(return_value=[0.1]))
+    monkeypatch.setattr(predict, "retrieve_context", AsyncMock(return_value=[]))
+    response = await post(app, {"word": "product"})
+    assert response.status_code == 503
+    create.assert_not_awaited()
+
+
+async def test_does_not_return_an_echo_or_a_truncated_claim(monkeypatch, app):
+    create = AsyncMock(side_effect=[
+        completion(None, "Dor groups coverage of the same event."),
+        completion(None, "is a real-time news globe mapping global events with multi-agent workflows."),
+    ])
+    client = SimpleNamespace(responses=SimpleNamespace(create=create))
+    monkeypatch.setattr(predict, "get_openai_client", lambda _: client)
+    monkeypatch.setattr(predict, "create_embedding", AsyncMock(return_value=[0.1]))
+    chunk = SimpleNamespace(title="Dor", content="Dor groups news reports.")
+    monkeypatch.setattr(predict, "retrieve_context", AsyncMock(return_value=[chunk]))
+    response = await post(app, {"word": "Dor"})
+    assert response.json()["words"][0]["word"] == "groups"
+    # The fixture enforces a hard limit of ten continuation words.
+    response = await post(app, {"word": "Dor"})
+    assert response.status_code == 503

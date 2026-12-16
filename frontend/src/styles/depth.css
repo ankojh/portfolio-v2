@@ -28,7 +28,7 @@
     transform: translate3d(calc(var(--dx, 0) * 35%), calc(var(--dy, 0) * 35% - 20%), 0);
   }
   /* Each scene sits a few pixels behind its frame, so turning shows the depth of the box. */
-  [data-depth] :is(.night-lit .motion-scene > *, .g-hero-portrait .frame) { translate: calc(var(--dx, 0) * -7px) calc(var(--dy, 0) * -5px + var(--e, 0) * -8px); }
+  [data-depth] .night-lit .motion-scene > * { translate: calc(var(--dx, 0) * -7px) calc(var(--dy, 0) * -5px + var(--e, 0) * -8px); }
 
   /* ---------- Edge light ----------
      A thin warm light runs along the top of each piece, one after another across the room,

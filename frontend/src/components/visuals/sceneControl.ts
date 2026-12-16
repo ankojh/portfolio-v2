@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 /*
  * The contract between a scene and the controls inside it. Scenes animate on a loop, so
@@ -28,4 +28,27 @@ export function useSceneChoice<T>(initial: T) {
     setValue(next);
   }, [takeOver]);
   return { value, touched, choose };
+}
+
+type Motion = { reduced: boolean; hidden: boolean };
+export const MotionContext = createContext<Motion>({ reduced: false, hidden: false });
+
+/** Animate only when at least half the scene is visible. */
+const VISIBLE_RATIO = 0.5;
+
+export function useSceneMotion() {
+  const motion = useContext(MotionContext);
+  const element = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!element.current) return;
+    if (!("IntersectionObserver" in window)) { setVisible(true); return; }
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.intersectionRatio >= VISIBLE_RATIO),
+      { threshold: [0, VISIBLE_RATIO, 1] },
+    );
+    observer.observe(element.current);
+    return () => observer.disconnect();
+  }, []);
+  return { element, alive: visible && !motion.reduced && !motion.hidden, reduced: motion.reduced };
 }

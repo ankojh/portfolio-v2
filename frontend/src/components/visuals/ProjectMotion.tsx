@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
-import { SceneContext } from "@/components/visuals/sceneControl";
+import { MotionContext, SceneContext, useSceneMotion } from "@/components/visuals/sceneControl";
 
 /*
  * Every visible scene animates, continuously and at the same time. There is no
@@ -13,17 +13,12 @@ import { SceneContext } from "@/components/visuals/sceneControl";
  * inside a scene, is pure CSS in project-stories.css, because it has to respond faster
  * than a render. The pointer deliberately never pauses anything.
  */
-type Motion = { reduced: boolean; hidden: boolean };
-const MotionContext = createContext<Motion | null>(null);
 
 /** One pass of a scene's animation; the CSS keyframes share this duration. */
 export const SCENE_DURATION = 4800;
 
 /** The ambient layer's longest loop; every ambient period divides it. */
 export const AMBIENT_PERIOD = SCENE_DURATION * 2;
-
-/** Half a scene has to be in view before it is worth animating. */
-const VISIBLE_RATIO = 0.5;
 
 export function ProjectMotionProvider({ children }: { children: ReactNode }) {
   const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -41,23 +36,10 @@ export function ProjectMotionProvider({ children }: { children: ReactNode }) {
 }
 
 export function MotionScene({ kind, children, className = "" }: { kind: string; children: ReactNode; className?: string }) {
-  const motion = useContext(MotionContext);
-  const element = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const { element, alive } = useSceneMotion();
   const [held, setHeld] = useState(false);
-  useEffect(() => {
-    if (!element.current) return;
-    if (!("IntersectionObserver" in window)) { setVisible(true); return; }
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.intersectionRatio >= VISIBLE_RATIO),
-      { threshold: [0, VISIBLE_RATIO, 1] },
-    );
-    observer.observe(element.current);
-    return () => observer.disconnect();
-  }, []);
   // A scene reused for a different visual is a different scene, and starts untouched.
   useEffect(() => { setHeld(false); }, [kind]);
-  const alive = visible && !motion?.reduced && !motion?.hidden;
   const playing = alive && !held;
   // Taking a scene over by hand stops its story for good: there is no control to hand it
   // back, so a choice someone made is never animated over. The ambient layer (data-alive)

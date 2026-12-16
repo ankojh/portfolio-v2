@@ -10,7 +10,7 @@ ASYNC_PG_DSN_ONLY_QUERY_KEYS = ("channel_binding", "sslmode")
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_name: str = "Ankit Ojha's Portfolio"
     app_version: str = "0.1.0"
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     ask_rate_limit_window_minutes: int = 30
     # Next-word prediction needs a model that returns token log-probabilities (a non-reasoning model).
     openai_predict_model: str = "gpt-4.1-mini"
-    predict_max_words: int = 10
+    predict_max_words: int = 16
     predict_rate_limit_count: int = 20
     predict_rate_limit_window_minutes: int = 10
     cors_origins: str = Field(
