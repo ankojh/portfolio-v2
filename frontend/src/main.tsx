@@ -6,6 +6,7 @@ import { App } from "@/App";
 import "@/index.css";
 import "@/styles/gallery.css";
 import "@/styles/project-stories.css";
+import "@/styles/depth.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

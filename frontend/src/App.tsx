@@ -2,6 +2,7 @@ import { ProjectMotionProvider } from "@/components/visuals/ProjectMotion";
 import { useEffect } from "react";
 
 import { AppToast } from "@/components/AppToast";
+import { Depth } from "@/components/site/Depth";
 import { Link } from "@/components/site/Link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { useToast } from "@/hooks/useToast";
@@ -52,7 +53,8 @@ export function App() {
   }
 
   return (
-    <ProjectMotionProvider><div className="flex min-h-screen flex-col bg-ground text-ink">
+    <ProjectMotionProvider><div className="isolate flex min-h-screen flex-col bg-ground text-ink">
+      <Depth />
       <a
         href="#main"
         className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-ground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

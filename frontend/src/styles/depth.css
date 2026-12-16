@@ -1,0 +1,48 @@
+/* Depth over the Night gallery. Depth.tsx writes the position variables; this file decides
+   what they do. Everything is transform and opacity only (no layout). With reduced motion the
+   page is flat and the edge light is off. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- The wall curves ----------
+     Scroll: pieces near the top and bottom edges of the screen sit back and lean; the one
+     you're looking at comes forward and flat. Pointer: every piece turns a little toward it,
+     and the one under it stays flat, so its controls hold still. */
+  [data-depth] .night-lit {
+    will-change: transform;
+    transform: perspective(1200px)
+      translate3d(0, 0, calc(var(--ea, 0) * var(--recede, -80px)))
+      rotateX(calc(var(--e, 0) * var(--lean, 9deg) + var(--dy, 0) * var(--turn, 7deg) * -.8))
+      rotateY(calc(var(--dx, 0) * var(--turn, 7deg)));
+    box-shadow: calc(var(--dx, 0) * -20px) calc(26px - var(--dy, 0) * 12px + var(--e, 0) * 12px) 48px -30px rgba(0, 0, 0, .9);
+  }
+  /* Wide pieces move less, so their far edges don't swing. */
+  [data-depth] :is(.flow-stage, .case-stage) { --lean: 4deg; --turn: 2.5deg; --recede: -40px; }
+  /* A piece someone is working in with the keyboard stands flat and still. */
+  [data-depth] .night-lit:focus-within { transform: none; transition: transform .3s ease; }
+
+  /* A soft light passing over each piece, toward the pointer. It sits above the scene so it
+     moves on the compositor without repainting the scene. */
+  [data-depth] .night-lit::after {
+    content: ""; position: absolute; inset: -40% -25%; z-index: 1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255, 236, 210, .07), transparent);
+    transform: translate3d(calc(var(--dx, 0) * 35%), calc(var(--dy, 0) * 35% - 20%), 0);
+  }
+  /* Each scene sits a few pixels behind its frame, so turning shows the depth of the box. */
+  [data-depth] :is(.night-lit .motion-scene > *, .g-hero-portrait .frame) { translate: calc(var(--dx, 0) * -7px) calc(var(--dy, 0) * -5px + var(--e, 0) * -8px); }
+
+  /* ---------- Edge light ----------
+     A thin warm light runs along the top of each piece, one after another across the room,
+     on the scenes' shared 9.6s clock — the same light that travels round the AO logo. */
+  [data-depth] .night-lit::before {
+    content: ""; position: absolute; top: 0; left: 0; z-index: 2; width: 38%; height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(231, 185, 142, .85) 55%, rgba(255, 240, 220, .95) 70%, transparent);
+    animation: edge-light 9.6s cubic-bezier(.45, 0, .25, 1) calc(var(--col, 0) * 2.4s - 9.6s) infinite;
+  }
+  @keyframes edge-light {
+    0% { transform: translateX(-100%); opacity: 0; }
+    3% { opacity: 1; }
+    26% { opacity: 1; }
+    30%, 100% { transform: translateX(265%); opacity: 0; }
+  }
+
+}
