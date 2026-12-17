@@ -34,7 +34,7 @@
   top: calc(100% * 176 / 735);
   width: 26%;
   height: auto;
-  outline: 1px solid #f1dcb3;
+  mask: url("./bay-blend.svg") center / 100% 100% no-repeat;
 }
 @media (min-width: 768px) and (max-width: 1210px) {
   .g-hero { --scene-scale: .95; }
