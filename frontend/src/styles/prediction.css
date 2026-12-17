@@ -1,32 +1,48 @@
-/* Only the active margin is a target. The intro and photo stay unobstructed. */
-.prediction[data-margin] {
+/* Only the letters can receive a click. The space between them stays clear. */
+.prediction[data-ambient] {
   position: absolute;
   grid-row: 1 / 2;
-  inset-block: -40px -46px;
-  width: clamp(var(--page-gutter) + var(--hero-inset, 0px), 50vw - 668px, 224px);
-  container-type: size;
+  inset: -42px calc(12px - var(--page-gutter)) -48px;
+  pointer-events: none;
 }
-.prediction[data-margin="left"] { right: 100%; }
-.prediction[data-margin="right"] { left: 100%; }
-.prediction[data-margin] .prediction-text {
+.prediction[data-ambient] .prediction-text,
+.ambient-keywords {
+  position: relative;
+  display: block;
+  width: 100%;
   height: 100%;
-  max-width: 64px;
-  margin-inline: auto;
   min-height: 0;
-  align-items: center;
 }
-.prediction[data-margin] .prediction-line {
-  writing-mode: vertical-rl;
+.ambient-keyword {
+  position: absolute;
+  visibility: hidden;
   white-space: nowrap;
-  /* Fit the whole line up front so adding words never resizes earlier ones. */
-  font-size: min(76cqw, 52px, 264cqh / var(--letters));
-  opacity: .125;
+  font: italic 400 clamp(32px, 3.8vw, 58px)/1.08 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.02em;
+  color: var(--light);
+  opacity: .105;
+  pointer-events: auto;
+  cursor: text;
 }
-.prediction[data-margin="left"] .prediction-line { transform: rotate(180deg); }
-.prediction[data-margin] .prediction-text:focus-visible { outline-offset: -3px; }
-.prediction[data-margin] .prediction-text:focus-visible .prediction-line { opacity: .75; }
+.ambient-keyword:nth-child(2) { font-size: clamp(30px, 3vw, 44px); }
+.ambient-keyword:nth-child(3) { font-size: clamp(26px, 2.6vw, 38px); }
+.prediction[data-ambient] .prediction-text:focus-visible { outline: none; }
+.prediction-text:focus-visible .ambient-keyword:first-child {
+  animation: none;
+  opacity: .7;
+  outline: 1px solid var(--muted);
+  outline-offset: 2px;
+}
+@media (max-width: 1239px) {
+  .prediction[data-ambient] { bottom: -34px; }
+  .ambient-keyword:nth-child(3) { display: none; }
+}
 @media (max-width: 900px) {
-  .prediction[data-margin] { grid-row: 1 / 4; inset-block: -6px -24px; }
+  .prediction[data-ambient] { grid-row: 1 / 4; inset-block: -22px -54px; }
+}
+@media (max-width: 767px) {
+  .prediction[data-ambient] { top: -48px; }
+  .ambient-keyword:nth-child(2) { display: none; }
 }
 
 .prediction {
@@ -57,7 +73,7 @@
 .prediction-detail { display: none; }
 
 /* Only deliberate interaction reveals the model details. */
-.prediction:not([data-margin]) .prediction-detail {
+.prediction:not([data-ambient]) .prediction-detail {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -92,10 +108,10 @@
   .prediction-text:not([hidden]) { text-align: left; align-items: flex-start; }
 }
 @media (min-width: 901px) and (max-width: 1239px) {
-  .prediction:not([data-margin]) { margin: 20px 0; }
+  .prediction:not([data-ambient]) { margin: 20px 0; }
 }
 @container (max-width: 540px) {
-  .prediction:not([data-margin]) .prediction-detail {
+  .prediction:not([data-ambient]) .prediction-detail {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 1px 12px;
@@ -111,10 +127,15 @@
 @media (prefers-reduced-motion: no-preference) {
   .prediction :is(line,circle) { transition: stroke .2s, fill .2s; }
   .prediction-line span { animation: prediction-word .12s ease-out; }
-  .prediction[data-source="idle"] .prediction-line span { animation-duration: .7s; }
-  .prediction[data-playing="true"][data-source="idle"] .prediction-line[data-done="true"] {
-    animation: prediction-fade 1s ease-in 3.4s forwards;
+  .ambient-keyword {
+    animation: keyword-fade 9s ease-in-out -2s infinite paused;
   }
+  .ambient-keyword:nth-child(2) { animation-delay: -5s; }
+  .ambient-keyword:nth-child(3) { animation-delay: -8s; }
+  .prediction[data-playing="true"] .ambient-keyword { animation-play-state: running; }
 }
-@keyframes prediction-fade { to { opacity: 0; } }
+@keyframes keyword-fade {
+  0%, 100% { opacity: 0; }
+  22%, 70% { opacity: .105; }
+}
 @keyframes prediction-word { from { opacity: 0; } }

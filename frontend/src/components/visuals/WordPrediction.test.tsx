@@ -12,6 +12,7 @@ vi.mock("@/lib/api", async importOriginal => ({
 }));
 
 const predict = vi.mocked(predictNext);
+const keywords = () => Array.from(document.querySelectorAll(".ambient-keyword"), label => label.textContent);
 const line = () => document.querySelector(".prediction-line")!.textContent;
 const example: PredictResponse = {
   prompt: "product",
@@ -55,29 +56,22 @@ describe("portfolio word predictions", () => {
     }
   });
 
-  it("lets one complete sentence play before switching margins", () => {
-    const { container } = render(<WordPrediction />);
-    const margin = () => container.querySelector(".prediction")?.getAttribute("data-margin");
-    expect(margin()).toBe("left");
-    for (const side of ["right", "left"]) {
-      for (let i = 0; i < 20 && !line()?.endsWith("."); i++) {
-        act(() => vi.advanceTimersByTime(250));
-      }
-      expect(line()).toMatch(/\.$/);
-      act(() => vi.advanceTimersByTime(4399));
-      expect(margin()).not.toBe(side);
-      act(() => vi.advanceTimersByTime(1));
-      expect(margin()).toBe(side);
-    }
+  it("replaces only the keyword that finished fading, without requesting a prediction", () => {
+    render(<WordPrediction />);
+    const before = keywords();
+    expect(new Set(before).size).toBe(3);
+    fireEvent.animationIteration(document.querySelectorAll(".ambient-keyword")[1]);
+    const after = keywords();
+    expect(after[0]).toBe(before[0]);
+    expect(before).not.toContain(after[1]);
+    expect(after[2]).toBe(before[2]);
     expect(predict).not.toHaveBeenCalled();
   });
 
-  it("animates locally and requires an explicit valid submission", () => {
+  it("requires an explicit valid submission", () => {
     render(<WordPrediction />);
-    const first = line();
     expect(screen.queryByText("Try a word")).toBeNull();
-    act(() => vi.advanceTimersByTime(250));
-    expect(line()).not.toEqual(first);
+    expect(document.querySelector(".prediction-line")).toBeNull();
     expect(screen.queryByRole("textbox")).toBeNull();
     submit("two words");
     expect(screen.getByRole("alert").textContent).toMatch(/one word/);
@@ -95,12 +89,12 @@ describe("portfolio word predictions", () => {
     fireEvent.click(trigger);
     const input = screen.getByRole("textbox");
     expect(document.activeElement).toBe(input);
-    expect(document.querySelector("[data-margin]")).toBeNull();
+    expect(document.querySelector("[data-ambient]")).toBeNull();
     fireEvent.blur(input, { relatedTarget: screen.getByRole("button", { name: "Cancel" }) });
     expect(screen.getByRole("textbox")).toBe(input);
     fireEvent.blur(input, { relatedTarget: null });
     expect(screen.queryByRole("textbox")).toBeNull();
-    expect(document.querySelector("[data-margin=left]")).toBeTruthy();
+    expect(document.querySelector("[data-ambient]")).toBeTruthy();
     expect(predict).not.toHaveBeenCalled();
   });
 
@@ -108,6 +102,7 @@ describe("portfolio word predictions", () => {
     predict.mockResolvedValue(example);
     render(<WordPrediction />);
     submit(" product ");
+    expect(keywords()).toHaveLength(0);
     expect(line()).toContain("product discovery");
     expect(screen.getByText("Sample")).toBeTruthy();
     expect(predict).toHaveBeenCalledWith("product", expect.any(AbortSignal));
@@ -121,6 +116,7 @@ describe("portfolio word predictions", () => {
     expect(line()).toBe("product discovery matters.");
     act(() => vi.advanceTimersByTime(6500));
     expect(screen.queryByText("Live")).toBeNull();
+    expect(keywords()).toHaveLength(3);
   });
 
   it("restarts a saved preview when the same word is submitted twice", () => {
@@ -139,9 +135,9 @@ describe("portfolio word predictions", () => {
     predict.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
     predict.mockResolvedValueOnce(example);
     render(<MotionContext.Provider value={{ reduced: true, hidden: false }}><WordPrediction /></MotionContext.Provider>);
-    const first = line();
+    const first = keywords();
     act(() => vi.advanceTimersByTime(60000));
-    expect(line()).toEqual(first);
+    expect(keywords()).toEqual(first);
     submit("Dor");
     submit("product");
     expect(predict.mock.calls[0][1]?.aborted).toBe(true);

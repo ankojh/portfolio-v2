@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, X } from "lucide-react";
 
+import { AmbientKeywords } from "@/components/visuals/AmbientKeywords";
 import { useSceneMotion } from "@/components/visuals/sceneControl";
 import { predictNext, PredictionLimitError } from "@/lib/api";
-import { previewFor, shuffledSamples } from "@/lib/predictionSamples";
+import { previewFor } from "@/lib/predictionSamples";
 import type { PredictResponse } from "@/types/chat";
 import "@/styles/prediction.css";
 
@@ -30,31 +31,29 @@ function Network({ step }: { step: number }) {
 }
 
 function Trace({ line, source, playing, reduced, advance }: {
-  line: PredictResponse; source?: Run["source"]; playing: boolean; reduced: boolean; advance: () => void;
+  line: PredictResponse; source: Run["source"]; playing: boolean; reduced: boolean; advance: () => void;
 }) {
   const { prompt, words } = line;
   const [count, setCount] = useState(source === "Sample" ? 1 : 0);
   const shown = reduced ? words.length : count;
   const done = shown >= words.length;
   const next = words[Math.min(shown, words.length - 1)];
-  const delay = source === "Sample" ? 80 : source ? 145 : 250;
+  const delay = source === "Sample" ? 80 : 145;
 
   useEffect(() => {
     if (!playing || (done && source === "Sample")) return;
     const timer = window.setTimeout(
       () => done ? advance() : setCount(n => n + 1),
-      done ? (source ? 6500 : 4400) : delay,
+      done ? 6500 : delay,
     );
     return () => window.clearTimeout(timer);
   }, [playing, count, delay, done, advance, source]);
 
   const status = source === "Offline" ? "Offline · sample"
     : source === "Limited" ? "Limit · sample" : source;
-  const length = prompt.length + words.reduce((n, item) => n + item.word.length + 1, 0);
   const rest = words.slice(shown).map(item => " " + item.word).join("");
   return <>
-    <span className="prediction-line" data-done={done} data-rest={rest}
-      style={{ "--letters": length } as CSSProperties}>
+    <span className="prediction-line" data-done={done} data-rest={rest}>
       {prompt}
       {words.slice(0, shown).map(({ word }, i) => <span key={i}> {word}</span>)}
     </span>
@@ -80,8 +79,6 @@ function Trace({ line, source, playing, reduced, advance }: {
 
 export function WordPrediction() {
   const { element, alive, reduced } = useSceneMotion();
-  const [deck, setDeck] = useState(() => shuffledSamples());
-  const [side, setSide] = useState<"left" | "right">("left");
   const [run, setRun] = useState<Run>();
   const [editing, setEditing] = useState(false);
   const [invalid, setInvalid] = useState(false);
@@ -92,8 +89,6 @@ export function WordPrediction() {
 
   const advance = useCallback(() => {
     setRun(undefined);
-    setSide(current => current === "left" ? "right" : "left");
-    setDeck(current => current.length > 1 ? current.slice(1) : shuffledSamples(current[0]));
   }, []);
 
   function close(restoreFocus = true) {
@@ -127,15 +122,17 @@ export function WordPrediction() {
     }
   }
 
-  const line = run?.line ?? deck[0];
+  const ambient = !editing && !run;
   return (
     <div ref={element} className="prediction" role="group" aria-label="Next-word prediction"
-      data-margin={!editing && !run ? side : undefined}
+      data-ambient={ambient || undefined}
       data-playing={alive && !editing} data-source={run?.source ?? "idle"}>
       <button className="prediction-text" type="button" ref={trigger} hidden={editing}
         aria-label="Try a word" onClick={() => setEditing(true)}>
-        <Trace key={run ? run.id + (run.source === "Live" ? "-live" : "-sample") : deck.length}
-          line={line} source={run?.source} playing={alive && !editing} reduced={reduced} advance={advance} />
+        {run ? (
+          <Trace key={run.id + (run.source === "Live" ? "-live" : "-sample")}
+            line={run.line} source={run.source} playing={alive && !editing} reduced={reduced} advance={advance} />
+        ) : ambient && <AmbientKeywords />}
       </button>
       {editing && (
         <form onSubmit={submit} onKeyDown={event => { if (event.key === "Escape") close(); }}

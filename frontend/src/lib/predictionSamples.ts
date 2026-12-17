@@ -33,10 +33,11 @@ export function shuffledSamples(previous?: PredictResponse) {
 // Keep the whole sentence when the seed only occurs in the middle of an example.
 export function previewFor(seed: string) {
   const key = seed.toLowerCase();
-  const match = samples.find(line => line.prompt.toLowerCase() === key);
+  const deck = shuffledSamples();
+  const match = deck.find(line => line.prompt.toLowerCase() === key);
   if (match) return { ...match, prompt: seed };
-  const related = samples.find(line => [line.prompt, ...line.words.map(w => w.word)]
+  const related = deck.find(line => [line.prompt, ...line.words.map(w => w.word)]
     .some(token => token.toLowerCase().replace(/[’']s$|[.,]$/g, "") === key));
-  const line = related ?? samples[Math.floor(Math.random() * samples.length)];
+  const line = related ?? deck[0];
   return { ...line, prompt: seed + " → " + line.prompt };
 }

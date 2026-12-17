@@ -243,8 +243,8 @@
 
 /* The input and results use the wide gap beside the bio only when opened. */
 @media (min-width: 1240px) {
-  .g-hero-intro, .g-hero .prediction:not([data-margin]) { grid-area: 1 / 1; }
-  .g-hero .prediction:not([data-margin]) { justify-self: end; align-self: end; width: calc(100% - 510px); }
+  .g-hero-intro, .g-hero .prediction:not([data-ambient]) { grid-area: 1 / 1; }
+  .g-hero .prediction:not([data-ambient]) { justify-self: end; align-self: end; width: calc(100% - 510px); }
   .g-hero .flow { margin-top: 66px; }
 }
 
@@ -253,7 +253,7 @@
   .g-hero { grid-template-columns: minmax(0, 1fr) 38%; column-gap: 36px; }
 }
 @media (max-width: 1239px) {
-  .prediction[data-margin] + .flow { margin-top: 40px; }
+  .prediction[data-ambient] + .flow { margin-top: 40px; }
 }
 @media (max-width: 1100px) {
   .room2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -285,8 +285,7 @@
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
   .site-top { padding-block: 16px; }
-  .g-hero { --hero-inset: 8px; margin-inline: var(--hero-inset); padding-block: 16px 80px; }
-  .g-hero .flow { margin-inline: calc(-1 * var(--hero-inset)); }
+  .g-hero { padding-block: 48px 80px; }
   .g-hero-copy { gap: 20px; padding-top: 0; }
   .g-hero-copy p { font-size: 16px; }
   .flow { --flow-cols: minmax(0, 1.1fr) 44px minmax(0, .9fr) minmax(0, .8fr); }
