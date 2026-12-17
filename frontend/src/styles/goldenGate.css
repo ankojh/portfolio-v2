@@ -1,9 +1,9 @@
-/* Keep the planet's hit area at (898, 374) in the centered 1500 × 735 drawing. */
+/* Keep the sun's hit area at (898, 374) in the centered 1500 × 735 drawing. */
 .g-hero {
   --scene-row: 1;
   --scene-scale: 1;
-  --planet-x: calc(100% - 100% * var(--scene-scale) * 602 / 1500);
-  --planet-bottom: calc(50% - 100cqw * var(--scene-scale) * 6.5 / 1500);
+  --sun-x: calc(100% - 100% * var(--scene-scale) * 602 / 1500);
+  --sun-bottom: calc(50% - 100cqw * var(--scene-scale) * 6.5 / 1500);
   grid-template-rows: auto;
 }
 .bay {
@@ -26,7 +26,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  mask-image: linear-gradient(90deg, transparent 43%, #0001 47%, black 52%, black 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent 44.5%, #000a 48.5%, black 52%, black 96%, transparent);
 }
 .bay-photo {
   position: absolute;
@@ -35,6 +35,10 @@
   width: 26%;
   height: auto;
   outline: 1px solid #f1dcb3;
+}
+@media (min-width: 768px) and (max-width: 1210px) {
+  .g-hero { --scene-scale: .95; }
+  .bay-paint { mask-image: linear-gradient(90deg, transparent 45.5%, black 51%, black 96%, transparent); }
 }
 @media (max-width: 767px) {
   .g-hero { --scene-row: 3; --scene-scale: 1.85; grid-template-rows: repeat(3, auto); }
@@ -45,16 +49,10 @@
   .bay-paint { mask-image: linear-gradient(90deg, transparent 41%, black 48%, black 96%, transparent); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bay-plane { animation: bay-flight 16s linear infinite paused; }
-  .bay-glints { animation: bay-ripple 2.6s ease-in-out infinite alternate paused; }
-  .bay-traffic { animation: cross-bay 9s linear infinite paused; }
-  .bay[data-playing="true"] :is(.bay-plane, .bay-glints, .bay-traffic) {
-    animation-play-state: running;
-  }
+  .bay-glints { animation: bay-ripple 7s ease-in-out infinite alternate paused; }
+  .bay[data-playing="true"] .bay-glints { animation-play-state: running; }
 }
-@keyframes bay-flight { to { stroke-dashoffset: -132; } }
 @keyframes bay-ripple {
-  from { transform: translateX(-5px); opacity: .6; }
-  to { transform: translateX(5px); opacity: 1; }
+  from { transform: translateX(-2px); opacity: .55; }
+  to { transform: translateX(2px); opacity: .8; }
 }
-@keyframes cross-bay { to { stroke-dashoffset: -97; } }

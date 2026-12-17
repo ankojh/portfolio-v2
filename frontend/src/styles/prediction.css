@@ -6,8 +6,8 @@
 }
 .prediction[data-ambient] .prediction-text {
   position: absolute;
-  left: var(--planet-x);
-  bottom: var(--planet-bottom);
+  left: var(--sun-x);
+  bottom: var(--sun-bottom);
   transform: translate(-50%, 50%);
   width: 48px;
   height: 48px;

@@ -6,12 +6,12 @@ import "@/styles/goldenGate.css";
 // road and shoreline leave either side of the print, they turn into ink lines.
 function Bridge() {
   return (
-    <g stroke="#e8aa79" fill="none" strokeLinejoin="round">
-      <g strokeWidth="1.8">
+    <g stroke="#c0362c" fill="none" strokeLinejoin="round">
+      <g strokeWidth="2.8">
         <path d="M497 222Q637 264 777 139Q879 181 992 244M498 207Q662 252 826 117Q909 148 992 207" />
         <path d="M1382 298Q1446 266 1510 174M1382 331Q1450 302 1510 216" />
       </g>
-      <g strokeWidth="1" opacity=".75">
+      <g strokeWidth="1.1" stroke="#d25c43" opacity=".8">
         {/* Equal horizontal steps along the quadratic cables above the sloping decks. */}
         {Array.from({ length: 19 }, (_, i) => {
           const t = (i + 1) / 20;
@@ -29,25 +29,33 @@ function Bridge() {
         })}
       </g>
 
-      <g fill="#211914" strokeWidth="1.6">
-        {[0, 39, 80, 121, 183, 244, 303].map((y, i) =>
-          <path key={y} d={`M777 ${139 + y}l49 ${-22 + 3 * i}v9l-49 ${22 - 3 * i}Z`} />)}
-        <path d="M779 337 824 380M824 334 779 382M780 393 824 440M824 390 780 442" />
-        <path d="M771 137L782 133 786 452H766ZM820 117L831 113 836 452H815Z" />
-        <path d="M775 138 772 449M824 117 823 449" strokeWidth="3" opacity=".6" />
-        <path d="M756 447H846V465H756ZM765 441H838V447H765Z" />
-        <path d="M758 453H844M758 457H844" opacity=".45" />
-        <g fill="#ffd299" stroke="none">
-          <circle cx="776" cy="127" r="3" /><circle cx="825" cy="107" r="3" />
+      {/* International Orange steel, with narrower portals toward the crown. */}
+      <g fill="#c0362c" stroke="#ef704b" strokeWidth="1">
+        {[139, 166, 199, 239, 285, 339, 398].map((y, i) =>
+          <g key={y} transform={`translate(777 ${y}) skewY(${-24 + i * 4})`}>
+            <rect width="49" height="9" />
+            <path d="M6 7H43" stroke="#7b211c" strokeWidth="3" />
+          </g>)}
+        <path d="M771 137L782 133 786 442H766ZM820 117L831 113 836 442H815Z" />
+        <path d="M775 138 772 441M824 117 822 441" stroke="#812620" strokeWidth="4" />
+        <path d="M779 136 780 441M828 116 830 441" />
+        <path d="M756 447H846V465H756ZM765 441H838V447H765Z" stroke="#90857b" fill="#292626" />
+        <path d="M757 452H845M757 456H845" stroke="#90857b" opacity=".5" />
+        <g fill="#ff8060" stroke="none">
+          <circle cx="776" cy="129" r="2.5" /><circle cx="825" cy="109" r="2.5" />
         </g>
       </g>
 
       <g transform="translate(992 301) skewY(8.53)">
-        <path d="M-650 0H0V27H-650Z" fill="#171310" strokeWidth="2" />
-        <path d="M-650 5H0M-650 22H0" />
+        <path d="M-650 0H0V27H-650Z" fill="#241515" strokeWidth="3" />
+        <path d="M-650 5H0M-650 22H0" stroke="#de593a" />
         {Array.from({ length: 18 }, (_, i) =>
-          <path key={i} d={`M${-24 * i} 5l-12 17-12-17`} strokeWidth="1.25" />)}
-        <path className="bay-traffic" d="M-478 -4H-4" stroke="#ffdfa8" strokeDasharray="2 31 4 60" strokeWidth="3" strokeLinecap="round" />
+          <path key={i} d={`M${-24 * i} 5l-12 17-12-17`} strokeWidth="1.8" />)}
+        {Array.from({ length: 8 }, (_, i) =>
+          <g key={i} transform={`translate(${-20 - 44 * i} 0)`}>
+            <path d="M0 0V-10L4 -12" strokeWidth="1.4" />
+            <path d="M4 -12h2" stroke="#ffca84" strokeWidth="2" strokeLinecap="round" />
+          </g>)}
       </g>
       <g transform="translate(1382 365) skewY(11)">
         <path d="M0 0H150V19H0ZM0 4H150M0 15H150" fill="#171310" strokeWidth="1.6" />
@@ -73,39 +81,61 @@ function Sky() {
           <circle key={i} cx={641 + i * 337 % 855} cy={89 + i * 83 % 198} r={i % 3 ? 1 : 1.7} opacity=".58" />)}
       </g>
 
-      {/* A paper plane traces a loop over the top edge. */}
-      <g className="bay-plane" stroke="#f8d2a2" fill="none" strokeWidth="1.6" strokeLinejoin="round">
+      <g stroke="#f8d2a2" fill="none" strokeWidth="1.6" strokeLinejoin="round">
         <path d="M922 145C991 69 1130 195 1165 116C1183 68 1095 115 1164 143Q1223 166 1279 115" strokeDasharray="5 6" opacity=".72" />
         <path d="M1283 105 1344 81 1317 131 1308 114 1295 121 1298 110Z" fill="#201a15" />
         <path d="M1295 121 1301 109 1344 81 1308 114M1283 105 1298 110 1344 81" />
         <path d="M1308 114 1344 81 1317 131Z" fill="url(#bay-etch)" />
       </g>
 
-      {/* The setting sun becomes a ringed planet. */}
-      <g transform="translate(898 374)" stroke="#ffca8b" fill="none">
-        <circle r="43" fill="#ffcb8e" />
-        <path d="M-42 9Q8 26 41 -14A43 43 0 0 1 -42 9" fill="#211711" stroke="none" />
-        <circle r="43" fill="url(#bay-etch)" strokeWidth="2" />
-        <g transform="rotate(-19)">
-          <path d="M-41 -10C-113 -5 -69 18 20 11S64 -9 42 -10" strokeWidth="2.5" />
-          <path d="M-42 -5C-84 -2 -55 10 18 7S53 -4 43 -6" />
-        </g>
+      <g transform="translate(898 374)">
+        <circle r="36" fill="#ffcd90" />
+        <circle r="36" fill="url(#bay-etch)" />
       </g>
     </>
+  );
+}
+
+function SanFrancisco() {
+  return (
+    <g stroke="#b7c2c6" strokeWidth="1.3" fill="#19202a" strokeLinejoin="round">
+      {/* Coit Tower above Telegraph Hill. */}
+      <path d="M722 388L723 351 720 345V339H736V345L733 351 734 388Z" />
+      <path d="M724 341v5m4 -5v5m4 -5v5M727 351V383M731 351V383" />
+      <path d="M626 419Q670 406 701 388T758 388L827 427 853 454H626Z" fill="#171a20" stroke="#808e99" />
+      <path d="M681 423H693V408H708V401H718V391H732V398H750V410H761V417H817V454H681Z" />
+
+      {/* Downtown as seen from the bay, framed by the bridge deck and water. */}
+      <path d="M795 454V412H813V388H837V416H858V387H880V394H892V381H900V376H913V396H933V382H957V368H971V388H998V454Z"
+        stroke="#718799" fill="#202732" />
+      <g stroke="#dfd2bb" fill="#1b2029">
+        {/* Transamerica Pyramid and its two projecting wings. */}
+        <path d="M846 439L860 346 874 439ZM850 407V382H855M865 382H870V407" />
+        <path d="M860 356V435L850 420M860 436 872 419" opacity=".7" />
+        {/* The curved crown of Salesforce Tower. */}
+        <path d="M927 435Q927 339 934 339Q940 337 946 339Q953 339 953 435Z" />
+        <path d="M933 346H947M936 349L934 426M943 349L946 426" opacity=".55" />
+        {Array.from({ length: 11 }, (_, i) =>
+          <path key={i} d={`M932 ${354 + i * 6}h16`} opacity=".55" />)}
+      </g>
+      <path d="M817 454V417H842V430H868V410H879V404H889V426H903V401H918V416H944V396H961V407H979V422H996V454Z"
+        stroke="#9ea8ac" />
+      <path d="M828 436H992M836 445H992M694 432H765M703 441H765" stroke="#ffce89" strokeDasharray="3 5 2 4 5 9" />
+      <path d="M874 415H886M874 422H886M907 408H914M907 415H914M948 403H957M948 410H957M948 417H957"
+        stroke="#f1c58c" strokeDasharray="2 3" />
+    </g>
   );
 }
 
 function Shore() {
   return (
     <g fill="none" strokeLinecap="round">
+      <SanFrancisco />
       <g stroke="#b69474" strokeWidth="1.35">
         <path d="M1382 333L1411 337 1444 320 1510 351" />
         {Array.from({ length: 6 }, (_, i) => (
-          <g key={i} opacity={.85 - .1 * i}>
-            <path transform={`translate(0 ${i * 6})`}
-              d="M562 348Q621 301 690 359T777 385M1382 395Q1434 357 1512 421" />
-            <path d={`M777 ${385 + i * 6}Q${873 - i * 8} ${428 + i * 4} ${882 - i * 9} 454M${892 + i * 14} 454Q${961 + i * 3} ${425 + i * 2} 992 ${346 + i * 10}`} />
-          </g>
+          <path key={i} opacity={.85 - .1 * i} transform={`translate(0 ${i * 6})`}
+            d="M1382 395Q1434 357 1512 421" />
         ))}
       </g>
       <g stroke="#83b9cf" strokeWidth="1.4">
