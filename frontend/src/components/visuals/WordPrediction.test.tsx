@@ -55,6 +55,23 @@ describe("portfolio word predictions", () => {
     }
   });
 
+  it("lets one complete sentence play before switching margins", () => {
+    const { container } = render(<WordPrediction />);
+    const margin = () => container.querySelector(".prediction")?.getAttribute("data-margin");
+    expect(margin()).toBe("left");
+    for (const side of ["right", "left"]) {
+      for (let i = 0; i < 20 && !line()?.endsWith("."); i++) {
+        act(() => vi.advanceTimersByTime(250));
+      }
+      expect(line()).toMatch(/\.$/);
+      act(() => vi.advanceTimersByTime(4399));
+      expect(margin()).not.toBe(side);
+      act(() => vi.advanceTimersByTime(1));
+      expect(margin()).toBe(side);
+    }
+    expect(predict).not.toHaveBeenCalled();
+  });
+
   it("animates locally and requires an explicit valid submission", () => {
     render(<WordPrediction />);
     const first = line();
@@ -78,10 +95,12 @@ describe("portfolio word predictions", () => {
     fireEvent.click(trigger);
     const input = screen.getByRole("textbox");
     expect(document.activeElement).toBe(input);
+    expect(document.querySelector("[data-margin]")).toBeNull();
     fireEvent.blur(input, { relatedTarget: screen.getByRole("button", { name: "Cancel" }) });
     expect(screen.getByRole("textbox")).toBe(input);
     fireEvent.blur(input, { relatedTarget: null });
     expect(screen.queryByRole("textbox")).toBeNull();
+    expect(document.querySelector("[data-margin=left]")).toBeTruthy();
     expect(predict).not.toHaveBeenCalled();
   });
 

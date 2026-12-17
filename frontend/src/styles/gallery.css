@@ -40,7 +40,7 @@
 .site-foot > span { display: inline-flex; align-items: center; gap: 12px; }
 
 /* ---------- Homepage ---------- */
-.g-hero { display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 0 52px; align-items: center; padding-block: 48px 128px; }
+.g-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 0 52px; align-items: center; padding-block: 48px 128px; }
 .g-hero-intro { container-type: inline-size; display: grid; gap: 28px; align-content: end; min-width: 0; }
 .g-hero h1 { font-size: min(11vw, 27cqw, 158px); line-height: .88; letter-spacing: -0.025em; margin-top: -8px; }
 .g-hero h1 em { color: var(--muted); }
@@ -241,17 +241,19 @@
 .case-talk div { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 24px; font-size: 14px; color: var(--muted); }
 .case-talk div a:not(.btn-ink):hover { color: var(--light); }
 
-/* Place the background text in the unused right side of the introduction.
-   It shares the row without sizing the text or the portrait. */
+/* The input and results use the wide gap beside the bio only when opened. */
 @media (min-width: 1240px) {
-  .g-hero-intro, .g-hero .prediction { grid-area: 1 / 1; }
-  .g-hero .prediction { justify-self: end; align-self: end; width: calc(100% - 510px); }
+  .g-hero-intro, .g-hero .prediction:not([data-margin]) { grid-area: 1 / 1; }
+  .g-hero .prediction:not([data-margin]) { justify-self: end; align-self: end; width: calc(100% - 510px); }
   .g-hero .flow { margin-top: 66px; }
 }
 
 /* ---------- Tablet ---------- */
 @media (min-width: 901px) and (max-width: 1239px) {
   .g-hero { grid-template-columns: minmax(0, 1fr) 38%; column-gap: 36px; }
+}
+@media (max-width: 1239px) {
+  .prediction[data-margin] + .flow { margin-top: 40px; }
 }
 @media (max-width: 1100px) {
   .room2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -283,7 +285,8 @@
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
   .site-top { padding-block: 16px; }
-  .g-hero { padding-block: 16px 80px; }
+  .g-hero { --hero-inset: 8px; margin-inline: var(--hero-inset); padding-block: 16px 80px; }
+  .g-hero .flow { margin-inline: calc(-1 * var(--hero-inset)); }
   .g-hero-copy { gap: 20px; padding-top: 0; }
   .g-hero-copy p { font-size: 16px; }
   .flow { --flow-cols: minmax(0, 1.1fr) 44px minmax(0, .9fr) minmax(0, .8fr); }

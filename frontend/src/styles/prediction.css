@@ -1,5 +1,34 @@
-/* Ambient lettering shares the hero's empty space. Keep the line breaks
-   stable while each word fades in, even when the sentence wraps. */
+/* Only the active margin is a target. The intro and photo stay unobstructed. */
+.prediction[data-margin] {
+  position: absolute;
+  grid-row: 1 / 2;
+  inset-block: -40px -46px;
+  width: clamp(var(--page-gutter) + var(--hero-inset, 0px), 50vw - 668px, 224px);
+  container-type: size;
+}
+.prediction[data-margin="left"] { right: 100%; }
+.prediction[data-margin="right"] { left: 100%; }
+.prediction[data-margin] .prediction-text {
+  height: 100%;
+  max-width: 64px;
+  margin-inline: auto;
+  min-height: 0;
+  align-items: center;
+}
+.prediction[data-margin] .prediction-line {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  /* Fit the whole line up front so adding words never resizes earlier ones. */
+  font-size: min(76cqw, 52px, 264cqh / var(--letters));
+  opacity: .125;
+}
+.prediction[data-margin="left"] .prediction-line { transform: rotate(180deg); }
+.prediction[data-margin] .prediction-text:focus-visible { outline-offset: -3px; }
+.prediction[data-margin] .prediction-text:focus-visible .prediction-line { opacity: .75; }
+@media (max-width: 900px) {
+  .prediction[data-margin] { grid-row: 1 / 4; inset-block: -6px -24px; }
+}
+
 .prediction {
   container-type: inline-size;
   grid-column: 1 / -1;
@@ -16,10 +45,10 @@
 }
 .prediction-text:not([hidden]) { flex-direction: column; gap: 12px; }
 .prediction-line {
-  font: italic 400 min(8.4cqw, 46px)/1.04 "Instrument Serif", Georgia, serif;
+  font: italic 400 22px/1.16 "Instrument Serif", Georgia, serif;
   letter-spacing: -.02em;
   color: var(--light);
-  opacity: .105;
+  opacity: .85;
   overflow-wrap: anywhere;
   text-wrap: balance;
   cursor: text;
@@ -28,14 +57,7 @@
 .prediction-detail { display: none; }
 
 /* Only deliberate interaction reveals the model details. */
-.prediction:not([data-source="idle"]) .prediction-line,
-.prediction-text:focus-visible .prediction-line {
-  font-size: 22px;
-  line-height: 1.16;
-  opacity: .85;
-}
-.prediction:not([data-source="idle"]) .prediction-detail,
-.prediction-text:focus-visible .prediction-detail {
+.prediction:not([data-margin]) .prediction-detail {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -68,14 +90,12 @@
 @media (min-width: 1240px) {
   .prediction-text:not([hidden]), .prediction form { min-height: 248px; }
   .prediction-text:not([hidden]) { text-align: left; align-items: flex-start; }
-  .prediction-line { font-size: min(14cqw, 46px); }
 }
 @media (min-width: 901px) and (max-width: 1239px) {
-  .prediction { margin: 20px 0; }
+  .prediction:not([data-margin]) { margin: 20px 0; }
 }
 @container (max-width: 540px) {
-  .prediction:not([data-source="idle"]) .prediction-detail,
-  .prediction-text:focus-visible .prediction-detail {
+  .prediction:not([data-margin]) .prediction-detail {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 1px 12px;

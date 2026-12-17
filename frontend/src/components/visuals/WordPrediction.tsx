@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { ArrowRight, X } from "lucide-react";
 
 import { useSceneMotion } from "@/components/visuals/sceneControl";
@@ -50,9 +50,11 @@ function Trace({ line, source, playing, reduced, advance }: {
 
   const status = source === "Offline" ? "Offline · sample"
     : source === "Limited" ? "Limit · sample" : source;
+  const length = prompt.length + words.reduce((n, item) => n + item.word.length + 1, 0);
   const rest = words.slice(shown).map(item => " " + item.word).join("");
   return <>
-    <span className="prediction-line" data-done={done} data-rest={rest}>
+    <span className="prediction-line" data-done={done} data-rest={rest}
+      style={{ "--letters": length } as CSSProperties}>
       {prompt}
       {words.slice(0, shown).map(({ word }, i) => <span key={i}> {word}</span>)}
     </span>
@@ -79,6 +81,7 @@ function Trace({ line, source, playing, reduced, advance }: {
 export function WordPrediction() {
   const { element, alive, reduced } = useSceneMotion();
   const [deck, setDeck] = useState(() => shuffledSamples());
+  const [side, setSide] = useState<"left" | "right">("left");
   const [run, setRun] = useState<Run>();
   const [editing, setEditing] = useState(false);
   const [invalid, setInvalid] = useState(false);
@@ -89,6 +92,7 @@ export function WordPrediction() {
 
   const advance = useCallback(() => {
     setRun(undefined);
+    setSide(current => current === "left" ? "right" : "left");
     setDeck(current => current.length > 1 ? current.slice(1) : shuffledSamples(current[0]));
   }, []);
 
@@ -126,6 +130,7 @@ export function WordPrediction() {
   const line = run?.line ?? deck[0];
   return (
     <div ref={element} className="prediction" role="group" aria-label="Next-word prediction"
+      data-margin={!editing && !run ? side : undefined}
       data-playing={alive && !editing} data-source={run?.source ?? "idle"}>
       <button className="prediction-text" type="button" ref={trigger} hidden={editing}
         aria-label="Try a word" onClick={() => setEditing(true)}>
