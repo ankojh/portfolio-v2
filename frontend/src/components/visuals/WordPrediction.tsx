@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Pencil, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 
 import { useSceneMotion } from "@/components/visuals/sceneControl";
 import { predictNext, PredictionLimitError } from "@/lib/api";
@@ -52,13 +52,12 @@ function Trace({ line, source, playing, reduced, advance }: {
     : source === "Limited" ? "Limit · sample" : source;
   const rest = words.slice(shown).map(item => " " + item.word).join("");
   return <>
-    <Network step={shown} />
     <span className="prediction-line" data-done={done} data-rest={rest}>
       {prompt}
       {words.slice(0, shown).map(({ word }, i) => <span key={i}> {word}</span>)}
     </span>
-    <Pencil className="prediction-hint" size={12} aria-hidden="true" />
     <span className="prediction-detail">
+      <Network step={shown} />
       {status && <span className="prediction-source">{status}</span>}
       {next.candidates.map(({ word, p }) => (
         <span className="prediction-candidate" key={word}>

@@ -1,107 +1,100 @@
-/* A quiet break in the rule above “How I work”. The line always starts in
-   the same place, so the surrounding rule never moves as words arrive. */
+/* Ambient lettering shares the hero's empty space. Keep the line breaks
+   stable while each word fades in, even when the sentence wraps. */
 .prediction {
-  --mark: 40px;
+  container-type: inline-size;
   grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 28px;
-  font: 11px/1.55 ui-monospace, "SFMono-Regular", Consolas, monospace;
-  color: #80796f;
+  min-width: 0;
+  font: 11px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color: var(--muted);
 }
-.prediction::before, .prediction::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, var(--line) 60%, transparent);
-}
-.prediction::after { transform: scaleX(-1); }
 .prediction-text:not([hidden]), .prediction form {
-  position: relative;
+  width: 100%;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prediction-text:not([hidden]) { flex-direction: column; gap: 12px; }
+.prediction-line {
+  font: italic 400 min(8.4cqw, 46px)/1.04 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.02em;
+  color: var(--light);
+  opacity: .105;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  cursor: text;
+}
+.prediction-line::after { content: attr(data-rest); visibility: hidden; }
+.prediction-detail { display: none; }
+
+/* Only deliberate interaction reveals the model details. */
+.prediction:not([data-source="idle"]) .prediction-line,
+.prediction-text:focus-visible .prediction-line {
+  font-size: 22px;
+  line-height: 1.16;
+  opacity: .85;
+}
+.prediction:not([data-source="idle"]) .prediction-detail,
+.prediction-text:focus-visible .prediction-detail {
   display: flex;
   align-items: center;
   gap: 12px;
-  width: min(100%, 550px);
-  min-height: 70px;
-  text-align: left;
+  max-width: 100%;
 }
-.prediction-text > svg:first-child, .prediction form > svg {
-  flex: none;
-  width: var(--mark);
-  opacity: .8;
-}
+.prediction-text:focus-visible { outline: 1px solid var(--muted); outline-offset: 4px; }
+.prediction svg:not(.lucide) { width: 36px; flex: none; }
 .prediction line { stroke: #5b5246; stroke-width: 1; }
 .prediction circle { fill: #887a69; }
 .prediction .lit { stroke: #c59f7c; fill: #c59f7c; }
-/* Reserve the remaining text so a line wrap never shifts the visible words. */
-.prediction-line { overflow-wrap: anywhere; }
-.prediction-line::after { content: attr(data-rest); visibility: hidden; }
-.prediction-text:focus-visible { outline: none; }
-.prediction-text:focus-visible > svg:first-child { outline: 1px solid var(--amber); outline-offset: 4px; }
-.prediction-hint { flex: none; opacity: 0; }
-.prediction-detail {
-  position: absolute;
-  bottom: 0;
-  left: calc(var(--mark) + 12px);
-  right: 0;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  color: var(--muted);
-  font-size: 10px;
-  opacity: 0;
-}
-.prediction-candidate { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.prediction-source { white-space: nowrap; }
+.prediction-candidate { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .prediction-candidate > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.prediction-candidate i { display: block; height: 1px; width: 26px; background: var(--line); }
+.prediction-candidate i { display: block; height: 1px; width: 24px; background: var(--line); }
 .prediction-candidate i i { background: currentColor; }
 .prediction-candidate:first-of-type, .prediction-source + .prediction-candidate { color: var(--amber); }
-.prediction-source { white-space: nowrap; }
-.prediction:not([data-source="idle"]) .prediction-text,
-.prediction-text:focus-visible { color: var(--light); }
-.prediction:not([data-source="idle"]) .prediction-detail,
-.prediction-text:focus-visible :is(.prediction-detail, .prediction-hint) { opacity: 1; }
-@media (hover: hover) {
-  .prediction-text:hover { color: var(--light); }
-  .prediction-text:hover :is(.prediction-detail, .prediction-hint) { opacity: 1; }
-}
-.prediction form { gap: 6px; }
+.prediction form { gap: 4px; max-width: 420px; margin: auto; position: relative; }
 .prediction input {
   flex: 1; min-width: 0; background: transparent; font: 16px "Instrument Sans", sans-serif;
   padding: 5px 3px; color: var(--light); border-bottom: 1px solid var(--muted);
 }
 .prediction input:focus-visible { outline: none; border-color: var(--amber); }
-.prediction form button { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
+.prediction form button { width: 44px; height: 44px; display: grid; place-items: center; }
 .prediction form button:first-of-type, .prediction [role="alert"] { color: var(--amber); }
-.prediction [role="alert"] { position: absolute; bottom: 0; left: calc(var(--mark) + 6px); }
-@media (max-width: 900px) {
-  .prediction { --mark: 34px; margin: -6px 0; }
-  .prediction::before, .prediction::after { display: none; }
-  .prediction-text:not([hidden]), .prediction form { width: 100%; min-height: 68px; }
-  .prediction-detail { left: 0; gap: 12px; }
+.prediction [role="alert"] { position: absolute; top: calc(50% + 22px); left: 0; }
+/* Allow three lines at phone widths without moving the work below. */
+@media (max-width: 700px) {
+  .prediction-text:not([hidden]), .prediction form { min-height: clamp(110px, 26.3cqw, 144px); }
 }
-@media (max-width: 560px) {
-  .prediction-text:not([hidden]) { padding-block: 10px 24px; }
-  .prediction-detail { justify-content: space-between; gap: 6px; }
-  .prediction-candidate { flex: 1; justify-content: space-between; gap: 3px; }
-  .prediction-candidate > i { width: 12px; flex-shrink: 0; }
-  .prediction-hint { display: none; }
+@media (min-width: 1240px) {
+  .prediction-text:not([hidden]), .prediction form { min-height: 248px; }
+  .prediction-text:not([hidden]) { text-align: left; align-items: flex-start; }
+  .prediction-line { font-size: min(14cqw, 46px); }
 }
-@media (max-width: 374px) {
-  .prediction-text:not([hidden]), .prediction form { min-height: calc(3lh + 34px); }
+@media (min-width: 901px) and (max-width: 1239px) {
+  .prediction { margin: 20px 0; }
+}
+@container (max-width: 540px) {
+  .prediction:not([data-source="idle"]) .prediction-detail,
+  .prediction-text:focus-visible .prediction-detail {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px 12px;
+  }
+  .prediction-detail svg { grid-row: 1 / 4; }
+  .prediction-source { grid-area: 4 / 1 / 5 / 3; font-size: 10px; }
+  .prediction-candidate { display: grid; grid-template-columns: minmax(0, 1fr) 24px 4ch; }
+}
+@container (max-width: 298px) {
+  .prediction form > svg { display: none; }
+  .prediction input::placeholder { font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .prediction-text { transition: color .3s; }
-  .prediction[data-source="idle"] .prediction-text:hover { transition-delay: .25s; }
-  .prediction-detail, .prediction-hint { transition: opacity .24s; }
-  .prediction[data-source="idle"] .prediction-text:hover :is(.prediction-hint, .prediction-detail) { transition-delay: .45s; }
   .prediction :is(line,circle) { transition: stroke .2s, fill .2s; }
   .prediction-line span { animation: prediction-word .12s ease-out; }
-  .prediction[data-source="idle"] .prediction-line span { animation-duration: .22s; }
+  .prediction[data-source="idle"] .prediction-line span { animation-duration: .7s; }
   .prediction[data-playing="true"][data-source="idle"] .prediction-line[data-done="true"] {
-    animation: prediction-fade .4s ease-in 4s forwards;
+    animation: prediction-fade 1s ease-in 3.4s forwards;
   }
 }
 @keyframes prediction-fade { to { opacity: 0; } }
-@keyframes prediction-word { from { opacity: .25; color: var(--amber); } }
+@keyframes prediction-word { from { opacity: 0; } }
