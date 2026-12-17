@@ -58,12 +58,29 @@ describe("portfolio word predictions", () => {
   it("animates locally and requires an explicit valid submission", () => {
     render(<WordPrediction />);
     const first = line();
-    act(() => vi.advanceTimersByTime(700));
+    expect(screen.queryByText("Try a word")).toBeNull();
+    act(() => vi.advanceTimersByTime(250));
     expect(line()).not.toEqual(first);
     expect(screen.queryByRole("textbox")).toBeNull();
     submit("two words");
     expect(screen.getByRole("alert").textContent).toMatch(/one word/);
     fireEvent.keyDown(screen.getByRole("textbox"), { key: "Escape" });
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(predict).not.toHaveBeenCalled();
+  });
+
+  it("reveals the inline input only after activation and dismisses it on exit", () => {
+    render(<WordPrediction />);
+    const trigger = screen.getByRole("button", { name: "Try a word" });
+    fireEvent.mouseOver(trigger);
+    fireEvent.focus(trigger);
+    expect(screen.queryByRole("textbox")).toBeNull();
+    fireEvent.click(trigger);
+    const input = screen.getByRole("textbox");
+    expect(document.activeElement).toBe(input);
+    fireEvent.blur(input, { relatedTarget: screen.getByRole("button", { name: "Cancel" }) });
+    expect(screen.getByRole("textbox")).toBe(input);
+    fireEvent.blur(input, { relatedTarget: null });
     expect(screen.queryByRole("textbox")).toBeNull();
     expect(predict).not.toHaveBeenCalled();
   });
@@ -79,11 +96,11 @@ describe("portfolio word predictions", () => {
     expect(screen.getByText("Live")).toBeTruthy();
     expect(screen.getByText("0.71")).toBeTruthy();
     expect(screen.getByText("strategy")).toBeTruthy();
-    act(() => vi.advanceTimersByTime(420));
+    act(() => vi.advanceTimersByTime(145));
     expect(screen.getByText("—")).toBeTruthy();
-    act(() => vi.advanceTimersByTime(420));
+    act(() => vi.advanceTimersByTime(145));
     expect(line()).toBe("product discovery matters.");
-    act(() => vi.advanceTimersByTime(8500));
+    act(() => vi.advanceTimersByTime(6500));
     expect(screen.queryByText("Live")).toBeNull();
   });
 
@@ -92,7 +109,7 @@ describe("portfolio word predictions", () => {
     render(<WordPrediction />);
     submit("product");
     const initial = line();
-    act(() => vi.advanceTimersByTime(200));
+    act(() => vi.advanceTimersByTime(80));
     expect(line()).not.toBe(initial);
     submit("product");
     expect(line()).toBe(initial);

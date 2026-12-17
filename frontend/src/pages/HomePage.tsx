@@ -33,9 +33,9 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
             <a href="#work" className="walk"><span>Walk through the work</span><span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <WordPrediction />
         <img className="g-hero-portrait" src={profile.photoUrl} width={560} height={560}
           alt="Ankit Ojha by the Golden Gate Bridge" />
+        <WordPrediction />
         <HeroFlow />
       </section>
 

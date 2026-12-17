@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, Pencil, X } from "lucide-react";
 
 import { useSceneMotion } from "@/components/visuals/sceneControl";
 import { predictNext, PredictionLimitError } from "@/lib/api";
@@ -37,36 +37,39 @@ function Trace({ line, source, playing, reduced, advance }: {
   const shown = reduced ? words.length : count;
   const done = shown >= words.length;
   const next = words[Math.min(shown, words.length - 1)];
-  const delay = source === "Sample" ? 165 : source === "Live" ? 420 : 680;
+  const delay = source === "Sample" ? 80 : source ? 145 : 250;
 
   useEffect(() => {
     if (!playing || (done && source === "Sample")) return;
     const timer = window.setTimeout(
       () => done ? advance() : setCount(n => n + 1),
-      done ? (source ? 8500 : 3200) : delay,
+      done ? (source ? 6500 : 4400) : delay,
     );
     return () => window.clearTimeout(timer);
   }, [playing, count, delay, done, advance, source]);
 
-  const sentence = [prompt, ...words.slice(0, shown).map(item => item.word)].join(" ");
+  const status = source === "Offline" ? "Offline · sample"
+    : source === "Limited" ? "Limit · sample" : source;
+  const rest = words.slice(shown).map(item => " " + item.word).join("");
   return <>
-    <div className="prediction-line" data-done={done} aria-hidden="true">
-      {sentence}{!done && <span>▏</span>}
-    </div>
-    <div className="prediction-step" aria-hidden="true">
-      <Network step={shown} />
-      <div className="prediction-scores" key={shown} title="First-token probabilities">
-        {next.candidates.map(({ word, p }) => (
-          <div key={word}>
-            <span title={word}>{word}</span>
-            <i>{p !== null && <i style={{ width: (p * 100) + "%" }} />}</i>
-            <span>{p === null ? "—" : p < 0.005 ? "<.01" : p.toFixed(2)}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+    <Network step={shown} />
+    <span className="prediction-line" data-done={done} data-rest={rest}>
+      {prompt}
+      {words.slice(0, shown).map(({ word }, i) => <span key={i}> {word}</span>)}
+    </span>
+    <Pencil className="prediction-hint" size={12} aria-hidden="true" />
+    <span className="prediction-detail">
+      {status && <span className="prediction-source">{status}</span>}
+      {next.candidates.map(({ word, p }) => (
+        <span className="prediction-candidate" key={word}>
+          <span>{word}</span>
+          <i>{p !== null && <i style={{ width: (p * 100) + "%" }} />}</i>
+          <span>{p === null ? "—" : p < 0.005 ? "<.01" : p.toFixed(2)}</span>
+        </span>
+      ))}
+    </span>
     <span role="status" className="sr-only">
-      {source === "Live" && done && sentence}
+      {source === "Live" && done && [prompt, ...words.map(item => item.word)].join(" ")}
       {source === "Sample" && "Showing an example while the model responds."}
       {source === "Offline" && "Live prediction unavailable. Showing a saved example."}
       {source === "Limited" && "Prediction limit reached. Try again in a few minutes."}
@@ -90,10 +93,10 @@ export function WordPrediction() {
     setDeck(current => current.length > 1 ? current.slice(1) : shuffledSamples(current[0]));
   }, []);
 
-  function close() {
+  function close(restoreFocus = true) {
     setInvalid(false);
     setEditing(false);
-    requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+    if (restoreFocus) requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -103,7 +106,7 @@ export function WordPrediction() {
       setInvalid(true);
       return;
     }
-    close();
+    close(false);
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
@@ -122,29 +125,29 @@ export function WordPrediction() {
   }
 
   const line = run?.line ?? deck[0];
-  const status = run?.source === "Offline" ? "Offline · sample"
-    : run?.source === "Limited" ? "Limit · sample" : run?.source;
   return (
     <div ref={element} className="prediction" role="group" aria-label="Next-word prediction"
       data-playing={alive && !editing} data-source={run?.source ?? "idle"}>
-      <Trace key={run ? run.id + (run.source === "Live" ? "-live" : "-sample") : deck.length}
-        line={line} source={run?.source} playing={alive && !editing} reduced={reduced} advance={advance} />
-      {editing ? (
-        <form onSubmit={submit} onKeyDown={event => { if (event.key === "Escape") close(); }}>
-          <input name="word" aria-label="One starting word" placeholder="One word" autoFocus
+      <button className="prediction-text" type="button" ref={trigger} hidden={editing}
+        aria-label="Try a word" onClick={() => setEditing(true)}>
+        <Trace key={run ? run.id + (run.source === "Live" ? "-live" : "-sample") : deck.length}
+          line={line} source={run?.source} playing={alive && !editing} reduced={reduced} advance={advance} />
+      </button>
+      {editing && (
+        <form onSubmit={submit} onKeyDown={event => { if (event.key === "Escape") close(); }}
+          onPointerDown={event => {
+            // Some browsers blur the input before a tapped button receives its click.
+            if ((event.target as Element).closest("button")) event.preventDefault();
+          }}
+          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(false); }}>
+          <Network step={0} />
+          <input name="word" aria-label="One starting word" placeholder="Start with one word" autoFocus
             autoComplete="off" autoCapitalize="none" enterKeyHint="go" maxLength={32}
             aria-invalid={invalid} onChange={() => setInvalid(false)} />
           <button aria-label="Predict next words"><ArrowRight size={16} /></button>
-          <button type="button" aria-label="Cancel" onClick={close}><X size={15} /></button>
+          <button type="button" aria-label="Cancel" onClick={() => close()}><X size={15} /></button>
           {invalid && <span role="alert">Enter one word starting with a letter.</span>}
         </form>
-      ) : (
-        <div className="prediction-action">
-          <button ref={trigger} type="button" onClick={() => setEditing(true)}>
-            <span>{run ? "Try another" : "Try a word"} <span aria-hidden="true">↗</span></span>
-          </button>
-          {status && <span>{status}</span>}
-        </div>
       )}
     </div>
   );
