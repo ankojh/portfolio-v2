@@ -40,14 +40,14 @@
 .site-foot > span { display: inline-flex; align-items: center; gap: 12px; }
 
 /* ---------- Homepage ---------- */
-.g-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 0 52px; align-items: center; padding-block: 48px 128px; }
-.g-hero-intro { container-type: inline-size; display: grid; gap: 28px; align-content: end; min-width: 0; }
-.g-hero h1 { font-size: min(11vw, 27cqw, 158px); line-height: .88; letter-spacing: -0.025em; margin-top: -8px; }
-.g-hero h1 em { color: var(--muted); }
-.g-hero .flow { grid-column: 1 / -1; }
-.g-hero-portrait { width: 100%; height: auto; aspect-ratio: .9; object-fit: cover; object-position: 52% 30%; border-radius: 14px; }
+.g-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: -92px; padding-bottom: 128px; }
+.g-hero-intro { grid-area: 1 / 1; position: relative; z-index: 1; display: grid; width: 48%; gap: 28px; align-content: center; padding-block: 142px 122px; }
+.g-hero h1 { font-size: min(11vw, 158px); line-height: .88; letter-spacing: -.025em; margin-top: -8px; }
+.g-hero h1 em { color: #afa69a; }
+.g-hero .kicker { color: #b9afa3; }
+.g-hero .flow { margin-top: 16px; }
 .g-hero-copy { display: grid; gap: 20px; justify-items: start; }
-.g-hero-copy p { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 40ch; }
+.g-hero-copy p { font-size: 18px; line-height: 1.6; color: #bfb6ab; max-width: 40ch; }
 .g-hero-copy b { color: var(--light); font-weight: 400; }
 
 /* Hero flow: requests pile up at the decision; agents build; people use it. One 4.8s beat. */
@@ -241,19 +241,9 @@
 .case-talk div { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 24px; font-size: 14px; color: var(--muted); }
 .case-talk div a:not(.btn-ink):hover { color: var(--light); }
 
-/* The input and results use the wide gap beside the bio only when opened. */
-@media (min-width: 1240px) {
-  .g-hero-intro, .g-hero .prediction:not([data-ambient]) { grid-area: 1 / 1; }
-  .g-hero .prediction:not([data-ambient]) { justify-self: end; align-self: end; width: calc(100% - 510px); }
-  .g-hero .flow { margin-top: 66px; }
-}
-
 /* ---------- Tablet ---------- */
-@media (min-width: 901px) and (max-width: 1239px) {
-  .g-hero { grid-template-columns: minmax(0, 1fr) 38%; column-gap: 36px; }
-}
-@media (max-width: 1239px) {
-  .prediction[data-ambient] + .flow { margin-top: 40px; }
+@media (min-width: 768px) and (max-width: 1050px) {
+  .g-hero-intro { padding-block: 120px 84px; }
 }
 @media (max-width: 1100px) {
   .room2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -264,12 +254,9 @@
 @media (max-width: 900px) {
   .site-nav { display: none; }
   .site-menu-button { display: inline-flex; align-items: center; }
-  .g-hero { grid-template-columns: minmax(0, 1fr) clamp(72px, 23vw, 146px); gap: 22px 12px; padding-block: 24px 96px; }
-  .g-hero-intro { display: contents; }
+  .g-hero { padding-bottom: 96px; }
   .flow-head { padding-top: 16px; }
-  .g-hero-intro .kicker, .g-hero-copy { grid-column: 1 / -1; }
-  .g-hero h1 { font-size: clamp(48px, 15vw, 104px); margin: 0; }
-  .g-hero-portrait { grid-column: 2; grid-row: 2; border-radius: 50%; aspect-ratio: 1; }
+  .g-hero-copy p { font-size: 16px; }
   .room1 { grid-template-columns: 1fr; gap: 56px; }
   .room3 { grid-template-columns: 1fr; }
   .g-contact { grid-template-columns: 1fr; gap: 48px; }
@@ -285,9 +272,12 @@
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
   .site-top { padding-block: 16px; }
-  .g-hero { padding-block: 48px 80px; }
-  .g-hero-copy { gap: 20px; padding-top: 0; }
-  .g-hero-copy p { font-size: 16px; }
+  .g-hero { margin-top: 12px; padding-bottom: 80px; }
+  .g-hero-intro { display: contents; }
+  .g-hero h1 { font-size: min(20vw, 110px); margin: 14px 0 0; }
+  .g-hero .kicker { font-size: clamp(10px, 2.8vw, 12px); }
+  .g-hero .flow { margin-top: 40px; }
+  .g-hero-copy { margin-top: 8px; }
   .flow { --flow-cols: minmax(0, 1.1fr) 44px minmax(0, .9fr) minmax(0, .8fr); }
   .flow-head { padding-top: 18px; }
   .flow-head h2 { font-size: 28px; }

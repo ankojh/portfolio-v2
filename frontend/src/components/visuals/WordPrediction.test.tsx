@@ -12,7 +12,6 @@ vi.mock("@/lib/api", async importOriginal => ({
 }));
 
 const predict = vi.mocked(predictNext);
-const keywords = () => Array.from(document.querySelectorAll(".ambient-keyword"), label => label.textContent);
 const line = () => document.querySelector(".prediction-line")!.textContent;
 const example: PredictResponse = {
   prompt: "product",
@@ -56,15 +55,12 @@ describe("portfolio word predictions", () => {
     }
   });
 
-  it("replaces only the keyword that finished fading, without requesting a prediction", () => {
+  it("keeps the sun trigger quiet while the scene plays", () => {
     render(<WordPrediction />);
-    const before = keywords();
-    expect(new Set(before).size).toBe(3);
-    fireEvent.animationIteration(document.querySelectorAll(".ambient-keyword")[1]);
-    const after = keywords();
-    expect(after[0]).toBe(before[0]);
-    expect(before).not.toContain(after[1]);
-    expect(after[2]).toBe(before[2]);
+    act(() => vi.advanceTimersByTime(60000));
+    const trigger = screen.getByRole("button", { name: "Try a word" });
+    expect(trigger.textContent).toBe("");
+    expect(screen.queryByRole("textbox")).toBeNull();
     expect(predict).not.toHaveBeenCalled();
   });
 
@@ -102,7 +98,7 @@ describe("portfolio word predictions", () => {
     predict.mockResolvedValue(example);
     render(<WordPrediction />);
     submit(" product ");
-    expect(keywords()).toHaveLength(0);
+    expect(document.querySelector("[data-ambient]")).toBeNull();
     expect(line()).toContain("product discovery");
     expect(screen.getByText("Sample")).toBeTruthy();
     expect(predict).toHaveBeenCalledWith("product", expect.any(AbortSignal));
@@ -116,7 +112,7 @@ describe("portfolio word predictions", () => {
     expect(line()).toBe("product discovery matters.");
     act(() => vi.advanceTimersByTime(6500));
     expect(screen.queryByText("Live")).toBeNull();
-    expect(keywords()).toHaveLength(3);
+    expect(document.querySelector("[data-ambient]")).toBeTruthy();
   });
 
   it("restarts a saved preview when the same word is submitted twice", () => {
@@ -135,9 +131,9 @@ describe("portfolio word predictions", () => {
     predict.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
     predict.mockResolvedValueOnce(example);
     render(<MotionContext.Provider value={{ reduced: true, hidden: false }}><WordPrediction /></MotionContext.Provider>);
-    const first = keywords();
+    const first = screen.getByRole("button", { name: "Try a word" });
     act(() => vi.advanceTimersByTime(60000));
-    expect(keywords()).toEqual(first);
+    expect(screen.getByRole("button", { name: "Try a word" })).toBe(first);
     submit("Dor");
     submit("product");
     expect(predict.mock.calls[0][1]?.aborted).toBe(true);

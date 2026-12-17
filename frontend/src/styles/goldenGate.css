@@ -1,0 +1,107 @@
+/* The focal point is the sun in golden-gate.jpg. Keep it in view when cropping
+   the panorama and tie the hidden word prompt to that same point. */
+.g-hero {
+  --sun-x: 65.25%;
+  --sun-y: 65.8%;
+  --scene-row: 1;
+  grid-template-rows: auto;
+}
+.bay {
+  grid-area: var(--scene-row) / 1;
+  margin-inline: calc(-1 * var(--page-gutter));
+  position: relative;
+  min-height: min(51vw, 738px);
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(black 77%, transparent 100%);
+}
+.bay-panorama {
+  position: absolute;
+  height: 100%;
+  width: max(100%, 200cqh);
+  left: var(--sun-x);
+  transform: translateX(-65.25%);
+}
+.bay-sky { width: 100%; height: 100%; max-width: none; }
+.bay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #0f0e0db8, transparent 30%),
+    linear-gradient(90deg, var(--wall) 1%, #0f0e0ded 27%, #0f0e0dc9 40%, #0f0e0d22 57%, transparent 66%);
+}
+.bay-portrait {
+  position: absolute;
+  z-index: 1;
+  width: clamp(410px, 41%, 585px);
+  left: 83%;
+  bottom: 0;
+  transform: translateX(-50%);
+  mask-image: url('/portrait-mask.svg');
+  mask-size: 100% 100%;
+}
+.bay-portrait img {
+  width: 100%;
+  filter: sepia(.26) saturate(.88) brightness(1.07);
+}
+/* Warm the lit edge of the shirt and cheek to match the sun behind them. */
+.bay-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 8% 56%, #ff914552, transparent 56%),
+              linear-gradient(0deg, #100e10a6, transparent 45%);
+}
+@media (min-width: 1441px) {
+  .bay {
+    mask-image: linear-gradient(black 77%, transparent),
+                radial-gradient(ellipse 100% 115% at 0 52%, black 84%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .g-hero { --sun-x: 66%; }
+  .bay-portrait { left: 85%; width: 48%; }
+  .bay::after { background: linear-gradient(90deg, var(--wall), #0f0e0de8 36%, #0f0e0db3 48%, transparent 62%); }
+}
+@media (max-width: 767px) {
+  .g-hero { --scene-row: 3; --sun-x: 45.5%; grid-template-rows: repeat(3, auto); }
+  .bay {
+    min-height: 0;
+    height: min(80vw, 570px);
+    margin-block: 0;
+    mask-image: linear-gradient(transparent, black 18%, black 76%, transparent);
+  }
+  .bay::after { background: linear-gradient(90deg, #100f122e, transparent 42%); }
+  .bay-panorama { width: 160%; }
+  .bay-portrait { left: 76%; width: 71%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bay[data-playing="true"] .bay-portrait {
+    transform: translateX(calc(-50% + var(--mx, 0) * 5px));
+  }
+  .bay-traffic {
+    position: absolute;
+    top: 57.5%;
+    left: 36%;
+    width: 54%;
+    height: 2px;
+    transform: rotate(-2.7deg);
+    background: repeating-linear-gradient(90deg, #ffd498 0 3px, transparent 3px 53px, #ffba84 53px 55px, transparent 55px 121px);
+    mask-image: linear-gradient(90deg, transparent, black 28%, black 34%, transparent 34% 41%, black 43%, transparent);
+    opacity: .8;
+    animation: cross-bay 11s linear infinite paused;
+  }
+  .bay-water {
+    position: absolute;
+    inset: 76.5% 0 0;
+    background: url('/golden-gate.jpg') center bottom / 100% 425.53%;
+    mask-image: repeating-linear-gradient(transparent, black 2px, transparent 4px, transparent 7px);
+    animation: bay-ripple 3s ease-in-out infinite alternate paused;
+  }
+  .bay[data-playing="true"] :is(.bay-water, .bay-traffic) { animation-play-state: running; }
+}
+@keyframes bay-ripple { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+@keyframes cross-bay { to { background-position-x: 121px; } }

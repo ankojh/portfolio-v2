@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, X } from "lucide-react";
 
-import { AmbientKeywords } from "@/components/visuals/AmbientKeywords";
 import { useSceneMotion } from "@/components/visuals/sceneControl";
 import { predictNext, PredictionLimitError } from "@/lib/api";
 import { previewFor } from "@/lib/predictionSamples";
@@ -125,14 +124,13 @@ export function WordPrediction() {
   const ambient = !editing && !run;
   return (
     <div ref={element} className="prediction" role="group" aria-label="Next-word prediction"
-      data-ambient={ambient || undefined}
-      data-playing={alive && !editing} data-source={run?.source ?? "idle"}>
+      data-ambient={ambient || undefined}>
       <button className="prediction-text" type="button" ref={trigger} hidden={editing}
         aria-label="Try a word" onClick={() => setEditing(true)}>
-        {run ? (
+        {run && (
           <Trace key={run.id + (run.source === "Live" ? "-live" : "-sample")}
             line={run.line} source={run.source} playing={alive && !editing} reduced={reduced} advance={advance} />
-        ) : ambient && <AmbientKeywords />}
+        )}
       </button>
       {editing && (
         <form onSubmit={submit} onKeyDown={event => { if (event.key === "Escape") close(); }}
