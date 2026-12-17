@@ -1,90 +1,60 @@
-/* Anchor both the drawing and the sun's hit area to the lower right.
-   The sun is at (866, 439) in the 1500 × 735 viewBox. */
+/* Keep the planet's hit area at (898, 374) in the centered 1500 × 735 drawing. */
 .g-hero {
   --scene-row: 1;
   --scene-scale: 1;
-  --scene-lift: clamp(0px, 206px - 17vw, 70px);
-  --sun-x: calc(100% - 100% * var(--scene-scale) * 634 / 1500);
-  --sun-bottom: calc(100cqw * var(--scene-scale) * 296 / 1500 + var(--scene-lift));
+  --planet-x: calc(100% - 100% * var(--scene-scale) * 602 / 1500);
+  --planet-bottom: calc(50% - 100cqw * var(--scene-scale) * 6.5 / 1500);
   grid-template-rows: auto;
 }
 .bay {
   grid-area: var(--scene-row) / 1;
   margin-inline: calc(-1 * var(--page-gutter));
-  margin-bottom: var(--scene-lift);
   position: relative;
   min-height: min(49vw, 705.6px);
   overflow: hidden;
   pointer-events: none;
-  mask-image: linear-gradient(black 83%, transparent);
 }
 .bay-panorama {
   position: absolute;
   right: 0;
-  bottom: 0;
+  top: 50%;
+  transform: translateY(-50%);
   width: calc(100% * var(--scene-scale));
   aspect-ratio: 1500 / 735;
 }
-.bay-paint { display: block; width: 100%; height: 100%; overflow: visible; }
+.bay-paint {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent 43%, #0001 47%, black 52%, black 96%, transparent);
+}
 .bay-photo {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: calc(100% * 560 / 1500);
+  left: calc(100% * 992 / 1500);
+  top: calc(100% * 176 / 735);
+  width: 26%;
   height: auto;
-  mask-image: linear-gradient(90deg, transparent, black 11%), linear-gradient(transparent, black 12%);
-  mask-composite: intersect;
-}
-.bay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(var(--wall) 5%, transparent 16%),
-    linear-gradient(90deg, var(--wall) 10%, #0f0e0df7 30%, #0f0e0df5 41%, #0f0e0dba 45%, #0f0e0d25 51%, transparent 56%);
-}
-@media (min-width: 768px) and (max-width: 1210px) {
-  .bay::after {
-    background:
-      linear-gradient(var(--wall) 6%, transparent 20%),
-      linear-gradient(90deg, var(--wall) 20%, #0f0e0ded 42%, #0f0e0dde 47%, transparent 54%);
-  }
-}
-@media (min-width: 1441px) {
-  .bay {
-    mask-image: linear-gradient(black 83%, transparent), linear-gradient(90deg, black 94%, transparent);
-    mask-composite: intersect;
-  }
+  outline: 1px solid #f1dcb3;
 }
 @media (max-width: 767px) {
-  .g-hero { --scene-row: 3; --scene-scale: 1.7; --scene-lift: 0px; grid-template-rows: repeat(3, auto); }
+  .g-hero { --scene-row: 3; --scene-scale: 1.85; grid-template-rows: repeat(3, auto); }
   .bay {
     min-height: 0;
     aspect-ratio: 1500 / calc(735 * var(--scene-scale));
-    mask-image: linear-gradient(transparent, black 12%, black 83%, transparent);
   }
-  .bay::after { display: none; }
+  .bay-paint { mask-image: linear-gradient(90deg, transparent 41%, black 48%, black 96%, transparent); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bay-clouds { animation: bay-drift 18s ease-in-out infinite alternate paused; }
-  .bay-birds { animation: bay-soar 7s ease-in-out infinite alternate paused; }
+  .bay-plane { animation: bay-flight 16s linear infinite paused; }
   .bay-glints { animation: bay-ripple 2.6s ease-in-out infinite alternate paused; }
   .bay-traffic { animation: cross-bay 9s linear infinite paused; }
-  .bay[data-playing="true"] :is(.bay-clouds, .bay-birds, .bay-glints, .bay-traffic) {
+  .bay[data-playing="true"] :is(.bay-plane, .bay-glints, .bay-traffic) {
     animation-play-state: running;
   }
 }
-@keyframes bay-drift {
-  from { transform: translateX(-24px); }
-  to { transform: translateX(24px); }
-}
-@keyframes bay-soar {
-  0% { transform: translate(-12px, 5px); }
-  50% { transform: translate(0, -8px); }
-  100% { transform: translate(14px, 0); }
-}
+@keyframes bay-flight { to { stroke-dashoffset: -132; } }
 @keyframes bay-ripple {
-  from { transform: translateX(-4px); opacity: .6; }
-  to { transform: translateX(4px); opacity: 1; }
+  from { transform: translateX(-5px); opacity: .6; }
+  to { transform: translateX(5px); opacity: 1; }
 }
-@keyframes cross-bay { to { stroke-dashoffset: -114; } }
+@keyframes cross-bay { to { stroke-dashoffset: -97; } }

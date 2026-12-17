@@ -2,156 +2,126 @@ import { profile } from "@/data/profile";
 import { useSceneMotion } from "./sceneControl";
 import "@/styles/goldenGate.css";
 
-// The 560px square photo starts at (940, 175) in a 1500 × 735 scene.
-// At its left edge the cables meet rows 45 and 98, the road spans 179–218,
-// and the water begins on row 399. Keep these points fixed as the sky moves.
-const stars = Array.from({ length: 150 }, (_, i) => ({
-  x: 460 + (i * 839) % 1040,
-  y: (i * i * 53 + 13 * i) % 436 - 222,
-}));
-
-function PaintedBay() {
+// The original photo occupies (992,176) to (1382,566). Where the two cables,
+// road and shoreline leave either side of the print, they turn into ink lines.
+function Bridge() {
   return (
-    <svg className="bay-paint" viewBox="0 0 1500 735" aria-hidden="true">
-      <defs>
-        <linearGradient id="bay-dusk" x2="0" y1="-220" y2="575" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#0f0e0d" />
-          <stop offset=".4" stopColor="#252648" />
-          <stop offset=".6" stopColor="#765785" />
-          <stop offset=".77" stopColor="#fa886e" />
-          <stop offset=".92" stopColor="#ffce89" />
-        </linearGradient>
-        <linearGradient id="bay-blue" x2="0" y1="-220" y2="360" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#0f0e0d" /><stop offset=".43" stopColor="#151b33" />
-          <stop offset=".56" stopColor="#304876" /><stop offset=".70" stopColor="#739fd7" />
-          <stop offset=".8" stopColor="#91c9f4" />
-          <stop offset="1" stopColor="#88b0cf" />
-        </linearGradient>
-        <linearGradient id="bay-east">
-          <stop offset=".41" stopColor="white" stopOpacity="0" />
-          <stop offset=".53" stopColor="white" stopOpacity=".13" />
-          <stop offset=".643" stopColor="white" />
-        </linearGradient>
-        <mask id="bay-east-mask"><rect y="-220" width="1500" height="795" fill="url(#bay-east)" /></mask>
-        <linearGradient id="bay-trail">
-          <stop stopColor="#ffeac2" /><stop offset="1" stopColor="#ffdbeb" stopOpacity="0" />
-        </linearGradient>
-        <path id="bay-star" d="M0 -9Q1 -1 7 0Q1 1 0 9Q-1 1 -7 0Q-1 -1 0 -9" />
-        <radialGradient id="bay-glow">
-          <stop stopColor="#fff1a6" /><stop offset=".34" stopColor="#ffac60" stopOpacity=".88" />
-          <stop offset="1" stopColor="#f67972" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="bay-sea">
-          <stop offset=".34" stopColor="#172039" /><stop offset=".56" stopColor="#675579" />
-          <stop offset=".63" stopColor="#507385" />
-        </linearGradient>
-        <linearGradient id="bay-ridge">
-          <stop offset=".51" stopColor="#25263e" /><stop offset=".61" stopColor="#384553" />
-          <stop offset=".68" stopColor="#485465" />
-        </linearGradient>
-        <linearGradient id="bay-iron">
-          <stop stopColor="#311e32" /><stop offset=".65" stopColor="#863137" />
-          <stop offset=".7" stopColor="#ba4839" /><stop offset="1" stopColor="#ff9760" />
-        </linearGradient>
-        <pattern id="bay-truss" width="30" height="27" patternUnits="userSpaceOnUse">
-          <path d="M0 0 15 27 30 0 M0 27 15 0 30 27" fill="none" stroke="#ce8269" strokeWidth="1.7" />
-        </pattern>
-        <g id="bay-column">
-          <path d="M-8 0H8L13 453H-13Z" fill="url(#bay-iron)" />
-          <path d="M-3 5V449" stroke="#170f25" strokeWidth="2" />
-          {[0, 48, 104, 160, 216, 282, 353, 421].map(y =>
-            <rect key={y} x="-10" y={y} width="20" height="5" fill="#672634" />)}
-          <path d="M-4 0V-9H4V0" fill="#6a3541" />
-          <circle cy="-10" r="2.3" fill="#ffcb85" />
+    <g stroke="#e8aa79" fill="none" strokeLinejoin="round">
+      <g strokeWidth="1.8">
+        <path d="M497 222Q637 264 777 139Q879 181 992 244M498 207Q662 252 826 117Q909 148 992 207" />
+        <path d="M1382 298Q1446 266 1510 174M1382 331Q1450 302 1510 216" />
+      </g>
+      <g strokeWidth="1" opacity=".75">
+        {/* Equal horizontal steps along the quadratic cables above the sloping decks. */}
+        {Array.from({ length: 19 }, (_, i) => {
+          const t = (i + 1) / 20;
+          const x = 777 - 280 * t;
+          return <path key={i} d={`M${x} ${139 + 250 * t - 167 * t * t}V${301 - (992 - x) * .15}`} />;
+        })}
+        {Array.from({ length: 11 }, (_, i) => {
+          const t = (i + 1) / 12;
+          const x = 826 + 166 * t;
+          return <path key={i} d={`M${x} ${117 + 62 * t + 28 * t * t}V${301 - (992 - x) * .15}`} />;
+        })}
+        {Array.from({ length: 8 }, (_, i) => {
+          const t = (i + 1) / 9;
+          return <path key={i} d={`M${1382 + 128 * t} ${298 - 64 * t - 60 * t * t}V${365 + 25 * t}`} />;
+        })}
+      </g>
+
+      <g fill="#211914" strokeWidth="1.6">
+        {[0, 39, 80, 121, 183, 244, 303].map((y, i) =>
+          <path key={y} d={`M777 ${139 + y}l49 ${-22 + 3 * i}v9l-49 ${22 - 3 * i}Z`} />)}
+        <path d="M779 337 824 380M824 334 779 382M780 393 824 440M824 390 780 442" />
+        <path d="M771 137L782 133 786 452H766ZM820 117L831 113 836 452H815Z" />
+        <path d="M775 138 772 449M824 117 823 449" strokeWidth="3" opacity=".6" />
+        <path d="M756 447H846V465H756ZM765 441H838V447H765Z" />
+        <path d="M758 453H844M758 457H844" opacity=".45" />
+        <g fill="#ffd299" stroke="none">
+          <circle cx="776" cy="127" r="3" /><circle cx="825" cy="107" r="3" />
         </g>
-        <path id="bay-bird" d="M-14 -4Q-5 -5 0 2Q4 -6 15 -5Q5 -3 0 6Q-6 -2 -14 -4" />
+      </g>
+
+      <g transform="translate(992 301) skewY(8.53)">
+        <path d="M-650 0H0V27H-650Z" fill="#171310" strokeWidth="2" />
+        <path d="M-650 5H0M-650 22H0" />
+        {Array.from({ length: 18 }, (_, i) =>
+          <path key={i} d={`M${-24 * i} 5l-12 17-12-17`} strokeWidth="1.25" />)}
+        <path className="bay-traffic" d="M-478 -4H-4" stroke="#ffdfa8" strokeDasharray="2 31 4 60" strokeWidth="3" strokeLinecap="round" />
+      </g>
+      <g transform="translate(1382 365) skewY(11)">
+        <path d="M0 0H150V19H0ZM0 4H150M0 15H150" fill="#171310" strokeWidth="1.6" />
+        <path d="M0 4l9 11 9-11 9 11 9-11 9 11 9-11 9 11 9-11 9 11 9-11 9 11 9-11 9 11 9-11" />
+      </g>
+    </g>
+  );
+}
+
+function Sky() {
+  return (
+    <>
+      <defs>
+        <path id="bay-star" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" />
+        <pattern id="bay-etch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(35)">
+          <path d="M0 0V5" stroke="#f8b47c" strokeWidth="2" />
+        </pattern>
       </defs>
-
-      <rect y="-220" width="1500" height="795" fill="url(#bay-dusk)" />
-      <rect y="-220" width="1500" height="795" fill="url(#bay-blue)" mask="url(#bay-east-mask)" />
-      <g fill="#ffe6c2" opacity=".57">
-        {stars.map(({ x, y }, i) => <circle key={i} cx={x} cy={y} r={i % 4 === 0 ? 1.2 : .65} />)}
-      </g>
-      <g fill="#fff1c5">
-        <path fill="url(#bay-trail)" d="M1131 123Q1268 37 1450 9Q1265 42 1131 126Z" />
-        <use href="#bay-star" x="1131" y="125" />
-        <use href="#bay-star" transform="translate(1054 64) scale(.5)" />
-        <use href="#bay-star" transform="translate(1406 146) scale(.68)" />
-        <use href="#bay-star" transform="translate(673 154) scale(.6)" />
-        <use href="#bay-star" transform="translate(953 -51) scale(.75)" />
-      </g>
-      <circle cx="866" cy="439" r="166" fill="url(#bay-glow)" />
-      <circle cx="866" cy="439" r="38" fill="#fff1ae" />
-      <g className="bay-clouds" fill="#ffddbe">
-        <path opacity=".42" d="M405 284Q539 272 568 271Q589 251 628 257Q677 218 724 251Q754 251 777 271L884 279Z" />
-        <path opacity=".32" d="M540 298Q631 285 677 290L768 291 747 295 620 299Z" />
-        <path opacity=".45" d="M627 441Q697 430 730 430Q739 421 774 425L893 438Z" />
-        <path opacity=".32" d="M813 105L932 98Q961 81 986 88Q1015 61 1038 85Q1057 81 1082 99L1171 109Z" />
-        <path opacity=".18" d="M812 110L976 114 1073 113 1008 118Z" />
-        <path opacity=".36" d="M1193 171L1286 167Q1316 145 1357 157Q1393 128 1430 163L1525 169Z" />
-      </g>
-      <g className="bay-birds" fill="#24203a">
-        <use href="#bay-bird" transform="translate(884 143) scale(.84)" />
-        <use href="#bay-bird" transform="translate(919 132) scale(.55)" />
-        <use href="#bay-bird" transform="translate(924 160) scale(.44)" />
+      <g fill="#fde2b4">
+        {[[726,101],[900,105],[1028,96],[1375,141],[1446,203],[730,309],[1416,317],[962,259]].map(
+          ([x,y], i) => <use key={i} href="#bay-star" transform={`translate(${x} ${y}) scale(${i % 2 ? .63 : 1})`} />)}
+        {Array.from({ length: 48 }, (_, i) =>
+          <circle key={i} cx={641 + i * 337 % 855} cy={89 + i * 83 % 198} r={i % 3 ? 1 : 1.7} opacity=".58" />)}
       </g>
 
-      <path fill="#865776" d="M0 501 537 424 642 468 703 458 796 489 844 514 918 456 996 464V575H0Z" />
-      <path fill="#55405b" d="M0 575V490L541 469 587 478 612 474 688 498 751 511 784 500 850 511 892 493 971 412V575Z" />
-      <path fill="url(#bay-ridge)" d="M0 575V536L532 499 653 547 732 541 793 552 844 536 885 502 917 451 944 390 1011 384V575Z" />
-      <g>
-        <path fill="#82738a" d="M811 550 884 502 917 450 944 390 930 451 901 506 909 480 875 527 883 511Z" />
-        <path fill="#5f6677" d="M935 421 962 396 987 402 945 443 940 471 892 541 914 493 911 496Z" />
-        <path fill="#293750" d="M831 574 903 537 928 503 956 486 971 449 999 434 975 511 953 533 938 574Z" />
-        <path fill="#485769" d="M902 550 946 510 968 502 982 467 997 461 968 535 940 558 941 574H875Z" />
-        <path fill="#273348" d="M925 574 956 549 982 504 999 497 977 550 971 574Z" />
-        <path fill="#ecac87" opacity=".68" d="M880 506 914 453 942 394 924 441 920 448 921 453 900 486 902 479Z" />
-        <path fill="#d9b5a2" opacity=".4" d="M919 489 934 466 940 460 964 421 950 454 968 448 938 469Z" />
-        <path fill="#23263d" d="M460 576V540L551 528 576 536 590 533 642 561 690 553 715 559 741 558 789 576Z" />
+      {/* A paper plane traces a loop over the top edge. */}
+      <g className="bay-plane" stroke="#f8d2a2" fill="none" strokeWidth="1.6" strokeLinejoin="round">
+        <path d="M922 145C991 69 1130 195 1165 116C1183 68 1095 115 1164 143Q1223 166 1279 115" strokeDasharray="5 6" opacity=".72" />
+        <path d="M1283 105 1344 81 1317 131 1308 114 1295 121 1298 110Z" fill="#201a15" />
+        <path d="M1295 121 1301 109 1344 81 1308 114M1283 105 1298 110 1344 81" />
+        <path d="M1308 114 1344 81 1317 131Z" fill="url(#bay-etch)" />
       </g>
-      <rect y="574" width="1500" height="161" fill="url(#bay-sea)" />
-      <path fill="#30263e" opacity=".52" d="M733 590H828L811 595 822 600 800 604 813 613 794 611 798 633H764L768 618 747 616 760 609 742 606 754 601Z" />
-      <g className="bay-glints">
-        {Array.from({ length: 52 }, (_, i) => (
-          <rect key={i} x={866 + Math.sin(i * 5) * (8 + i * .68)} y={575 + i * 2.9}
-            width={4 + (i * 7) % 27} height={1 + i % 3} rx="1" fill="#ffb479" opacity={.8 - i * .011} />
+
+      {/* The setting sun becomes a ringed planet. */}
+      <g transform="translate(898 374)" stroke="#ffca8b" fill="none">
+        <circle r="43" fill="#ffcb8e" />
+        <path d="M-42 9Q8 26 41 -14A43 43 0 0 1 -42 9" fill="#211711" stroke="none" />
+        <circle r="43" fill="url(#bay-etch)" strokeWidth="2" />
+        <g transform="rotate(-19)">
+          <path d="M-41 -10C-113 -5 -69 18 20 11S64 -9 42 -10" strokeWidth="2.5" />
+          <path d="M-42 -5C-84 -2 -55 10 18 7S53 -4 43 -6" />
+        </g>
+      </g>
+    </>
+  );
+}
+
+function Shore() {
+  return (
+    <g fill="none" strokeLinecap="round">
+      <g stroke="#b69474" strokeWidth="1.35">
+        <path d="M1382 333L1411 337 1444 320 1510 351" />
+        {Array.from({ length: 6 }, (_, i) => (
+          <g key={i} opacity={.85 - .1 * i}>
+            <path transform={`translate(0 ${i * 6})`}
+              d="M562 348Q621 301 690 359T777 385M1382 395Q1434 357 1512 421" />
+            <path d={`M777 ${385 + i * 6}Q${873 - i * 8} ${428 + i * 4} ${882 - i * 9} 454M${892 + i * 14} 454Q${961 + i * 3} ${425 + i * 2} 992 ${346 + i * 10}`} />
+          </g>
         ))}
       </g>
-      <g stroke="#b3deef" strokeWidth="1.1" opacity=".24">
-        {stars.map(({ x, y }, i) => <path key={i} d={`M${x} ${574 + (y + 222) % 152}h${6 + i % 22}`} />)}
+      <g stroke="#83b9cf" strokeWidth="1.4">
+        <path d="M446 454H993M1382 462H1510" />
+        {Array.from({ length: 18 }, (_, i) => (
+          <path key={i} opacity={.8 - i * .042}
+            d={`M${465 + i * 7} ${470 + i * 11}q36 -7 72 0${"t72 0".repeat(14)}`}
+            strokeDasharray={`${50 + i * 19 % 64} 14 31 21`} />
+        ))}
       </g>
-
-      {/* Suspension cables, deck and tower share the photograph's perspective. */}
-      <g stroke="#232035" fill="none">
-        <path strokeWidth="2.6" d="M0 314Q484 372 758 134Q838 211 940 273L1000 312M0 300Q475 343 804 111Q871 168 940 220L1000 262" />
-        {Array.from({ length: 18 }, (_, i) => {
-          const x = 494 + i * 15;
-          const y = 134 + (758 - x) * .87 - (758 - x) ** 2 * .00125;
-          return <path key={i} d={`M${x} ${y}V${337 + (x - 804) * .12}`} opacity=".68" />;
-        })}
-        {Array.from({ length: 9 }, (_, i) => {
-          const x = 816 + i * 18;
-          return <path key={i} d={`M${x} ${111 + (x - 804) * .805}V${354 + (x - 940) * .14}`} opacity=".62" />;
-        })}
+      <g className="bay-glints" stroke="#ffc982">
+        {Array.from({ length: 19 }, (_, i) =>
+          <path key={i} opacity={1 - i * .044} strokeWidth={i % 3 ? 2 : 3}
+            d={`M${870 + 21 * Math.sin(i * 7)} ${458 + i * 7}h${12 + i * 23 % 52}`} />)}
       </g>
-      <g transform="translate(758 134)">
-        <path d="M0 0 46 -23 47 437H0Z" fill="#201c31" opacity=".23" />
-        {[0, 47, 94, 141, 187, 254, 344, 429].map((y, i) =>
-          <path key={y} d={`M0 ${y}l46 ${-21 + i * 2.5}v14l-46 ${21 - i * 2.5}Z`} fill="url(#bay-iron)" />)}
-        <path d="M0 267 46 340M46 260 0 342M0 353 46 425M46 349 0 428" stroke="#813438" strokeWidth="7" />
-        <use href="#bay-column" />
-        <use href="#bay-column" transform="translate(46 -23) scale(1 1.05)" />
-        <path d="M-25 437H70V461H-25Z" fill="#241f30" />
-        <path d="M-18 437V424H62V437Z" fill="#45343b" />
-      </g>
-      <g transform="translate(940 354) skewY(8)">
-        <rect x="-940" width="1020" height="39" fill="#18192b" />
-        <rect x="-940" y="5" width="1000" height="27" fill="url(#bay-truss)" opacity=".42" />
-        <path d="M-940 1H10M-940 35H10" stroke="#161326" strokeWidth="4" />
-        <path d="M-940 0H0" stroke="#e58859" strokeWidth="1.5" />
-        <path className="bay-traffic" d="M-470 -2H-3" stroke="#ffdf97" strokeDasharray="3 34 5 72" strokeWidth="2.5" strokeLinecap="round" />
-      </g>
-    </svg>
+    </g>
   );
 }
 
@@ -160,7 +130,11 @@ export function GoldenGate() {
   return (
     <div ref={element} className="bay" data-playing={alive}>
       <div className="bay-panorama">
-        <PaintedBay />
+        <svg className="bay-paint" viewBox="0 0 1500 735" aria-hidden="true">
+          <Sky />
+          <Shore />
+          <Bridge />
+        </svg>
         <img className="bay-photo" src={profile.photoUrl} width={560} height={560}
           alt="Ankit Ojha in front of the Golden Gate Bridge" />
       </div>
