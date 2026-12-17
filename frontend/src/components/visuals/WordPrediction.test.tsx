@@ -55,7 +55,7 @@ describe("portfolio word predictions", () => {
     }
   });
 
-  it("keeps the moon trigger quiet until a visitor opts in", () => {
+  it("keeps the bridge trigger quiet until a visitor opts in", () => {
     render(<WordPrediction />);
     act(() => vi.advanceTimersByTime(60000));
     const trigger = screen.getByRole("button", { name: "Try a word" });

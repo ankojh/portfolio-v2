@@ -6,8 +6,8 @@
 }
 .prediction[data-ambient] .prediction-text {
   position: absolute;
-  left: var(--moon-x);
-  bottom: var(--moon-bottom);
+  left: var(--bridge-x);
+  bottom: var(--bridge-bottom);
   transform: translate(-50%, 50%);
   width: 48px;
   height: 48px;
@@ -16,7 +16,7 @@
   pointer-events: auto;
 }
 .prediction[data-ambient] .prediction-text:hover {
-  background: radial-gradient(#ffecb799, transparent 70%);
+  background: radial-gradient(#ffbd7a54, transparent 70%);
 }
 
 .prediction {
