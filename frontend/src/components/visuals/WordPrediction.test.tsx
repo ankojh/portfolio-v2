@@ -55,7 +55,7 @@ describe("portfolio word predictions", () => {
     }
   });
 
-  it("keeps the sun trigger quiet while the scene plays", () => {
+  it("keeps the sun trigger quiet until a visitor opts in", () => {
     render(<WordPrediction />);
     act(() => vi.advanceTimersByTime(60000));
     const trigger = screen.getByRole("button", { name: "Try a word" });
