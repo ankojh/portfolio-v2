@@ -348,6 +348,39 @@ function BayWater() {
   );
 }
 
+function SketchbookPortrait() {
+  return (
+    <div className="bay-print">
+      <img className="bay-photo" src={profile.photoUrl} width={560} height={560}
+        alt="Ankit Ojha in front of the Golden Gate Bridge in San Francisco" />
+      {/* The 390-unit square matches the photo. Paper and ink extend beyond its edges. */}
+      <svg className="bay-sketch" viewBox="0 0 390 390" fill="none" aria-hidden="true">
+        <path fill="#f4eddc" fillRule="evenodd" d="M-16 -16H406V456L398 458 385 457 368 458 360 455 351 457
+          338 454 322 456 309 454 292 458 267 455 250 457 241 456 229 458 208 456 191 457 174 454
+          157 458 136 455 115 457 90 455 64 458 52 456 26 458 1 455 -16 457Z M0 0H390V390H0Z" />
+        <path transform="translate(191 -9) rotate(-4)" fill="#decc9c" opacity=".88"
+          d="M-73 -15H74L70 -10 74 -7 71 -3 73 2 70 5 74 12H-74L-71 7 -74 3 -71 0 -74 -4 -71 -10Z" />
+        <g transform="translate(3 435) rotate(-3)">
+          <text fill="#384354" textLength="176" lengthAdjust="spacingAndGlyphs">San Francisco</text>
+          <path d="M-2 9Q61 2 151 7Q85 8 59 12" stroke="#b04b30" strokeWidth="1.6" />
+        </g>
+        <g transform="translate(199 396) rotate(1)" stroke="#b04b30" strokeLinejoin="round">
+          <g transform="scale(.92 .9)">
+            <path d="M0 36Q17 30 32 4Q100 64 168 4Q183 30 200 36M0 40H200M0 42H200" strokeWidth="1.75" />
+            <path d="M29 50V2H35V50M165 50V2H171V50M26 50H38M162 50H174M29 8H35M29 15H35M29 24H35M29 35H35
+              M165 8H171M165 15H171M165 24H171M165 35H171" strokeWidth="2" />
+            <path d="M7 33V40M16 25V40M23 17V40M43 13V40M52 19V40M60 23V40M68 27V40M76 30V40M84 32V40M92 33V40
+              M100 34V40M108 33V40M116 32V40M124 30V40M132 27V40M140 23V40M148 19V40M157 13V40M177 17V40M184 25V40M193 33V40" />
+          </g>
+          <path d="M-8 39Q102 37 194 40M-2 33Q15 24 30 4Q87 54 155 3M28 0V46M159 0L157 48" opacity=".65" strokeWidth="1.2" />
+          <path d="M-9 46L2 34 17 43 27 46M139 46L172 39 178 34 186 37 192 45M9 49H82M49 52H111M101 48H181"
+            stroke="#384354" strokeWidth="1.5" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export function GoldenGate() {
   return (
     <div className="bay">
@@ -359,8 +392,7 @@ export function GoldenGate() {
           <Headlands />
           <Bridge />
         </svg>
-        <img className="bay-photo" src={profile.photoUrl} width={560} height={560}
-          alt="Ankit Ojha in front of the Golden Gate Bridge" />
+        <SketchbookPortrait />
       </div>
     </div>
   );

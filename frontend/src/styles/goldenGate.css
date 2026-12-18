@@ -50,17 +50,27 @@
   from { opacity: .22; }
   to { opacity: 1; }
 }
-.bay-photo {
+.bay-print {
   position: absolute;
   left: calc(100% * 992 / 1500);
   top: calc(100% * 176 / 735);
   width: 26%;
+  filter: drop-shadow(0 5px 9px rgb(0 0 0 / 32%));
+}
+.bay-photo {
+  display: block;
+  width: 100%;
   height: auto;
-  /* Draw the frame outside the photo to preserve the bridge alignment. */
-  box-shadow:
-    0 0 0 1px #18161399,
-    0 0 0 clamp(3px, .3vw, 4px) var(--light),
-    0 5px 18px #0005;
+}
+.bay-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bay-sketch text {
+  font: italic 28px "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
 }
 @media (min-width: 768px) and (max-width: 1210px) {
   .g-hero { --scene-scale: .95; }
