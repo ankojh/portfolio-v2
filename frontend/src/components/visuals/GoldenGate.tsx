@@ -1,49 +1,25 @@
 import { profile } from "@/data/profile";
 import "@/styles/goldenGate.css";
 
-// Meet the unchanged photo at (992,176) to (1382,566) in the SVG viewBox.
-function Bridge() {
+// The two cable saddles are at different depths. Each curve passes through the
+// matching cable in the photo, including the narrow band under the feathered edge.
+function Suspension() {
   return (
-    <g stroke="#c0362c" fill="none" strokeLinejoin="round">
-      <defs>
-        <linearGradient id="bay-cable" gradientUnits="userSpaceOnUse" x1="874" x2="1477">
-          <stop stopColor="#e86747" />
-          <stop offset=".2" stopColor="#1b283e" />
-          <stop offset=".84" stopColor="#364560" />
-          <stop offset="1" stopColor="#e86747" />
-        </linearGradient>
-        <linearGradient id="bay-steel">
-          <stop stopColor="#171927" stopOpacity="0" />
-          <stop offset=".48" stopColor="#171927" stopOpacity=".94" />
-        </linearGradient>
-        <radialGradient id="bay-lamp">
-          <stop stopColor="#ffbf68" stopOpacity=".72" />
-          <stop offset="1" stopColor="#ff9b42" stopOpacity="0" />
-        </radialGradient>
-        <pattern id="bay-truss" width="22" height="17" patternUnits="userSpaceOnUse" y="5">
-          <path d="M0 0L11 17 22 0M0 17 11 0 22 17" stroke="#b64b36" strokeWidth="1.05" />
-          <path d="M11 0V17" stroke="#5b2826" strokeWidth="1.8" />
-        </pattern>
-      </defs>
-      {/* Carry the measured cable slopes through the feathered margins.
-          At x=992 the cable heights are 207.5 and 244, at x=1382 they are 298 and 317. */}
-      <g strokeWidth="1.8" stroke="url(#bay-cable)">
-        <path d="M497 222Q637 264 777 139Q884 174 992 244Q1025 266 1058 283
-          M498 207Q662 252 826 117Q909 143 992 207.5Q1025 233 1058 256" />
-        <path d="M1318 331Q1350 319.5 1382 298Q1446 255 1510 174
-          M1318 342Q1350 333 1382 317Q1446 285 1510 216" strokeWidth="1.45" />
-      </g>
-      <g strokeWidth="1.1" stroke="url(#bay-cable)" opacity=".55">
-        {/* Sample the same quadratic curves for the vertical suspenders. */}
-        {Array.from({ length: 19 }, (_, i) => {
-          const t = (i + 1) / 20;
-          const x = 777 - 280 * t;
-          return <path key={i} d={`M${x} ${139 + 250 * t - 167 * t * t}V${301 - (992 - x) * .15}`} />;
+    <g fill="none" stroke="url(#gate-cable)">
+      <path opacity=".78" strokeWidth="1.55" d="M577 227Q677 211 777 132Q884 173 992 244Q1025 266 1058 283
+        M1318 342Q1350 333 1382 317Q1446 285 1510 216" />
+      <path strokeWidth="1.95" d="M578 219Q702 214 826 117Q909 143 992 207.5Q1025 233 1058 256
+        M1318 331Q1350 319.5 1382 298Q1446 255 1510 174" />
+      <g opacity=".62" strokeWidth=".9">
+        {Array.from({ length: 16 }, (_, i) => {
+          const t = (i + 1) / 17;
+          const x = 826 - 248 * t;
+          return <path key={x} d={`M${x} ${117 + 194 * t - 92 * t * t}V${301 + (x - 992) * .15}`} />;
         })}
         {Array.from({ length: 11 }, (_, i) => {
           const t = (i + 1) / 12;
           const x = 826 + 166 * t;
-          return <path key={i} d={`M${x} ${117 + 52 * t + 38.5 * t * t}V${301 + (x - 992) * .15}`} />;
+          return <path key={x} d={`M${x} ${117 + 52 * t + 38.5 * t * t}V${301 + (x - 992) * .15}`} />;
         })}
         {Array.from({ length: 8 }, (_, i) => {
           const t = (i + 1) / 9;
@@ -54,49 +30,106 @@ function Bridge() {
             M${1382 - dx} ${298 + dx * .67 - dx * dx * .00245}V${365 - dx * .19}`} />
         ))}
       </g>
+    </g>
+  );
+}
 
-      {/* International Orange steel, with narrower portals toward the crown. */}
-      <g fill="#26181a" stroke="#ef744d" strokeWidth="1.6">
-        {[139, 166, 199, 239, 285, 339, 398].map((y, i) =>
-          <g key={y} transform={`translate(777 ${y}) skewY(${-24 + i * 4})`}>
-            <rect width="49" height="9" />
-            <path d="M6 6H43" stroke="#c0362c" strokeWidth="1" />
-            <path d="M6 3H43" stroke="#74281c" strokeDasharray="1 2" strokeWidth="3" />
-          </g>)}
-        <path d="M771 137L782 133 786 442H766ZM820 117L831 113 836 442H815Z" />
-        <path d="M775 138 772 441M824 117 822 441" stroke="#c0362c" strokeWidth="3" />
-        <path d="M779 136 780 441M828 116 830 441" opacity=".66" strokeWidth="1" />
-        <path d="M756 447H846V465H756ZM765 441H838V447H765Z" stroke="#76675c" fill="#292626" />
-        <path d="M757 451H845M757 456H845" stroke="#90857b" opacity=".5" />
-        <path d="M772 137V132H780V134M822 116V112H829V114" />
-        <g fill="#ff8060" stroke="none">
-          <circle cx="776" cy="129" r="10" fill="url(#bay-lamp)" />
-          <circle cx="825" cy="109" r="10" fill="url(#bay-lamp)" />
-          <circle cx="776" cy="129" r="2.5" /><circle cx="825" cy="109" r="2.5" />
+function TowerLeg({ near = false }: { near?: boolean }) {
+  return (
+    <g transform={near ? "translate(826 117) scale(1 1.067)" : "translate(777 132) scale(.88 .99)"}>
+      {/* The south-facing edge catches the last light, the fluted side stays in shade. */}
+      <path fill="url(#gate-orange)" d="M-5 0L3 -2 8 275 6 278H-10Z" />
+      <path fill="url(#gate-shadow)" d="M3 -2L8 0 13 273 6 278Z" />
+      <path d="M-4 1L-8 275M-1 0L-3 275M2 0L3 275" stroke="#351b22" opacity=".58" strokeWidth="1.45" />
+      <path d="M-5 1L-10 277M0 0L-1 275" stroke="#ec855d" opacity=".41" />
+      <path d="M-6 1V-4L2 -6 8 -4V0L3 -2Z" fill="#903526" />
+      <path d="M-6 -4L2 -6 8 -4" stroke="#df8256" fill="none" />
+      <circle cx="1" cy="-7" r="1.45" fill="#ff9876" />
+    </g>
+  );
+}
+
+function Bridge() {
+  return (
+    <g strokeLinejoin="round">
+      <defs>
+        <linearGradient id="gate-cable" gradientUnits="userSpaceOnUse" x1="670" x2="1500">
+          <stop stopColor="#522b2a" />
+          <stop offset=".18" stopColor="#963427" />
+          <stop offset=".40" stopColor="#20273a" />
+          <stop offset=".86" stopColor="#394760" />
+          <stop offset="1" stopColor="#473946" />
+        </linearGradient>
+        <linearGradient id="gate-orange" x2="0" y2="1">
+          <stop stopColor="#d35835" />
+          <stop offset=".46" stopColor="#a83321" />
+          <stop offset=".61" stopColor="#8b3227" />
+          <stop offset=".67" stopColor="#472027" />
+          <stop offset="1" stopColor="#722e29" />
+        </linearGradient>
+        <linearGradient id="gate-shadow" x2="0" y2="1">
+          <stop stopColor="#732820" />
+          <stop offset=".57" stopColor="#431e21" />
+          <stop offset="1" stopColor="#251d26" />
+        </linearGradient>
+        <linearGradient id="gate-deck">
+          <stop stopColor="#281e24" />
+          <stop offset=".54" stopColor="#211c25" />
+          <stop offset="1" stopColor="#141d2b" />
+        </linearGradient>
+        <linearGradient id="gate-beam" x2="0" y2="1">
+          <stop stopColor="#b8482d" />
+          <stop offset="1" stopColor="#702822" />
+        </linearGradient>
+        <pattern id="gate-truss" width="18" height="13" patternUnits="userSpaceOnUse">
+          <path d="M0 0L9 13 18 0M0 13L9 0 18 13" stroke="#864639" fill="none" strokeWidth="1.6" />
+        </pattern>
+        <radialGradient id="bay-lamp">
+          <stop stopColor="#ffcb83" stopOpacity=".48" />
+          <stop offset="1" stopColor="#ff9b42" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <Suspension />
+      <TowerLeg />
+      {/* Crossbeams recede toward the far leg. */}
+      {[132, 155, 183, 217, 258, 318, 372].map((y, i) => (
+        <g key={y} transform={`translate(777 ${y}) skewY(${-17 + i * 3.75})`}>
+          <path d="M0 0H49V7H0Z" fill="url(#gate-beam)" />
+          <path d="M0 7H49L44 10H0Z" fill="#381e24" />
+          <path d="M4 1H46" stroke="#d2603b" opacity=".7" />
+          <path d="M5 4H46" stroke="#5a2221" strokeWidth="2.6" strokeDasharray="1 2.5" />
         </g>
-      </g>
+      ))}
 
+      {/* The roadway runs behind the near leg. Its leading edge meets the
+          photographed deck at (992, 301) and (1382, 365). */}
+      <path d="M580 239L1058 311V336L580 258Z" fill="url(#gate-deck)" />
       <g transform="translate(992 301) skewY(8.53)">
-        <path d="M-650 0H125V24L0 27H-650Z" fill="#171518" strokeWidth="2" />
-        <path d="M-650 5H125V22H-650Z" fill="url(#bay-truss)" />
-        <path d="M-650 0H125M-650 22H125" stroke="#dd563c" />
-        <path d="M-650 26H0L125 23" stroke="#15151a" strokeWidth="4" />
-        <path d="M-650 -2H-30L0 0" stroke="#87392e" strokeDasharray="1 3" strokeWidth="4" />
-        {Array.from({ length: 8 }, (_, i) =>
-          <g key={i} transform={`translate(${-20 - 44 * i} 0)`}>
-            <path d="M0 0V-10L4 -12" strokeWidth="1.4" />
-            <circle cx="5" cy="-12" r="8" fill="url(#bay-lamp)" stroke="none" />
-            <path d="M4 -12h2" stroke="#ffca84" strokeWidth="2" strokeLinecap="round" />
-          </g>)}
-        <path d="M-89 -4H-30L0 -1H64V26L0 28H-89Z" fill="url(#bay-steel)" stroke="none" />
+        <path d="M-410 3H53V17H-410Z" fill="url(#gate-truss)" opacity=".27" />
+        <path d="M-410 1H56" stroke="#88392a" strokeWidth="3" />
+        <path d="M-410 -1H56M-406 17L52 21" stroke="#342730" strokeWidth="2" />
+        <path d="M-410 3H50" stroke="#f3b775" strokeWidth=".9" opacity=".58" strokeDasharray="4 8 2 6 1 14" />
+        {Array.from({ length: 10 }, (_, i) => (
+          <g key={i} transform={`translate(${-25 - 34 * i} 0)`}>
+            <path d="M0 0V-8L3 -9" fill="none" stroke="#432630" strokeWidth="1.2" />
+            <circle cx="3" cy="-9" r="5" fill="url(#bay-lamp)" />
+            <path d="M2 -9h2" stroke="#ffda91" strokeWidth="1.3" strokeLinecap="round" />
+          </g>
+        ))}
       </g>
-      <g transform="translate(1382 365) skewY(11) scale(.72)">
-        <path d="M-150 0H180V27H-150Z" fill="#171518" strokeWidth="2" />
-        <path d="M-150 5H180V22H-150Z" fill="url(#bay-truss)" />
-        <path d="M-150 0H180M-150 22H180" stroke="#dd563c" />
-        <path d="M-150 26H180" stroke="#15151a" strokeWidth="4" />
-        <path transform="scale(-1 1)" d="M-98 -2H90V29H-98Z" fill="url(#bay-steel)" stroke="none" />
+      <g transform="translate(1382 365) skewY(11)">
+        <path d="M-64 0H130V20H-64Z" fill="#18212f" />
+        <path d="M-64 2H130M-64 14H130" stroke="#3e3036" strokeWidth="2" />
+        <path d="M-64 3H130V16H-64Z" fill="url(#gate-truss)" opacity=".17" />
+        <path d="M-64 18H130" stroke="#101828" strokeWidth="3" />
       </g>
+      <TowerLeg near />
+      <path d="M763 416V405H790V416M811 417V409H842V418" fill="#40353a" />
+      <path d="M754 414L775 412 848 417 842 427 756 425Z" fill="#262633" />
+      <path d="M754 414L826 419 848 417 774 411Z" fill="#554e51" />
+      <path d="M684 414Q726 405 768 411T913 415L911 429Q808 430 684 424Z"
+        fill="#9db0c3" opacity=".16" filter="url(#bay-mist)" />
     </g>
   );
 }
@@ -159,7 +192,7 @@ function Sky() {
 
 function SanFrancisco() {
   return (
-    <g strokeLinejoin="round" strokeWidth=".8" fill="#141d2c">
+    <g transform="translate(841 419) scale(.94 .67) translate(-841 -454)" strokeLinejoin="round" strokeWidth=".6" fill="#141d2c" opacity=".81">
       <defs>
         <linearGradient id="bay-glass">
           <stop stopColor="#3b5068" />
@@ -234,22 +267,25 @@ function Headlands() {
           <stop offset="1" stopColor="#151d29" />
         </linearGradient>
       </defs>
-      <g stroke="#627487" fill="url(#bay-headlands)">
-        <path d="M953 454L957 442 961 437 962 417 971 400 974 381 980 369 982 354 990 344 998 319 1062 298V454Z
-          M1314 462V336L1390 331 1405 326 1416 327 1448 309 1467 305 1507 330V462Z" />
+      <g stroke="#627487" fill="url(#bay-headlands)" strokeWidth=".6">
+        <path d="M915 420L922 418 927 413 937 411 941 397 951 393 953 376 963 371 970 350 977 337 989 323 1012 312 1062 298
+            V455L988 453 979 449 961 447 954 441 939 439 945 435 939 427 930 426 926 423 915 422Z
+          M1314 462V336L1382 331 1390 331 1399 328 1405 326 1416 327 1430 319 1443 320 1458 317 1466 320 1474 322 1497 313 1507 314
+            V455L1497 459 1482 458 1472 461 1447 459 1437 464 1425 460 1401 463Z" />
         <path fill="#111b2a" opacity=".44" stroke="none"
-          d="M961 439L971 408 989 389 1015 342 1039 336 1003 367 996 391 985 394Z
-            M978 454L986 435 1016 405 1008 422 997 428 994 450Z
+          d="M941 421L946 405 959 394 965 378 977 364 967 390 965 405Z
+            M961 439L971 408 989 389 1015 342 1039 336 1003 367 996 391 985 394Z
+            M979 449L986 435 1016 405 1008 422 997 428 994 450Z
             M1355 462L1388 405 1408 385 1379 430 1374 462Z
-            M1399 461L1433 403 1441 361 1467 305 1454 369 1438 398 1432 424Z" />
+            M1399 461L1433 403 1441 361 1467 321 1454 369 1438 398 1432 424Z" />
         <path fill="#c4b6a6" opacity=".2" stroke="none"
           d="M979 386L985 358 1006 338 994 360 1012 350 992 370Z
-            M964 451L987 417 981 434Z M1373 450L1393 406 1405 398 1382 432Z
-            M1407 362L1418 327 1447 310 1421 338Z M1424 460L1463 384 1444 430Z" />
-        <path d="M959 451L968 434 970 420 988 390 992 369 1013 349M970 454L974 443 990 426 994 416 1024 392
-          M1382 412L1402 383 1413 341 1448 309M1394 461L1404 431 1422 413 1440 357 1467 305M1420 462L1444 425 1468 372 1502 346"
+            M966 447L987 417 981 434Z M1373 450L1393 406 1405 398 1382 432Z
+            M1407 362L1418 327 1447 319 1421 338Z M1424 457L1463 384 1444 430Z" />
+        <path d="M954 440L968 434 970 420 988 390 992 369 1013 349M973 447L974 443 990 426 994 416 1024 392
+          M1382 412L1402 383 1413 341 1448 319M1394 461L1404 431 1422 413 1440 357 1467 321M1420 462L1444 425 1468 372 1502 346"
           fill="none" opacity=".64" />
-        <path d="M977 416L995 392 1002 374 1019 368M980 393L992 365M983 451L994 437 995 431 1014 416M1382 432L1407 402 1416 371M1389 451L1394 429 1407 416M1416 452L1440 413 1458 354M1436 456L1471 405"
+        <path d="M977 416L995 392 1002 374 1019 368M980 393L992 365M983 448L994 437 995 431 1014 416M1382 432L1407 402 1416 371M1389 451L1394 429 1407 416M1416 452L1440 413 1458 354M1436 456L1471 405"
           fill="none" opacity=".46" />
       </g>
     </g>
@@ -262,33 +298,52 @@ function BayWater() {
       <defs>
         <linearGradient id="bay-channel" gradientUnits="userSpaceOnUse" x1="650" x2="1500">
           <stop stopColor="#101621" />
-          <stop offset=".31" stopColor="#162335" />
-          <stop offset=".4" stopColor="#507388" />
+          <stop offset=".25" stopColor="#162539" />
+          <stop offset=".42" stopColor="#507388" />
           <stop offset=".86" stopColor="#4c7588" />
-          <stop offset="1" stopColor="#121927" />
+          <stop offset="1" stopColor="#233449" />
+        </linearGradient>
+        <linearGradient id="bay-reflection" x2="0" y2="1">
+          <stop stopColor="#ffc381" stopOpacity=".23" />
+          <stop offset=".6" stopColor="#e79756" stopOpacity=".04" />
+          <stop offset="1" stopColor="#de8641" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="bay-haze" x2="0" y2="1">
+          <stop stopColor="#8298ae" stopOpacity="0" />
+          <stop offset=".46" stopColor="#8596aa" stopOpacity=".32" />
+          <stop offset=".68" stopColor="#788b9d" stopOpacity=".1" />
+          <stop offset="1" stopColor="#718a9b" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path d="M634 454H1200V462H1500V566H634Z" fill="url(#bay-channel)" />
-      <path d="M634 454H1031M1346 462H1510" stroke="#8ba5be" strokeWidth="1.3" />
-      <g stroke="#81a4bd" strokeWidth="1.3">
-        {Array.from({ length: 11 }, (_, i) => {
-          const y = 465 + i * 8;
-          const inset = i * 4 + (i * 17) % 23;
+      <path d="M634 418H1100V450H1500V566H634Z" fill="url(#bay-channel)" />
+      <path d="M630 378H1010V458H630Z" fill="url(#bay-haze)" />
+      <path d="M646 419H1008M1355 462H1510" stroke="#91acc1" opacity=".45" />
+      <path d="M670 411Q755 395 848 405T990 405L997 422H670Z" fill="#c7ced2" opacity=".19" filter="url(#bay-mist)" />
+      <g stroke="#afcadd">
+        {Array.from({ length: 23 }, (_, i) => {
+          const y = 421 + i * 2.7 + i * i * .1;
           return (
-            <path key={i} opacity={.7 - i * .063}
-              d={`M${1040 - inset} ${y}q-26 -4 -52 0${"t-52 0".repeat(7)}M${1338 + inset} ${y}q26 -4 52 0t52 0t52 0t52 0`}
+            <path key={i} opacity={.23 - i * .009}
+              d={`M1040 ${y}q-26 -1.5 -52 0${"t-52 0".repeat(7)}M1340 ${y + 44}q26 -1.5 52 0t52 0t52 0t52 0`}
               strokeDashoffset={i * 17}
-              strokeDasharray={`${20 + i * 19 % 39} 18 10 9 28 20`} />
+              strokeDasharray={`${9 + i * 19 % 26} 14 7 11 19 17`} />
           );
         })}
       </g>
-      {[728, 779, 825, 859, 898, 940].map((x, i) => (
-        <g className="bay-lights" key={x} stroke={i === 1 || i === 2 ? "#e66647" : "#ffd18b"} strokeWidth="1.35">
-          {Array.from({ length: 20 }, (_, j) =>
-            <path key={j} d={`M${x - 6 + Math.sin(j * 4 + i) * 8} ${(i === 1 || i === 2 ? 470 : 459) + j * 3.3}h${1 + (i * 5 + j * 9) % 15}`}
-              opacity={.7 - j * .034} />)}
-        </g>
-      ))}
+      <g className="bay-lights">
+        {[720, 752, 777, 826, 858, 895, 928].map((x, i) => {
+          const pier = i === 2 || i === 3;
+          const y = pier ? 430 : 420;
+          return (
+            <g key={x} transform={`translate(${x} ${y})`}>
+              <path d="M-7 0H7L16 65H-15Z" fill="url(#bay-reflection)" filter="url(#bay-mist)" />
+              {Array.from({ length: 18 }, (_, j) =>
+                <path key={j} d={`M${-4 + Math.sin(j * 4 + i) * (4 + j * .65)} ${j * 2 + j * j * .11}h${2 + (i * 5 + j * 9) % 12}`}
+                  stroke={pier ? "#cc633a" : "#ffd492"} opacity={.58 - j * .032} />)}
+            </g>
+          );
+        })}
+      </g>
     </g>
   );
 }
@@ -300,8 +355,8 @@ export function GoldenGate() {
         <svg className="bay-paint" viewBox="0 0 1500 735" aria-hidden="true">
           <Sky />
           <SanFrancisco />
-          <Headlands />
           <BayWater />
+          <Headlands />
           <Bridge />
         </svg>
         <img className="bay-photo" src={profile.photoUrl} width={560} height={560}
