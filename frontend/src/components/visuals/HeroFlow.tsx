@@ -1,7 +1,7 @@
-import { Braces, Check, FlaskConical, GitMerge, ListChecks, PanelsTopLeft } from "lucide-react";
+import { Braces, Check, FlaskConical, FileCheck2, ListChecks, PanelsTopLeft, Rocket } from "lucide-react";
 
 const requests = [
-  "Bulk export", "SSO", "Faster reports", "Undo a change", "Slack alerts", "Audit log",
+  "Export", "SSO", "Reports", "Undo", "Alerts", "Audit log",
   "AI summary", "Custom fields", "Mobile app", "Approvals", "Reminders", "API access",
 ];
 
@@ -28,10 +28,9 @@ function AgentBuild() {
   return (
     <div className="flow-agents">
       <div className="agent-pipeline">
-        <div className="agent-node"><ListChecks size={17} /><span>My plan</span></div>
         <AgentPaths />
         <div className="agent-tasks">
-          <span>AI agents</span>
+          <span><span className="agent-action">Build with </span>AI agents</span>
           {agentTasks.map(({ name, icon: Icon }) => (
             <div key={name} className="agent-task">
               <Icon size={15} />
@@ -41,7 +40,9 @@ function AgentBuild() {
           ))}
         </div>
         <AgentPaths merge />
-        <div className="agent-node agent-review"><GitMerge size={17} /><span>My review</span></div>
+        <div className="agent-node agent-review"><FileCheck2 size={17} /><span>Review</span></div>
+        <div className="release-line" />
+        <div className="agent-node agent-ship"><Rocket size={17} /><span>Ship</span></div>
       </div>
     </div>
   );
@@ -61,8 +62,9 @@ export function HeroFlow() {
           ))}
         </div>
         <div className="flow-gate">
-          <svg viewBox="0 0 60 100" preserveAspectRatio="none"><path d="M0 4 L30 44 L60 44 M0 96 L30 56 L60 56" /></svg>
+          <svg className="flow-funnel" viewBox="0 0 60 100" preserveAspectRatio="none"><path d="M0 4 L30 44 L60 44 M0 96 L30 56 L60 56" /></svg>
           <span className="flow-chosen" />
+          <div className="agent-node flow-plan"><ListChecks size={17} /><span>Plan</span></div>
         </div>
         <AgentBuild />
         <div className="flow-users">
@@ -83,8 +85,8 @@ export function HeroFlow() {
       <figcaption>
         <ol className="flow-steps">
           <li><b>Discover</b><span>I watch users work and ask where they get stuck.</span></li>
-          <li><b>Decide</b><span>I weigh impact against effort and choose what to build first.</span></li>
-          <li><b>Build and ship</b><span>I split the work across AI coding agents, then review and test their changes before I ship.</span></li>
+          <li><b>Decide and plan</b><span>I weigh impact against effort and scope the first release.</span></li>
+          <li><b>Build, review and ship</b><span>I split the build across AI coding agents, review their code, test the product, and ship it.</span></li>
           <li><b>Learn and improve</b><span>I use feedback and usage data to find and fix what’s getting in the way.</span></li>
         </ol>
       </figcaption>

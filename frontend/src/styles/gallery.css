@@ -50,11 +50,11 @@
 .g-hero-copy p { font-size: 18px; line-height: 1.6; color: #bfb6ab; max-width: 40ch; }
 .g-hero-copy b { color: var(--light); font-weight: 400; }
 
-/* Hero flow: requests pile up at the decision; agents build; people use it. One 4.8s beat. */
-.flow { --beat: 4.8s; --flow-cols: minmax(0, 1.05fr) minmax(0, .7fr) minmax(0, 1.25fr) minmax(0, .9fr); display: grid; gap: 18px; min-width: 0; }
+/* Each decision produces a plan. Parallel development leads to review, release and feedback. */
+.flow { --beat: 4.8s; --node-size: 36px; --flow-gap: 18px; --flow-cols: minmax(0, 1.05fr) minmax(0, .7fr) minmax(0, 1.25fr) minmax(0, .9fr); display: grid; gap: 18px; min-width: 0; }
 .flow-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; padding: 20px 0 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .flow-head h2 { font-size: 32px; line-height: 1.1; color: var(--light); }
-.flow-stage { display: grid; grid-template-columns: var(--flow-cols); gap: 0 18px; height: 300px; padding: 22px 22px 22px 0; }
+.flow-stage { display: grid; grid-template-columns: var(--flow-cols); gap: 0 var(--flow-gap); height: 300px; padding: 22px 22px 22px 0; }
 /* Four numbered steps, each under its part of the picture. */
 .flow-steps { counter-reset: flow-step; display: grid; grid-template-columns: var(--flow-cols); gap: 0 18px; padding-right: 22px; }
 .flow-steps li { counter-increment: flow-step; display: grid; gap: 4px; align-content: start; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -78,23 +78,22 @@
 }
 
 .flow-gate { position: relative; container-type: inline-size; }
-.flow-gate svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.flow-gate path { fill: none; stroke: #8C857A; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.flow-funnel { position: absolute; inset: 0; width: calc(100% - var(--node-size) / 2); height: 100%; overflow: visible; }
+.flow-funnel path { fill: none; stroke: #8C857A; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .flow-chosen { position: absolute; top: 50%; left: 0; width: 26px; height: 10px; margin-top: -5px; border-radius: 999px; background: var(--amber); box-shadow: 0 0 18px rgba(231,185,142,.45);
   animation: flow-pass var(--beat) ease-in-out infinite; }
 @keyframes flow-pass {
   0%, 20% { translate: -10px 0; opacity: 0; }
   30% { opacity: 1; }
-  55% { translate: 57cqw 0; opacity: 1; }
-  70%, 100% { translate: 107cqw 0; opacity: 0; }
+  55% { translate: calc(60cqw - 10px) 0; opacity: 1; }
+  68%, 100% { translate: calc(100cqw - var(--node-size)) 0; opacity: 0; }
 }
 
-.flow-agents { container-type: inline-size; display: grid; align-items: center; }
+.flow-agents { margin-left: calc(-1 * var(--flow-gap)); container-type: inline-size; display: grid; align-items: center; }
 .agent-pipeline {
   --spacing: 48px;
   display: grid;
-  grid-template-columns: auto 1fr auto 1fr auto;
-  padding-inline: 10px;
+  grid-template-columns: 1fr auto 1fr auto clamp(18px, 10cqw, 44px) auto;
   align-items: center;
   color: var(--amber);
 }
@@ -106,8 +105,9 @@
   justify-content: center;
   position: relative;
 }
-.agent-node { width: 36px; aspect-ratio: 1; border-radius: 50%; }
+.agent-node { width: var(--node-size); aspect-ratio: 1; border-radius: 50%; }
 .agent-node span, .agent-tasks > span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; }
+.flow-plan { position: absolute; right: 0; top: 50%; translate: 0 -50%; color: var(--amber); animation: plan-ready var(--beat) ease-in-out infinite; }
 .agent-node span { top: calc(100% + 7px); color: #cfc7ba; }
 .agent-tasks { display: grid; position: relative; grid-auto-rows: var(--spacing); align-items: center; }
 .agent-tasks > span { bottom: 100%; letter-spacing: .06em; text-transform: uppercase; }
@@ -123,6 +123,13 @@
 .agent-trace { stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 22 100; opacity: 0; animation: agent-fork var(--beat) linear infinite; }
 .agent-merge .agent-trace { animation-name: agent-join; }
 .agent-review { animation: agent-reviewed var(--beat) ease-in-out infinite; }
+.release-line { height: 1px; background: #685442; }
+.release-line::after { content: ""; display: block; height: 100%; background: var(--amber); transform-origin: left; animation: release-pass var(--beat) ease-in-out infinite; }
+.agent-ship { color: #9cc59a; border-color: #50634d; animation: shipped var(--beat) ease-in-out infinite; }
+@keyframes plan-ready {
+  55%, 88% { border-color: #594838; }
+  64%, 75% { border-color: var(--amber); }
+}
 @keyframes agent-fork {
   65% { stroke-dashoffset: 22; opacity: 0; }
   68%, 77% { opacity: 1; }
@@ -141,20 +148,28 @@
   15%, 52% { border-color: #594838; }
   21%, 39% { border-color: #9cc59a; }
 }
-@container (width < 250px) {
-  .agent-node { width: 29px; }
+@keyframes release-pass {
+  0%, 28% { transform: scaleX(0); opacity: 1; }
+  39% { transform: scaleX(1); opacity: 1; }
+  55%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes shipped {
+  35%, 65% { background: var(--raised); }
+  42%, 52% { background: #314232; }
+}
+@container (width < 280px) {
   .agent-node span, .agent-tasks > span { font-size: 10px; }
   .agent-task { width: 78px; padding: 0 6px; font-size: 11px; }
 }
-@container (width < 184px) {
-  .agent-pipeline { --spacing: 36px; grid-template-columns: 1fr auto 1fr; padding-inline: 0; }
-  .agent-node { display: none; }
+@container (width < 218px) {
+  .agent-action { display: none; }
+  .agent-pipeline { --spacing: 36px; }
   .agent-trace { stroke-width: 2.5; }
   .agent-task { width: 62px; height: 26px; }
   .agent-task svg:first-child { display: none; }
 }
-@container (width < 104px) {
-  .agent-task { width: 40px; font-size: 10px; justify-content: center; }
+@container (width < 164px) {
+  .agent-task { width: 38px; font-size: 10px; justify-content: center; }
   .agent-task svg:last-child { display: none; }
   .agent-tasks > span { font-size: 9px; }
 }
@@ -214,9 +229,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flow * { animation: none !important; }
+  .flow *, .flow *::after { animation: none !important; }
   .flow-req { translate: 0 0; opacity: .8; }
-  .flow-chosen { translate: 57cqw 0; }
+  .flow-chosen { translate: calc((100cqw - var(--node-size) - 100%) * .65) 0; }
   .flow-people i:nth-child(-n+3) { background: #EDE7DD; }
   .flow-loop i { left: 50%; top: 100%; }
 }
@@ -387,14 +402,16 @@
   .g-hero .kicker { font-size: clamp(10px, 2.8vw, 12px); }
   .g-hero .flow { margin-top: 40px; }
   .g-hero-copy { margin-top: 8px; }
-  .flow { --flow-cols: minmax(90px, 1fr) 30px minmax(0, 1.1fr) minmax(0, .8fr); }
+  .flow { --node-size: 24px; --flow-gap: 4px; --flow-cols: minmax(58px, 1fr) clamp(36px, 10vw, 72px) minmax(120px, 1.8fr) minmax(44px, .75fr); }
   .flow-head { padding-top: 18px; }
   .flow-head h2 { font-size: 28px; }
-  .flow-stage { gap: 0 8px; }
-  .flow-stage { height: 230px; padding: 16px 14px 16px 0; }
-  .flow-chosen { width: 16px; height: 8px; margin-top: -4px; }
-  .flow-req { padding: 4px 8px; font-size: 10px; right: calc(2px + var(--pile) * 50%); }
-  .flow-loop { left: max(38%, 115px); right: 10%; bottom: 12px; height: 36px; border-radius: 0 0 20px 20px; }
+  .flow-stage { height: 230px; padding: 16px 6px 16px 0; }
+  .agent-node svg { width: 13px; }
+  .agent-node span { font-size: 9px; }
+  .agent-review span { left: 60%; }
+  .flow-chosen { width: 8px; height: 8px; margin-top: -4px; }
+  .flow-req { padding: 4px 6px; font-size: 10px; right: calc(2px + var(--pile) * 50%); }
+  .flow-loop { left: 30%; right: 10%; bottom: 12px; height: 36px; border-radius: 0 0 20px 20px; }
   .flow-loop span { font-size: 9px; padding: 0 6px; bottom: -7px; }
   /* On a phone the steps can't sit under their columns, so they become a two-by-two list. */
   .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; padding: 0; }
