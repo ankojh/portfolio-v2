@@ -226,7 +226,8 @@ export const caseStudies: CaseStudy[] = [
     evidence: item.evidence, visual: item.visual, caption: "Illustrative product reconstruction",
     sourceUrl: item.sourceUrl, tryHref: item.slug === "ask-ankit" ? "/#ask" : undefined,
     ...independentNotes[item.slug],
-    room: "desk" as const, status: item.status.label, stack: item.stack, recognition: item.recognition,
+    room: "desk" as const, status: item.status.label, stack: item.stack,
+    recognition: item.recognition && `${item.recognition.place} · ${item.recognition.event}`,
     bet: item.principle, betLabel: "The principle", summaryLabel: "The idea",
   })),
 ];

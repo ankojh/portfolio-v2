@@ -175,9 +175,39 @@
 .wall-label h3 a:hover { color: var(--amber); }
 .wall-label .meta { font-size: 12px; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; padding-top: 9px; text-align: right; }
 .wall-label p { grid-column: 1 / -1; font-size: 15px; color: var(--muted); line-height: 1.55; max-width: 54ch; }
-/* An outside award: one amber line under the title, never a badge. */
-.wall-label p.honor, .plaque dd.honor { color: var(--amber); }
-.exhibit .wall-label p.honor { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; line-height: 1.5; }
+.plaque dd.honor { color: var(--amber); }
+.night-lit:has(> .project-award) { display: grid; grid-template-rows: auto minmax(0, 1fr); container-type: inline-size; }
+.project-award {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--light);
+  border-bottom: 1px solid #ffffff12;
+}
+.project-award strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #c9c7c2, #fffdf6 54%, #d5d2cc);
+  color: #211f1c;
+  font-size: 13px;
+  font-weight: 650;
+}
+.project-award span { text-wrap: balance; }
+.project-award + .motion-scene { position: relative; background: transparent; }
+.project-award + .motion-scene .dor-layout { grid-template-rows: 1fr; }
+.project-award + .motion-scene .dor-layout .scene-heading { display: none; }
+@container (width < 270px) {
+  .project-award { padding: 10px; gap: 8px; }
+  .project-award strong { padding: 6px 8px; gap: 4px; font-size: 12px; }
+  .project-award + .motion-scene .dor-layout { grid-template-columns: .75fr 1fr; gap: 8px; padding: 6px 10px; }
+}
 .wall-label .walk { grid-column: 1 / -1; justify-self: start; margin-top: 2px; font-size: 13px; }
 
 .featured-work { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; }

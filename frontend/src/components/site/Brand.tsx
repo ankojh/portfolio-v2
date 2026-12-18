@@ -1,7 +1,8 @@
+import { Medal } from "lucide-react";
 import { useId, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import type { EvidenceKind } from "@/content/site";
+import type { EvidenceKind, Project } from "@/content/site";
 
 /*
  * Logo motion lives in index.css (.ao-spark): a slow light, paused for reduced motion.
@@ -77,6 +78,16 @@ const dotClass: Record<EvidenceKind, string> = {
   prototype: "border border-ink bg-[linear-gradient(90deg,#EDE7DD_50%,#0F0E0D_50%)]",
   hypothesis: "border-[1.5px] border-ink",
 };
+
+export function ProjectAward({ recognition }: { recognition: Project["recognition"] }) {
+  if (!recognition) return null;
+  return (
+    <div className="project-award">
+      <strong><Medal size={17} aria-hidden="true" />{recognition.place}</strong>
+      <span>{recognition.event}</span>
+    </div>
+  );
+}
 
 export function EvidenceBadge({
   kind,

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { EvidenceBadge, Eyebrow } from "@/components/site/Brand";
+import { EvidenceBadge, Eyebrow, ProjectAward } from "@/components/site/Brand";
 import { Link } from "@/components/site/Link";
 import { VisualPanel } from "@/components/visuals/ProductVisuals";
 import { type Project, type ProjectFilter, evidenceKey, projectFilters, projects } from "@/content/site";
@@ -18,7 +18,6 @@ const projectEvidenceKey = evidenceKey.map((tag) =>
 
 function ProjectFacts({ project }: { project: Project }) {
   const rows: Array<[string, string]> = [
-    ...(project.recognition ? [["Recognition", project.recognition] as [string, string]] : []),
     ["Product question", project.productQuestion],
     ["Principle", project.principle],
     [project.slug === "heads-down" ? "Evidence" : "What exists", project.evidence],
@@ -99,6 +98,7 @@ export function ProjectsPage() {
       {featured && featuredHasCase && (
         <article id={featured.slug} className="mt-10 flex flex-wrap overflow-hidden rounded-md border border-rule bg-paper">
           <div className="night-lit min-h-[320px] min-w-0 flex-[1_1_520px] rounded-none sm:min-h-[440px]">
+            <ProjectAward recognition={featured.recognition} />
             <VisualPanel visual={featured.visual} />
           </div>
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4 px-6 py-8 sm:px-11 sm:py-10">
@@ -118,6 +118,7 @@ export function ProjectsPage() {
         {gridProjects.map((project) => (
           <article key={project.slug} id={project.slug} className="flex flex-col rounded-md border border-rule bg-paper p-3.5 pb-7">
             <div className="night-lit h-[260px]">
+              <ProjectAward recognition={project.recognition} />
               <VisualPanel visual={project.visual} />
             </div>
             <div className="flex flex-col gap-3.5 px-3 pt-[22px]">

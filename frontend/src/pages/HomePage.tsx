@@ -1,4 +1,5 @@
 import { AskAnkit } from "@/components/AskAnkit";
+import { ProjectAward } from "@/components/site/Brand";
 import { Link } from "@/components/site/Link";
 import { ResumeLink } from "@/components/site/SiteChrome";
 import { GoldenGate } from "@/components/visuals/GoldenGate";
@@ -69,11 +70,13 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
         <div className="desk-projects swipe-row">
           {projects.map((project) => (
             <article key={project.slug} className="exhibit">
-              <div className="night-lit"><VisualPanel visual={project.homeVisual} /></div>
+              <div className="night-lit">
+                <ProjectAward recognition={project.recognition} />
+                <VisualPanel visual={project.homeVisual} />
+              </div>
               <div className="wall-label">
                 <h3><Link to={project.href!}>{project.name}</Link></h3>
                 <span className="meta">{project.filters[project.filters.length - 1]}</span>
-                {project.recognition && <p className="honor">{project.recognition}</p>}
                 <p>{project.pitch}</p>
               </div>
             </article>
