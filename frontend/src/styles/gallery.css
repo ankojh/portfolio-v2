@@ -63,7 +63,7 @@
 .flow-steps b { font-size: 15px; font-weight: 500; color: var(--light); }
 .flow-steps span { font-size: 13px; line-height: 1.45; color: var(--muted); }
 .flow-requests { position: relative; container-type: size; overflow: hidden; }
-/* Requests heading for the far pile slide under the ones already waiting, so labels never overlap. */
+/* Discovery inputs slide under the labels already waiting at the funnel. */
 .flow-req { position: absolute; z-index: var(--pile); right: calc(4px + var(--pile) * 50%); top: calc(var(--row) * 16% + 2%); padding: 6px 11px; border: 1px solid #3A352F; border-radius: 999px; background: #221F1B; font-size: 12px; line-height: 1.2; color: #CFC7BA; white-space: nowrap;
   animation: flow-arrive calc(var(--beat) * 2) cubic-bezier(.2,.7,.3,1) calc(var(--i) * var(--beat) / -6) infinite; }
 @container (width < 224px) {
@@ -410,7 +410,7 @@
   .agent-node span { font-size: 9px; }
   .agent-review span { left: 60%; }
   .flow-chosen { width: 8px; height: 8px; margin-top: -4px; }
-  .flow-req { padding: 4px 6px; font-size: 10px; right: calc(2px + var(--pile) * 50%); }
+  .flow-req { padding: 4px clamp(2px, 50cqw - 28px, 6px); font-size: 10px; right: calc(2px + var(--pile) * 50%); }
   .flow-loop { left: 30%; right: 10%; bottom: 12px; height: 36px; border-radius: 0 0 20px 20px; }
   .flow-loop span { font-size: 9px; padding: 0 6px; bottom: -7px; }
   /* On a phone the steps can't sit under their columns, so they become a two-by-two list. */

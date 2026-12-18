@@ -107,8 +107,8 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
 
       <section id="ask" className="g-contact" aria-labelledby="contact-heading">
         <div className="g-contact-copy">
-          <h2 id="contact-heading" className="serif">Let’s talk about<br /><em>the hard part.</em></h2>
-          <p>I’m looking for product management roles in workflow software and applied AI. If your team is untangling a difficult problem, I’d love to compare notes.</p>
+          <h2 id="contact-heading" className="serif">Hiring a PM?<br /><em>Let’s talk.</em></h2>
+          <p>I’m looking for a product management role in applied AI. I’m especially interested in voice tools that help people write faster without losing their own style.</p>
           <div className="g-contact-links">
             <a className="btn-ink" href={`mailto:${profile.socials.email}`}>Email me ↗</a>
             <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>

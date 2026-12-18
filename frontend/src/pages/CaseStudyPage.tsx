@@ -97,7 +97,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           )}
         </div>
         <div className="case-talk">
-          <h2>Let’s talk about<br /><em>the hard part.</em></h2>
+          <h2>Hiring a PM?<br /><em>Let’s talk.</em></h2>
           <div><Link to="/#ask">Ask my notes</Link><a className="btn-ink" href={`mailto:${profile.socials.email}`}>Email me ↗</a></div>
         </div>
       </section>

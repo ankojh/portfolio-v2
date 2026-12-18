@@ -1,8 +1,8 @@
 import { Braces, Check, FlaskConical, FileCheck2, ListChecks, PanelsTopLeft, Rocket } from "lucide-react";
 
-const requests = [
-  "Export", "SSO", "Reports", "Undo", "Alerts", "Audit log",
-  "AI summary", "Custom fields", "Mobile app", "Approvals", "Reminders", "API access",
+const discoveryInputs = [
+  "Interviews", "Usage", "Tickets", "Reviews", "Surveys", "Drop-offs",
+  "Workarounds", "Sales calls", "Retention", "Requests", "Churn", "Adoption",
 ];
 
 const agentTasks = [
@@ -57,7 +57,7 @@ export function HeroFlow() {
       </div>
       <div className="flow-stage night-lit" aria-hidden="true">
         <div className="flow-requests">
-          {requests.map((label, i) => (
+          {discoveryInputs.map((label, i) => (
             <span key={label} className="flow-req" style={{ ["--i" as string]: i, ["--row" as string]: i % 6, ["--pile" as string]: Math.floor(i / 6) }}>{label}</span>
           ))}
         </div>
@@ -84,7 +84,7 @@ export function HeroFlow() {
       {/* The steps line up under the four parts of the picture above. */}
       <figcaption>
         <ol className="flow-steps">
-          <li><b>Discover</b><span>I watch users work and ask where they get stuck.</span></li>
+          <li><b>Discover</b><span>I interview customers to understand the problem behind a request. Then I use product data to see how widespread it is.</span></li>
           <li><b>Decide and plan</b><span>I weigh impact against effort and scope the first release.</span></li>
           <li><b>Build, review and ship</b><span>I split the build across AI coding agents, review their code, test the product, and ship it.</span></li>
           <li><b>Learn and improve</b><span>I use feedback and usage data to find and fix what’s getting in the way.</span></li>
