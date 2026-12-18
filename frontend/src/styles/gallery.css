@@ -51,7 +51,7 @@
 .g-hero-copy b { color: var(--light); font-weight: 400; }
 
 /* Hero flow: requests pile up at the decision; agents build; people use it. One 4.8s beat. */
-.flow { --beat: 4.8s; --flow-cols: minmax(0, 1.05fr) minmax(0, .85fr) repeat(2, minmax(0, 1fr)); display: grid; gap: 18px; min-width: 0; }
+.flow { --beat: 4.8s; --flow-cols: minmax(0, 1.05fr) minmax(0, .7fr) minmax(0, 1.25fr) minmax(0, .9fr); display: grid; gap: 18px; min-width: 0; }
 .flow-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; padding: 20px 0 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .flow-head h2 { font-size: 32px; line-height: 1.1; color: var(--light); }
 .flow-stage { display: grid; grid-template-columns: var(--flow-cols); gap: 0 18px; height: 300px; padding: 22px 22px 22px 0; }
@@ -89,19 +89,75 @@
   70%, 100% { translate: 107cqw 0; opacity: 0; }
 }
 
-.flow-agents { display: grid; align-content: center; gap: 14px; }
-.flow-agent { display: grid; grid-template-columns: 14px minmax(0, 1fr) 12px; gap: 10px; align-items: center; }
-.flow-bot { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--amber); animation: flow-breathe var(--beat) ease-in-out calc(var(--row) * var(--beat) / -10) infinite; }
-.flow-agent > span { display: flex; gap: 4px; height: 8px; }
-.flow-agent b { display: block; height: 100%; border-radius: 2px; background: #CFC7BA; transform-origin: left; animation: flow-build var(--beat) ease-out infinite; }
-.flow-agent b:nth-child(1) { flex: 2; animation-delay: calc(var(--beat) * .55 + var(--row) * 40ms); }
-.flow-agent b:nth-child(2) { flex: 3; animation-delay: calc(var(--beat) * .6 + var(--row) * 40ms); }
-.flow-agent b:nth-child(3) { flex: 1.5; animation-delay: calc(var(--beat) * .65 + var(--row) * 40ms); }
-.flow-agent b:nth-child(4) { flex: 2.5; animation-delay: calc(var(--beat) * .7 + var(--row) * 40ms); }
-.flow-agent em { font-style: normal; font-size: 11px; color: #9CC59A; animation: flow-done var(--beat) ease-out calc(var(--beat) * .78) infinite; }
-@keyframes flow-build { 0% { transform: scaleX(0); opacity: .3; } 12% { transform: scaleX(1); opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: .15; } }
-@keyframes flow-done { 0% { opacity: 0; } 10%, 70% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes flow-breathe { 50% { opacity: .35; } }
+.flow-agents { container-type: inline-size; display: grid; align-items: center; }
+.agent-pipeline {
+  --spacing: 48px;
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr auto;
+  padding-inline: 10px;
+  align-items: center;
+  color: var(--amber);
+}
+.agent-node, .agent-task {
+  background: var(--raised);
+  border: 1px solid #594838;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.agent-node { width: 36px; aspect-ratio: 1; border-radius: 50%; }
+.agent-node span, .agent-tasks > span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; }
+.agent-node span { top: calc(100% + 7px); color: #cfc7ba; }
+.agent-tasks { display: grid; position: relative; grid-auto-rows: var(--spacing); align-items: center; }
+.agent-tasks > span { bottom: 100%; letter-spacing: .06em; text-transform: uppercase; }
+.agent-task { justify-content: space-between; width: 112px; height: 34px; padding: 0 10px; border-radius: 6px; color: var(--light); font-size: 12px; }
+.agent-task svg:first-child { color: var(--amber); }
+.agent-task svg:last-child { color: #9cc59a; animation: agent-check var(--beat) ease-in-out infinite; }
+.agent-task:nth-child(3) svg:last-child { animation-delay: .12s; }
+.agent-task:nth-child(4) svg:last-child { animation-delay: .23s; }
+.agent-paths { width: 100%; height: calc(2 * var(--spacing)); fill: none; stroke: #685442; overflow: visible; }
+.agent-paths path:first-child { vector-effect: non-scaling-stroke; }
+.agent-merge { transform: scaleX(-1); }
+/* The gate hands off at 65% of a beat. The review lands early in the next beat. */
+.agent-trace { stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 22 100; opacity: 0; animation: agent-fork var(--beat) linear infinite; }
+.agent-merge .agent-trace { animation-name: agent-join; }
+.agent-review { animation: agent-reviewed var(--beat) ease-in-out infinite; }
+@keyframes agent-fork {
+  65% { stroke-dashoffset: 22; opacity: 0; }
+  68%, 77% { opacity: 1; }
+  80% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes agent-check {
+  0%, 52%, 100% { opacity: 1; }
+  64%, 80% { opacity: .12; }
+}
+@keyframes agent-join {
+  3% { stroke-dashoffset: -100; opacity: 0; }
+  6%, 16% { opacity: 1; }
+  19% { stroke-dashoffset: 22; opacity: 0; }
+}
+@keyframes agent-reviewed {
+  15%, 52% { border-color: #594838; }
+  21%, 39% { border-color: #9cc59a; }
+}
+@container (width < 250px) {
+  .agent-node { width: 29px; }
+  .agent-node span, .agent-tasks > span { font-size: 10px; }
+  .agent-task { width: 78px; padding: 0 6px; font-size: 11px; }
+}
+@container (width < 184px) {
+  .agent-pipeline { --spacing: 36px; grid-template-columns: 1fr auto 1fr; padding-inline: 0; }
+  .agent-node { display: none; }
+  .agent-trace { stroke-width: 2.5; }
+  .agent-task { width: 62px; height: 26px; }
+  .agent-task svg:first-child { display: none; }
+}
+@container (width < 104px) {
+  .agent-task { width: 40px; font-size: 10px; justify-content: center; }
+  .agent-task svg:last-child { display: none; }
+  .agent-tasks > span { font-size: 9px; }
+}
 
 .flow-users { display: grid; align-content: center; gap: 16px; min-width: 0; }
 .flow-app { border: 1px solid #34302A; border-radius: 8px; background: #221F1B; overflow: hidden; box-shadow: 0 30px 40px -24px #000; }
@@ -331,22 +387,19 @@
   .g-hero .kicker { font-size: clamp(10px, 2.8vw, 12px); }
   .g-hero .flow { margin-top: 40px; }
   .g-hero-copy { margin-top: 8px; }
-  .flow { --flow-cols: minmax(90px, 1.1fr) 44px minmax(0, .9fr) minmax(0, .8fr); }
+  .flow { --flow-cols: minmax(90px, 1fr) 30px minmax(0, 1.1fr) minmax(0, .8fr); }
   .flow-head { padding-top: 18px; }
   .flow-head h2 { font-size: 28px; }
-  .flow-stage { gap: 0 10px; }
+  .flow-stage { gap: 0 8px; }
   .flow-stage { height: 230px; padding: 16px 14px 16px 0; }
+  .flow-chosen { width: 16px; height: 8px; margin-top: -4px; }
   .flow-req { padding: 4px 8px; font-size: 10px; right: calc(2px + var(--pile) * 50%); }
-  .flow-loop { left: max(38%, 124px); right: 10%; bottom: 12px; height: 36px; border-radius: 0 0 20px 20px; }
+  .flow-loop { left: max(38%, 115px); right: 10%; bottom: 12px; height: 36px; border-radius: 0 0 20px 20px; }
   .flow-loop span { font-size: 9px; padding: 0 6px; bottom: -7px; }
   /* On a phone the steps can't sit under their columns, so they become a two-by-two list. */
   .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; padding: 0; }
   .flow-steps li:first-child { margin-left: 0; }
   .flow-steps b { font-size: 14px; }
-  .flow-agents { gap: 10px; }
-  .flow-agent { grid-template-columns: 10px minmax(0, 1fr); gap: 6px; }
-  .flow-agent em { display: none; }
-  .flow-bot { width: 9px; height: 9px; }
   .flow-cursor { width: 14px; height: 17px; }
   .flow-people { gap: min(5px, 6%); }
   .flow-people i { width: min(10px, 14%); height: auto; aspect-ratio: 1; }
