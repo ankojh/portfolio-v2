@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { profile } from "@/data/profile";
 import "@/styles/goldenGate.css";
 
@@ -15,7 +14,7 @@ function Bridge() {
         </linearGradient>
         <linearGradient id="bay-steel">
           <stop stopColor="#171927" stopOpacity="0" />
-          <stop offset=".8" stopColor="#171927" stopOpacity=".94" />
+          <stop offset=".48" stopColor="#171927" stopOpacity=".94" />
         </linearGradient>
         <radialGradient id="bay-lamp">
           <stop stopColor="#ffbf68" stopOpacity=".72" />
@@ -26,12 +25,16 @@ function Bridge() {
           <path d="M11 0V17" stroke="#5b2826" strokeWidth="1.8" />
         </pattern>
       </defs>
-      <g strokeWidth="2" stroke="url(#bay-cable)">
-        <path d="M497 222Q637 264 777 139Q879 181 992 244Q1046 280 1108 310M498 207Q662 252 826 117Q909 148 992 207Q1058 255 1120 294" />
-        <path d="M1296 334Q1337 328 1382 298Q1446 266 1510 174M1302 349Q1344 346 1382 331Q1450 302 1510 216" />
+      {/* Carry the measured cable slopes through the feathered margins.
+          At x=992 the cable heights are 207.5 and 244, at x=1382 they are 298 and 317. */}
+      <g strokeWidth="1.8" stroke="url(#bay-cable)">
+        <path d="M497 222Q637 264 777 139Q884 174 992 244Q1025 266 1058 283
+          M498 207Q662 252 826 117Q909 143 992 207.5Q1025 233 1058 256" />
+        <path d="M1318 331Q1350 319.5 1382 298Q1446 255 1510 174
+          M1318 342Q1350 333 1382 317Q1446 285 1510 216" strokeWidth="1.45" />
       </g>
-      <g strokeWidth="1.1" stroke="url(#bay-cable)" opacity=".6">
-        {/* Equal horizontal steps along the quadratic cables above the sloping decks. */}
+      <g strokeWidth="1.1" stroke="url(#bay-cable)" opacity=".55">
+        {/* Sample the same quadratic curves for the vertical suspenders. */}
         {Array.from({ length: 19 }, (_, i) => {
           const t = (i + 1) / 20;
           const x = 777 - 280 * t;
@@ -40,12 +43,16 @@ function Bridge() {
         {Array.from({ length: 11 }, (_, i) => {
           const t = (i + 1) / 12;
           const x = 826 + 166 * t;
-          return <path key={i} d={`M${x} ${117 + 62 * t + 28 * t * t}V${301 - (992 - x) * .15}`} />;
+          return <path key={i} d={`M${x} ${117 + 52 * t + 38.5 * t * t}V${301 + (x - 992) * .15}`} />;
         })}
         {Array.from({ length: 8 }, (_, i) => {
           const t = (i + 1) / 9;
-          return <path key={i} d={`M${1382 + 128 * t} ${298 - 64 * t - 60 * t * t}V${365 + 25 * t}`} />;
+          return <path key={i} d={`M${1382 + 128 * t} ${298 - 86 * t - 38 * t * t}V${365 + 25 * t}`} />;
         })}
+        {[2, 15, 29, 42, 55].map(dx => (
+          <path key={dx} opacity=".75" d={`M${992 + dx} ${207.5 + dx * .77}V${301 + dx * .15}
+            M${1382 - dx} ${298 + dx * .67 - dx * dx * .00245}V${365 - dx * .19}`} />
+        ))}
       </g>
 
       {/* International Orange steel, with narrower portals toward the crown. */}
@@ -70,10 +77,10 @@ function Bridge() {
       </g>
 
       <g transform="translate(992 301) skewY(8.53)">
-        <path d="M-650 0H125V27H-650Z" fill="#171518" strokeWidth="2" />
+        <path d="M-650 0H125V24L0 27H-650Z" fill="#171518" strokeWidth="2" />
         <path d="M-650 5H125V22H-650Z" fill="url(#bay-truss)" />
         <path d="M-650 0H125M-650 22H125" stroke="#dd563c" />
-        <path d="M-650 26H125" stroke="#15151a" strokeWidth="4" />
+        <path d="M-650 26H0L125 23" stroke="#15151a" strokeWidth="4" />
         <path d="M-650 -2H-30L0 0" stroke="#87392e" strokeDasharray="1 3" strokeWidth="4" />
         {Array.from({ length: 8 }, (_, i) =>
           <g key={i} transform={`translate(${-20 - 44 * i} 0)`}>
@@ -81,14 +88,14 @@ function Bridge() {
             <circle cx="5" cy="-12" r="8" fill="url(#bay-lamp)" stroke="none" />
             <path d="M4 -12h2" stroke="#ffca84" strokeWidth="2" strokeLinecap="round" />
           </g>)}
-        <path d="M-89 -4H-30L0 0H10V28H-89Z" fill="url(#bay-steel)" stroke="none" />
+        <path d="M-89 -4H-30L0 -1H64V26L0 28H-89Z" fill="url(#bay-steel)" stroke="none" />
       </g>
       <g transform="translate(1382 365) skewY(11) scale(.72)">
         <path d="M-150 0H180V27H-150Z" fill="#171518" strokeWidth="2" />
         <path d="M-150 5H180V22H-150Z" fill="url(#bay-truss)" />
         <path d="M-150 0H180M-150 22H180" stroke="#dd563c" />
         <path d="M-150 26H180" stroke="#15151a" strokeWidth="4" />
-        <path transform="scale(-1 1)" d="M-98 -2H8V29H-98Z" fill="url(#bay-steel)" stroke="none" />
+        <path transform="scale(-1 1)" d="M-98 -2H90V29H-98Z" fill="url(#bay-steel)" stroke="none" />
       </g>
     </g>
   );
@@ -125,14 +132,14 @@ function Sky() {
           <stop offset="1" stopColor="#e1cbc0" />
         </linearGradient>
         <filter id="bay-haze" x="-30%" y="-50%" width="160%" height="200%">
-          <feGaussianBlur stdDeviation="65 52" />
+          <feGaussianBlur stdDeviation="72 60" />
           <feComponentTransfer>
-            <feFuncA type="table" tableValues="0 .04 .19 .43 .78 1 1 1" />
+            <feFuncA type="table" tableValues="0 .06 .21 .44 .69 .89 .99 1" />
           </feComponentTransfer>
         </filter>
         <mask id="bay-daylight" maskUnits="userSpaceOnUse" x="600" y="0" width="900" height="390">
           <path filter="url(#bay-haze)" fill="white"
-            d="M900 255 Q925 196 938 106 Q1210 40 1444 103 L1420 412 978 367Z" />
+            d="M893 292 C919 122 1080 95 1167 91 S1415 122 1454 253 L1392 393 1009 369Z" />
         </mask>
       </defs>
       <path d="M600 0H1500V454H600Z" fill="url(#bay-night)" />
@@ -144,37 +151,73 @@ function Sky() {
 
 function SanFrancisco() {
   return (
-    <g strokeLinejoin="round" strokeWidth="1.25" stroke="#96a7bb" fill="#111722">
+    <g strokeLinejoin="round" strokeWidth=".8" fill="#141d2c">
       <defs>
-        <pattern id="bay-windows" patternUnits="userSpaceOnUse" width="35" height="25">
-          <path d="M0 3H35M0 10H35M0 17H35" stroke="#a7c7de" strokeDasharray="2 5" opacity=".25" strokeWidth="2" />
-          <path d="M0 3h2M21 3h9M7 10h2M28 10h2M0 17h2M14 17h9" stroke="#ffd598" strokeDasharray="2 5" strokeWidth="2.5" />
+        <linearGradient id="bay-glass">
+          <stop stopColor="#3b5068" />
+          <stop offset=".32" stopColor="#27364d" />
+          <stop offset=".74" stopColor="#111928" />
+          <stop offset="1" stopColor="#39465b" />
+        </linearGradient>
+        <linearGradient id="bay-crown" x2="0" y2="1">
+          <stop stopColor="#ffe4ba" />
+          <stop offset=".55" stopColor="#a8cbe2" />
+          <stop offset="1" stopColor="#405271" />
+        </linearGradient>
+        <pattern id="bay-windows" patternUnits="userSpaceOnUse" width="43" height="29">
+          <path d="M0 2H43M0 6H43M0 10H43M0 14H43M0 18H43M0 22H43M0 26H43"
+            stroke="#aac8d8" strokeDasharray="1.6 2.5" opacity=".38" strokeWidth="1.4" />
+          <path d="M2 2h9m12 0h4M6 6h6m19 0h10M15 10h11M1 14h7m12 0h2m6 0h8M12 18h3m23 0h4M6 22h2m13 0h12M4 26h11m12 0h4"
+            stroke="#ffe1ac" strokeDasharray="2 2" strokeWidth="1.45" />
         </pattern>
-        <path id="bay-blocks" d="M665 454V426H683V412H700V402H722V410H735V420H756V403H768V454Z
-          M827 454V415H841V429H861V415H874V403H889V417H903V405H921V429H945V401H966V421H980V454Z" />
+        <path id="bay-downtown" d="M787 448V396H798V379H806V375H818V389H826V370H833V367H842V400H857V386H868V377H883V358H887V355H902V368H912V364H918V384H946V371H954V365H963V389H983V448Z" />
+        <path id="bay-waterfront" d="M643 452V416H662V403H673V407H680V396H695V392H702V401H710V389H719V393H727V397H736V405H748V410H760V430H782V418H799V409H817V418H829V396H842V419H850V421H866V413H874V395H887V401H895V418H908V405H919V400H930V426H948V411H967V452Z" />
       </defs>
 
-      <path d="M630 400Q702 344 756 377T873 368Q938 348 982 372L1031 338V454H630Z"
-        fill="#313443" stroke="#6c6e7e" />
+      {/* Distant ridges, then the stepped neighborhoods below Telegraph Hill. */}
+      <path d="M623 385L688 368 702 368 724 362 743 366 775 362 798 369 836 349 861 353 890 343 917 350 945 345 990 348V449H623Z" fill="#394052" />
+      <path d="M650 378L683 371 705 376 712 373 747 380 779 376 803 387 828 375 854 380 885 360 902 366 942 357 984 366V440H650Z" fill="#252e40" />
+      <path d="M685 385L713 380 764 390M800 376L846 362M874 357L903 352M924 365L966 356" stroke="#efba88" strokeDasharray="1 4 2 3 1 7" fill="none" opacity=".75" />
+      <path d="M724 381L725 347 723 342V337H735V342L733 347 734 381Z" fill="#ad9376" stroke="#faddac" />
+      <path d="M726 339v4m3-4v4m3-4v4M731 347v30M728 347v30" stroke="#403c3d" strokeWidth="1.5" />
+      <path d="M630 419L673 399 692 383 707 381 712 375 721 376 727 372 742 376 747 380 759 382 781 403 801 430V453H630Z" fill="#111d27" />
+      <path d="M675 404L708 386 728 384 767 404M704 404L728 391 751 400" fill="none" stroke="#c6a37c" strokeDasharray="2 4 5 3" strokeWidth="2" />
 
-      {/* Telegraph Hill and Coit Tower. */}
-      <path d="M722 386L723 351 720 345V339H736V345L733 351 734 386Z" stroke="#e1cbab" />
-      <path d="M724 342v4m4-4v4m4-4v4M727 351V380M731 351V380" stroke="#d7b483" />
-      <path d="M625 429Q667 412 702 392T758 390L810 418V454H625Z" stroke="#586d83" />
+      <use href="#bay-downtown" fill="#243147" stroke="#8693a2" />
+      <use href="#bay-downtown" fill="url(#bay-windows)" opacity=".58" />
+      <path d="M883 358H902V402H883Z" fill="#432f32" />
+      <path d="M885 358V399M889 358V399M893 358V399M897 358V399M901 358V399" stroke="#b79077" strokeDasharray="5 2 8 1" />
+      <path d="M903 415V374L919 363V417ZM903 374L919 395 903 415M919 363L903 386 919 410" fill="url(#bay-glass)" stroke="#91a6ba" />
 
-      {/* The downtown skyline sits behind the two landmark towers. */}
-      <path d="M788 454V405H812V384H831V401H851V388H879V395H892V380H898V375H913V397H932V380H965V367H976V383H1007V454Z"
-        stroke="#65788d" />
-      <path d="M846 433L860 347 874 433ZM851 400V382H855M865 382H869V400" stroke="#dcccb4" />
-      <path d="M860 356V427L849 414M860 427L871 414" fill="none" stroke="#788597" />
-      <path d="M927 435Q927 340 934 340Q940 337 946 340Q953 340 953 435Z" />
-      <path d="M933 344H947M933 348H947M936 353V424M944 353V424" stroke="#fae0b3" strokeDasharray="3 3" />
-      {Array.from({ length: 11 }, (_, i) =>
-        <path key={i} d={`M932 ${355 + i * 6}h16`} opacity=".45" />)}
-      <use href="#bay-blocks" />
-      <use className="bay-lights" href="#bay-blocks" fill="url(#bay-windows)" stroke="none" />
-      <path d="M668 447H980M680 451H985M884 389H913M835 409H845M807 394H827"
-        stroke="#ffc780" strokeDasharray="3 5 2 4 6 8" strokeWidth="1.7" />
+      {/* Transamerica Pyramid, with its two elevator wings, and Salesforce Tower. */}
+      <path d="M843 430L859 339 874 430Z" fill="#b9a890" stroke="#ffe1af" />
+      <path d="M859 347L873 430H859Z" fill="#39465b" />
+      <path d="M846 408L859 347 871 408M848 394V378H852M866 378H870V394" stroke="#ffe6c0" fill="none" />
+      <path d="M850 402L856 365M855 417L858 366M864 412L861 367" stroke="#222f41" strokeDasharray="1 3" strokeWidth="2.3" />
+      <path d="M925 438Q925 340 931 332Q940 328 949 332Q955 340 955 438Z" fill="url(#bay-glass)" stroke="#99afc6" />
+      <path d="M929 347Q930 335 932 332Q940 329 948 332L951 347Q940 344 929 347Z" fill="url(#bay-crown)" />
+      {Array.from({ length: 21 }, (_, i) => {
+        const inset = Math.max(1, 5 - i * .5);
+        return <path key={i} d={`M${925 + inset} ${337 + i * 4}q${15 - inset} -3 ${30 - 2 * inset} 0`}
+          fill="none" stroke={i % 4 ? "#adc3d6" : "#ffe5bb"} strokeDasharray={i % 3 ? "3 1 1 2 6 2" : "6 6 2 1"} opacity=".72" />;
+      })}
+
+      <use href="#bay-waterfront" stroke="#647689" />
+      <use className="bay-lights" href="#bay-waterfront" fill="url(#bay-windows)" />
+      <path d="M656 449V436H681V424H703V433H724V419H737V426H750V444H829V431H846V439H873V425H883V433H901V428H913V440H936V431H949V421H969V454H656Z" fill="#0d141e" />
+      <g className="bay-lights" fill="none">
+        <path d="M679 445H965M711 434H753M836 438H855M878 432H892M925 440H962" stroke="#abc1d0" strokeDasharray="2 3 1 5 3 4" strokeWidth="1.7" />
+        <path d="M645 450H965M680 439H754M849 443H911M904 435H916M939 435H965" stroke="#ffcb86" strokeDasharray="4 2 1 3 2 4 6 4 2 2 2 3" strokeWidth="1.6" />
+        {[706, 744, 847, 875, 901, 933, 949].map(x =>
+          <circle key={x} cx={x} cy="449" r="8" fill="url(#bay-lamp)" opacity=".75" />)}
+      </g>
+    </g>
+  );
+}
+
+function Headlands() {
+  return (
+    <g strokeLinejoin="round">
       <defs>
         <linearGradient id="bay-headlands" gradientUnits="userSpaceOnUse" x1="948" x2="1470">
           <stop stopColor="#151d29" />
@@ -183,13 +226,22 @@ function SanFrancisco() {
           <stop offset="1" stopColor="#151d29" />
         </linearGradient>
       </defs>
-      <g stroke="#75879b" fill="url(#bay-headlands)">
-        <path d="M953 454L959 442 962 417 971 400 974 366 966 339 984 313H1010V454Z
-          M1360 462V332L1390 331 1405 326 1416 327 1448 309 1467 305 1507 330V462Z" />
-        <path d="M959 451L968 434 970 420 988 390 992 369M970 454L974 443 990 426 994 416
+      <g stroke="#627487" fill="url(#bay-headlands)">
+        <path d="M953 454L957 442 961 437 962 417 971 400 974 381 980 369 982 354 990 344 998 319 1062 298V454Z
+          M1314 462V336L1390 331 1405 326 1416 327 1448 309 1467 305 1507 330V462Z" />
+        <path fill="#111b2a" opacity=".44" stroke="none"
+          d="M961 439L971 408 989 389 1015 342 1039 336 1003 367 996 391 985 394Z
+            M978 454L986 435 1016 405 1008 422 997 428 994 450Z
+            M1355 462L1388 405 1408 385 1379 430 1374 462Z
+            M1399 461L1433 403 1441 361 1467 305 1454 369 1438 398 1432 424Z" />
+        <path fill="#c4b6a6" opacity=".2" stroke="none"
+          d="M979 386L985 358 1006 338 994 360 1012 350 992 370Z
+            M964 451L987 417 981 434Z M1373 450L1393 406 1405 398 1382 432Z
+            M1407 362L1418 327 1447 310 1421 338Z M1424 460L1463 384 1444 430Z" />
+        <path d="M959 451L968 434 970 420 988 390 992 369 1013 349M970 454L974 443 990 426 994 416 1024 392
           M1382 412L1402 383 1413 341 1448 309M1394 461L1404 431 1422 413 1440 357 1467 305M1420 462L1444 425 1468 372 1502 346"
           fill="none" opacity=".64" />
-        <path d="M977 416L995 392M980 393L992 365M983 451L994 437M1382 432L1407 402 1416 371M1389 451L1394 429 1407 416M1416 452L1440 413 1458 354M1436 456L1471 405"
+        <path d="M977 416L995 392 1002 374 1019 368M980 393L992 365M983 451L994 437 995 431 1014 416M1382 432L1407 402 1416 371M1389 451L1394 429 1407 416M1416 452L1440 413 1458 354M1436 456L1471 405"
           fill="none" opacity=".46" />
       </g>
     </g>
@@ -223,10 +275,10 @@ function BayWater() {
         })}
       </g>
       {[728, 779, 825, 859, 898, 940].map((x, i) => (
-        <g className="bay-lights" key={x} stroke={i === 1 || i === 2 ? "#e66647" : "#ffd18b"} strokeWidth="1.8">
-          {Array.from({ length: 12 }, (_, j) =>
-            <path key={j} d={`M${x - 6 + Math.sin(j * 4 + i) * 8} ${(i === 1 || i === 2 ? 470 : 459) + j * 5}h${4 + (i * 5 + j * 9) % 15}`}
-              opacity={.78 - j * .06} />)}
+        <g className="bay-lights" key={x} stroke={i === 1 || i === 2 ? "#e66647" : "#ffd18b"} strokeWidth="1.35">
+          {Array.from({ length: 20 }, (_, j) =>
+            <path key={j} d={`M${x - 6 + Math.sin(j * 4 + i) * 8} ${(i === 1 || i === 2 ? 470 : 459) + j * 3.3}h${1 + (i * 5 + j * 9) % 15}`}
+              opacity={.7 - j * .034} />)}
         </g>
       ))}
     </g>
@@ -240,13 +292,12 @@ export function GoldenGate() {
         <svg className="bay-paint" viewBox="0 0 1500 735" aria-hidden="true">
           <Sky />
           <SanFrancisco />
+          <Headlands />
           <BayWater />
           <Bridge />
         </svg>
-        <div className="bay-print" style={{ "--bay-texture": `url(${profile.photoUrl})` } as CSSProperties}>
-          <img className="bay-photo" src={profile.photoUrl} width={560} height={560}
-            alt="Ankit Ojha in front of the Golden Gate Bridge" />
-        </div>
+        <img className="bay-photo" src={profile.photoUrl} width={560} height={560}
+          alt="Ankit Ojha in front of the Golden Gate Bridge" />
       </div>
     </div>
   );

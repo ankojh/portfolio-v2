@@ -21,6 +21,8 @@
   margin-block: auto;
   width: calc(100% * var(--scene-scale));
   height: fit-content;
+  /* Fade the entire shoreline together from below the waterline to y=566. */
+  mask-image: linear-gradient(black 63%, #000e 67%, #0008 71%, #0002 75%, transparent 77%);
 }
 .bay-paint {
   display: block;
@@ -41,36 +43,17 @@
   from { opacity: .22; }
   to { opacity: 1; }
 }
-.bay-print {
+.bay-photo {
   position: absolute;
   left: calc(100% * 992 / 1500);
   top: calc(100% * 176 / 735);
   width: 26%;
-}
-.bay-photo { display: block; width: 100%; height: auto; }
-/* A short bleed beyond the frame carries the rock and water texture into
-   the illustration. None of these backgrounds are drawn over the photo. */
-.bay-print::before, .bay-print::after {
-  content: "";
-  position: absolute;
-  background-image: var(--bay-texture);
-  background-repeat: no-repeat;
-  width: 4%;
-  height: 100%;
-  top: 0;
-  transform: scaleX(-1);
-  background-size: 6500% 100%;
-}
-.bay-print::before {
-  right: 100%;
-  clip-path: polygon(0 39%, 100% 42%, 100% 100%, 0 100%);
-  mask-image: linear-gradient(to right, black, transparent);
-}
-.bay-print::after {
-  left: 100%;
-  background-position: right;
-  clip-path: polygon(0 0, 100% 0, 100% 30%, 0 28%, 0 55%, 100% 53%, 100% 100%, 0 100%);
-  mask-image: linear-gradient(to left, black, transparent);
+  height: auto;
+  /* Only feather the outer sky, bridge and hills. Keep the center opaque. */
+  mask-image:
+    linear-gradient(transparent, #0004 5%, #000d 9%, black 12%),
+    linear-gradient(90deg, transparent, #0003 3%, #000d 8%, black 12%, black 88%, #000d 92%, #0003 97%, transparent);
+  mask-composite: intersect;
 }
 @media (min-width: 768px) and (max-width: 1210px) {
   .g-hero { --scene-scale: .95; }
