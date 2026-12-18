@@ -9,13 +9,8 @@ import { about, education, experience, projects } from "@/content/site";
 import { workCases } from "@/content/caseStudies";
 import { profile } from "@/data/profile";
 
-/*
- * The homepage is a gallery at night: shipped work in Room I, projects from the desk in
- * Room II, the person in Room III, then a conversation. Every product scene sits on a lit
- * plinth and keeps its own interactions, so a label links out rather than wrapping it.
- */
 const [valuation, license, ...alsoShipped] = workCases;
-const roomOne = [valuation, license];
+const featuredWork = [valuation, license];
 
 function Walk({ to, children, quiet = false }: { to: string; children: string; quiet?: boolean }) {
   return <Link to={to} className={quiet ? "walk walk--quiet" : "walk"}><span>{children}</span><span aria-hidden="true">→</span></Link>;
@@ -39,17 +34,17 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
         <HeroFlow />
       </section>
 
-      <section id="work" aria-labelledby="room-one">
-        <div className="room-head"><h2 id="room-one" className="serif">Room I · Shipped</h2><span>Decisions I helped ship, with the results they moved</span></div>
-        <div className="room1">
-          {roomOne.map((item) => (
+      <section id="work" aria-labelledby="work-heading">
+        <div className="portfolio-heading"><h2 id="work-heading" className="serif">Shipped work</h2><span>Products I helped build and what changed after launch</span></div>
+        <div className="featured-work">
+          {featuredWork.map((item) => (
             <article key={item.id} className="exhibit">
               <div className="night-lit"><VisualPanel visual={item.visual} /></div>
               <div className="wall-label">
                 <h3><Link to={item.href!}>{item.name}</Link></h3>
                 <span className="meta">{item.meta.split(" · ")[0]}</span>
                 <p>{item.short}</p>
-                <Walk to={item.href!}>Enter the case study</Walk>
+                <Walk to={item.href!}>Read the case study</Walk>
               </div>
             </article>
           ))}
@@ -69,9 +64,9 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
         </div>
       </section>
 
-      <section id="desk" aria-labelledby="room-two">
-        <div className="room-head"><h2 id="room-two" className="serif">Room II · On my desk</h2><span>Questions I turned into prototypes</span><span className="room-swipe">Swipe through the room →</span></div>
-        <div className="room2 swipe-row">
+      <section id="desk" aria-labelledby="desk-heading">
+        <div className="portfolio-heading"><h2 id="desk-heading" className="serif">On my desk</h2><span>Questions I turned into prototypes</span><span className="project-swipe">Swipe through projects →</span></div>
+        <div className="desk-projects swipe-row">
           {projects.map((project) => (
             <article key={project.slug} className="exhibit">
               <div className="night-lit"><VisualPanel visual={project.homeVisual} /></div>
@@ -87,10 +82,10 @@ export function HomePage({ onError }: { onError: (message: string) => void }) {
       </section>
 
       <section id="about" aria-labelledby="about-heading">
-        <div className="room-head"><h2 className="serif">Room III · The person</h2><span>Behind the work</span></div>
-        <div className="room3">
+        <div className="portfolio-heading"><h2 id="about-heading" className="serif">About me</h2></div>
+        <div className="about-layout">
           <div className="about-copy">
-            <h2 id="about-heading" className="serif">Closer to the problem.<br /><em>Still close to the build.</em></h2>
+            <h3 className="serif">Closer to the problem.<br /><em>Still close to the build.</em></h3>
             <p>At <b>Pulley</b>, I worked with product and design on new products. At <b>Mochi Health</b>, I joined discovery with operations and introduced the analytics the team used to decide what to fix next. That’s the work I want to do more of.</p>
             <p>I’m moving into product management as someone who has built, shipped and maintained the software. I care whether a decision makes sense for the person using it, and what it takes to make it real.</p>
             <ResumeLink className="walk walk--quiet"><span>The longer story, in my résumé</span><span aria-hidden="true">↓</span></ResumeLink>

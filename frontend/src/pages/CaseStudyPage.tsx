@@ -22,11 +22,11 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
   return (
     <main id="main" className="page-width case">
-      <Link to={shipped ? "/#work" : "/#desk"} className="case-back">← Back to the gallery</Link>
+      <Link to={shipped ? "/#work" : "/#desk"} className="case-back">← Back to {shipped ? "shipped work" : "my desk"}</Link>
 
       <header className="case-head">
         <div>
-          <p className="kicker">{shipped ? "Room I · Shipped" : "Room II · On my desk"} · {study.meta}</p>
+          <p className="kicker">{shipped ? "Shipped work" : "On my desk"} · {study.meta}</p>
           <h1 className="serif">{name}{subtitle && <em>{subtitle}</em>}</h1>
         </div>
         <dl className="plaque">
@@ -84,9 +84,9 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         </div>
       </section>
 
-      <section className="case-end" aria-label="Keep walking">
+      <section className="case-end" aria-label="Next project and contact">
         <div className="case-next">
-          <span className="kicker">{next.room === "shipped" ? "Next in Room I" : "Next on my desk"}</span>
+          <span className="kicker">{next.room === "shipped" ? "Next case study" : "Next on my desk"}</span>
           <Link to={`/work/${next.slug}`}>{nextName} →</Link>
           <p>{next.meta}</p>
           {(study.sourceUrl || study.tryHref) && (

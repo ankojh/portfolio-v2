@@ -119,32 +119,40 @@ function Sky() {
           <stop offset=".84" stopColor="#463944" />
           <stop offset="1" stopColor="#916750" />
         </linearGradient>
-        {/* Match the daylight at the top and both sides of the original square. */}
-        <linearGradient id="bay-day" x2="0" y2="1">
-          <stop stopColor="#121925" />
-          <stop offset=".18" stopColor="#1c2c47" />
-          <stop offset=".295" stopColor="#43699e" />
-          <stop offset=".37" stopColor="#679ed4" />
-          <stop offset=".418" stopColor="#78b6ec" />
-          <stop offset=".45" stopColor="#7abef6" />
-          <stop offset=".64" stopColor="#8cc9f9" />
+        {/* Daylight comes from the right edge. Night falls over the city to the left. */}
+        <linearGradient id="bay-day" gradientUnits="userSpaceOnUse" x2="0" y2="390">
+          <stop stopColor="#0f0e0d" stopOpacity="0" />
+          <stop offset=".16" stopColor="#172235" stopOpacity=".76" />
+          <stop offset=".25" stopColor="#294568" />
+          <stop offset=".35" stopColor="#507fa9" />
+          <stop offset=".45" stopColor="#75aee0" />
+          <stop offset=".55" stopColor="#81c2f6" />
+          <stop offset=".66" stopColor="#8ecafa" />
           <stop offset=".84" stopColor="#a4d3f6" />
           <stop offset="1" stopColor="#e1cbc0" />
         </linearGradient>
-        <filter id="bay-haze" x="-30%" y="-50%" width="160%" height="200%">
-          <feGaussianBlur stdDeviation="72 60" />
-          <feComponentTransfer>
-            <feFuncA type="table" tableValues="0 .06 .21 .44 .69 .89 .99 1" />
-          </feComponentTransfer>
-        </filter>
-        <mask id="bay-daylight" maskUnits="userSpaceOnUse" x="600" y="0" width="900" height="390">
-          <path filter="url(#bay-haze)" fill="white"
-            d="M893 292 C919 122 1080 95 1167 91 S1415 122 1454 253 L1392 393 1009 369Z" />
+        <linearGradient id="bay-twilight" gradientUnits="userSpaceOnUse" x1="675" y1="335" x2="1075" y2="160">
+          <stop stopColor="white" stopOpacity="0" />
+          <stop offset=".23" stopColor="white" stopOpacity=".09" />
+          <stop offset=".53" stopColor="white" stopOpacity=".5" />
+          <stop offset=".84" stopColor="white" stopOpacity=".92" />
+          <stop offset="1" stopColor="white" />
+        </linearGradient>
+        <mask id="bay-daylight">
+          <path fill="url(#bay-twilight)" d="M600 0H1500V390H600Z" />
         </mask>
+        <filter id="bay-mist" x="-15%" y="-30%" width="130%" height="160%">
+          <feGaussianBlur stdDeviation="12 5" />
+        </filter>
       </defs>
       <path d="M600 0H1500V454H600Z" fill="url(#bay-night)" />
       <path className="bay-sunset" d="M600 0H1500V454H600Z" fill="url(#bay-sunset)" />
       <path d="M600 0H1500V390H600Z" fill="url(#bay-day)" mask="url(#bay-daylight)" />
+      <g filter="url(#bay-mist)" fill="#ffd6be">
+        <path opacity=".17" d="M610 313Q702 274 750 282T842 281L973 268 861 301 722 304Z" />
+        <path opacity=".11" d="M658 247L758 229 819 233 953 213 901 229 773 243Z" />
+        <path opacity=".1" d="M766 191L876 180 914 169 1037 165 889 187Z" />
+      </g>
     </>
   );
 }

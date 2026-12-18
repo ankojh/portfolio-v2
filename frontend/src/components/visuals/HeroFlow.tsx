@@ -1,11 +1,3 @@
-/*
- * The hero's argument as a moving picture: requests pour in and pile up at a narrow gate,
- * one gets through, agents build it in parallel within the same beat, people use it, and
- * what they do flows back as feedback into the next decision. The decision is the
- * bottleneck. Everything runs on the scenes' 4.8s beat (SCENE_DURATION), and reduced
- * motion shows one still frame of the same story. A heading and four numbered steps say what
- * the picture is, so it never reads as decoration.
- */
 const requests = [
   "Bulk export", "SSO", "Faster reports", "Undo a change", "Slack alerts", "Audit log",
   "AI summary", "Custom fields", "Mobile app", "Approvals", "Reminders", "API access",
@@ -18,7 +10,7 @@ export function HeroFlow() {
     <figure className="flow" aria-labelledby="flow-title">
       <div className="flow-head">
         <h2 id="flow-title" className="serif">How I work</h2>
-        <span>From a pile of requests to something people use, and back again.</span>
+        <span>I take products from the first user conversation through launch and the next release.</span>
       </div>
       <div className="flow-stage night-lit" aria-hidden="true">
         <div className="flow-requests">
@@ -42,7 +34,12 @@ export function HeroFlow() {
         <div className="flow-users">
           <div className="flow-app">
             <div className="flow-app-bar"><i /><i /><i /></div>
-            <div className="flow-app-body"><b /><b /><b /><span className="flow-cursor" /></div>
+            <div className="flow-app-body">
+              <b /><b /><b />
+              <svg className="flow-cursor" viewBox="0 0 20 24">
+                <path d="M2 2v18l5-5 3.5 7 4-2-3.6-7.1H18Z" />
+              </svg>
+            </div>
           </div>
           <div className="flow-people"><i /><i /><i /><i /><i /></div>
         </div>
@@ -51,10 +48,10 @@ export function HeroFlow() {
       {/* The steps line up under the four parts of the picture above. */}
       <figcaption>
         <ol className="flow-steps">
-          <li><b>Requests pile up</b><span>More asks than any team could ever build.</span></li>
-          <li className="flow-step-mine"><b>Decide</b><span>Choose the one worth building.</span><em>Where I come in</em></li>
-          <li><b>Build</b><span>Agents and engineers ship it fast.</span></li>
-          <li><b>Use and learn</b><span>What people do shapes the next decision.</span></li>
+          <li><b>Discover</b><span>I watch users work and ask where they get stuck.</span></li>
+          <li><b>Decide</b><span>I weigh impact against effort and choose what to build first.</span></li>
+          <li><b>Build and ship</b><span>I prototype, write code, and ship with designers and engineers.</span></li>
+          <li><b>Learn and improve</b><span>I use feedback and usage data to find and fix what’s getting in the way.</span></li>
         </ol>
       </figcaption>
     </figure>

@@ -28,7 +28,11 @@
   display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(90deg, transparent 43.8%, #0001 45.5%, #0008 48.5%, black 54%, black 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent 43.8%, #0001 45.5%, #0008 48.5%, black 54%, var(--bay-edge, black 100%));
+}
+/* Only fade the far bank when the panorama ends inside a wide viewport. */
+@media (min-width: 1441px) {
+  .bay-paint { --bay-edge: black 90%, #000e 93%, #0007 96%, #0001 99%, transparent; }
 }
 .bay-sunset { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
@@ -57,7 +61,7 @@
 }
 @media (min-width: 768px) and (max-width: 1210px) {
   .g-hero { --scene-scale: .95; }
-  .bay-paint { mask-image: linear-gradient(90deg, transparent 42%, #0001 46%, black 53%, black 96%, transparent); }
+  .bay-paint { mask-image: linear-gradient(90deg, transparent 42%, #0001 46%, black 53%, var(--bay-edge, black 100%)); }
 }
 @media (max-width: 767px) {
   .g-hero { --scene-row: 3; --scene-scale: 1.85; grid-template-rows: repeat(3, auto); }
@@ -65,5 +69,5 @@
     min-height: 0;
     aspect-ratio: 1500 / calc(735 * var(--scene-scale));
   }
-  .bay-paint { mask-image: linear-gradient(90deg, transparent 41%, black 48%, black 96%, transparent); }
+  .bay-paint { mask-image: linear-gradient(90deg, transparent 41%, black 48%, var(--bay-edge, black 100%)); }
 }

@@ -135,7 +135,7 @@ export function HeadsDownCaseStudy() {
   return (
     <main id="main" className="page-width pb-10">
       <div className="pb-8 pt-4 sm:pt-10">
-        <Link to="/#desk" className="case-back">← Back to the gallery</Link>
+        <Link to="/#desk" className="case-back">← Back to my desk</Link>
         <Eyebrow className="mt-8 sm:mt-10">Case study · Independent project · Applied AI</Eyebrow>
         <h1 className="display mt-3 max-w-[960px] text-[38px] leading-[1.06] tracking-[-0.022em] sm:mt-[18px] sm:text-[66px] sm:leading-[1.04]">
           Heads Down: blur the distraction, <em className="italic text-terra">not the website.</em>
